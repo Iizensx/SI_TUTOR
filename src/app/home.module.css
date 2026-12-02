@@ -4,7 +4,7 @@
   overflow-x: clip;
   min-height: 100vh;
   color: #f4f8ff;
-  background: #071f30;
+  background: #12384f;
 }
 
 .glow {
@@ -24,9 +24,9 @@
     ),
     linear-gradient(
       180deg,
-      #0b3049 0%,
-      #071f30 48%,
-      #061c2b 100%
+      #143e55 0%,
+      #11384e 48%,
+      #0e3046 100%
     );
   pointer-events: none;
   animation: homeGlowDrift 28s ease-in-out infinite alternate;
