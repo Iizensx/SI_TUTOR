@@ -121,12 +121,12 @@
   color: #ffffff;
   background: transparent;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .actions .login:hover {
   color: #42d9ff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
 
 .actions .signup {
