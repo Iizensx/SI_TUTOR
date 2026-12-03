@@ -17,7 +17,7 @@ export default function Footer() {
         <div className={styles.mainRow}>
           <div className={styles.brandBlock}>
             <Link className={styles.brand} href="/" aria-label="SI Tutor home">
-              <Image src="/brand/si-navbar-logo.png" alt="" width={54} height={54} className={styles.brandLogo} />
+              <Image src="/brand/si-navbar-logo-silver.png" alt="" width={54} height={54} className={styles.brandLogo} />
               <span className={styles.brandCopy}>
                 <span className={styles.brandName}>SI TUTOR</span>
                 <span className={styles.brandTagline}>SUPER INTELLIGENCE TUTOR</span>

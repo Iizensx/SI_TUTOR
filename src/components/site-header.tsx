@@ -26,7 +26,7 @@ export function SiteHeader() {
     <header className={styles.header}>
       <Link className={styles.brand} href="/" aria-label="SI Tutor home" onClick={closeMenu}>
         <span className={styles.brandMark} aria-hidden="true">
-          <Image className={styles.brandLogo} src="/brand/si-navbar-logo.png" alt="" width={64} height={64} />
+          <Image className={styles.brandLogo} src="/brand/si-navbar-logo-silver.png" alt="" width={64} height={64} />
         </span>
         <span className={styles.brandCopy}>
           <span className={styles.brandName}>SI TUTOR</span>
