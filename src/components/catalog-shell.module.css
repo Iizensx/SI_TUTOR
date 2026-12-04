@@ -5,7 +5,7 @@
 }
 
 .breadcrumbs {
-  color: #526681;
+  color: #a9bfd4;
   font-size: 12px;
   line-height: 1.4;
 }
@@ -27,12 +27,12 @@
 }
 
 .breadcrumbs a:hover {
-  color: #0067d8;
+  color: #72cfff;
   text-decoration: underline;
 }
 
 .breadcrumbs [aria-current="page"] {
-  color: #0067d8;
+  color: #72cfff;
   font-weight: 700;
 }
 

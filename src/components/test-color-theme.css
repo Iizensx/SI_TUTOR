@@ -1,0 +1,74 @@
+/* Temporary: the site-wide look behind TestColorButton.
+   Login and admin have no site header, so they keep their own design. */
+html[data-test-color]:has(> body > header) {
+  --deep: oklch(.205 calc(.044 * var(--test-chroma)) var(--test-hue));
+  --base: oklch(.3 calc(.07 * var(--test-chroma)) var(--test-hue));
+  --glow: oklch(.5 calc(.105 * var(--test-chroma)) var(--test-hue));
+
+  --page-background: var(--deep);
+  --navy-main: oklch(.31 calc(.065 * var(--test-chroma)) var(--test-hue));
+  --navy-light: oklch(.375 calc(.075 * var(--test-chroma)) var(--test-hue));
+  --cyan: oklch(.83 calc(.1 * var(--test-chroma)) var(--test-hue));
+  --test-surface: var(--navy-main);
+  --test-raised: oklch(.43 calc(.085 * var(--test-chroma)) var(--test-hue));
+  --test-banner: linear-gradient(120deg, var(--deep), var(--navy-main) 55%, var(--glow) 125%);
+
+  background: var(--deep);
+
+  & > body {
+    background: none;
+  }
+
+  /* Still light: bright top right, a softer echo on the left, dark between. */
+  & > body::before {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    background:
+      radial-gradient(60% 75% at 88% 0%, var(--glow), transparent 72%),
+      radial-gradient(38% 50% at 0% 12%, color-mix(in oklab, var(--glow) 42%, transparent), transparent 75%),
+      radial-gradient(75% 70% at 100% 100%, color-mix(in oklab, var(--glow) 38%, transparent), transparent 75%),
+      linear-gradient(115deg, var(--deep) 30%, var(--base));
+    content: "";
+    pointer-events: none;
+  }
+
+  /* Moving light */
+  & > body::after {
+    position: fixed;
+    z-index: -1;
+    top: -25vmax;
+    left: 30vw;
+    width: 70vmax;
+    height: 70vmax;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--cyan) 17%, transparent), transparent);
+    content: "";
+    pointer-events: none;
+    animation: test-color-light 16s ease-in-out infinite alternate;
+  }
+
+  & > body > header {
+    background: linear-gradient(90deg, var(--deep), var(--navy-main) 50%, var(--deep));
+  }
+
+  & > body > main,
+  & > body > div > main {
+    background: none;
+  }
+
+  & > body > footer {
+    border-color: color-mix(in oklab, var(--cyan) 36%, transparent);
+    background: var(--deep);
+  }
+}
+
+@keyframes test-color-light {
+  from { transform: translate(-35vw, 5vh); }
+  to { transform: translate(15vw, 45vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-test-color] > body::after {
+    animation: none !important;
+  }
+}

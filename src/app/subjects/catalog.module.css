@@ -8,7 +8,7 @@
   border: 1px solid #e2e8f0;
   border-color: #28516b;
   border-radius: 999px;
-  background: #0b3049eF;
+  background: color-mix(in srgb, var(--navy-main) 94%, transparent);
   color: #bdcede;
   box-shadow: 0 14px 30px -22px #00000099;
   backdrop-filter: blur(10px);
@@ -113,7 +113,7 @@
   gap: 5px;
   padding: 0 8px;
   border-radius: 8px;
-  background: #123d58;
+  background: var(--navy-light);
   color: #bae6fd;
   font-size: 12px;
   font-weight: 650;
@@ -126,7 +126,7 @@
 }
 
 .t-clear-btn:hover {
-  background: #1b5272;
+  background: var(--test-raised, #1b5272);
 }
 
 .t-clear-btn:focus-visible {
@@ -202,7 +202,7 @@
 }
 
 .eyebrow {
-  color: #42d9ff !important;
+  color: var(--cyan) !important;
   font-size: 11.5px !important;
   font-weight: 700;
   letter-spacing: .18em;
@@ -269,7 +269,7 @@
   overflow: hidden;
   padding: clamp(22px, 3vw, 34px) clamp(22px, 3.4vw, 40px);
   border-radius: 30px;
-  background: linear-gradient(120deg, #0b1324 0%, #172554 55%, #1d4ed8 120%);
+  background: var(--test-banner, linear-gradient(120deg, #0b1324 0%, #172554 55%, #1d4ed8 120%));
   color: #fff;
   box-shadow: 0 30px 60px -40px #1e3a8a;
 }
@@ -370,7 +370,7 @@
   border: 1px solid #e2e8f0;
   border-color: #24465f;
   border-radius: 24px;
-  background: #0b3049e8;
+  background: color-mix(in srgb, var(--navy-main) 91%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: 0 18px 40px -32px #00000099;
 }
@@ -415,7 +415,7 @@
   inset: 0;
   z-index: -1;
   border-radius: 14px;
-  background: #164765;
+  background: var(--test-raised, #164765);
 }
 
 .sidebar a { isolation: isolate; }
@@ -427,7 +427,7 @@
   height: 34px;
   place-items: center;
   border-radius: 11px;
-  background: #123d58;
+  background: var(--navy-light);
   color: var(--accent, #38bdf8);
   transition: transform .2s;
 }
@@ -441,14 +441,14 @@
   margin-left: auto;
   padding: 2px 8px;
   border-radius: 999px;
-  background: #123d58;
+  background: var(--navy-light);
   color: #bdcede;
   font-size: 11px;
   font-weight: 650;
 }
 
 .sidebar a:hover {
-  background: #164765;
+  background: var(--test-raised, #164765);
   color: #ffffff;
 }
 
@@ -462,11 +462,11 @@
 }
 
 .sidebar a[aria-current="page"] .sidebarIcon {
-  background: #1b5272;
+  background: var(--test-raised, #1b5272);
 }
 
 .sidebar a[aria-current="page"] .sidebarCount {
-  background: #0b3049;
+  background: var(--navy-main);
   color: #7dd3fc;
 }
 
@@ -658,7 +658,7 @@
   padding: 0 6px 0 16px;
   border: 1px solid #28516b;
   border-radius: 999px;
-  background: #0b3049;
+  background: var(--navy-main);
   color: #bdcede;
   font-size: 13px;
 }
@@ -668,7 +668,7 @@
   padding: 0 8px;
   border: 0;
   border-radius: 999px;
-  background: #123d58;
+  background: var(--navy-light);
   color: #f4f8ff;
   font: inherit;
   font-weight: 600;
@@ -681,7 +681,7 @@
   padding: 4px;
   border: 1px solid #28516b;
   border-radius: 999px;
-  background: #0b3049;
+  background: var(--navy-main);
 }
 
 .viewControls button {
@@ -719,7 +719,7 @@
   overflow: hidden;
   border: 1px solid #24465f;
   border-radius: 24px;
-  background: #0b3049;
+  background: var(--navy-main);
   box-shadow: 0 16px 36px -30px #000000cc;
   transition: box-shadow .3s, transform .3s cubic-bezier(.22, 1, .36, 1), border-color .3s;
 }
@@ -749,7 +749,7 @@
   overflow: hidden;
   margin: 8px 8px 0;
   border-radius: 18px;
-  background: #123d58;
+  background: var(--navy-light);
 }
 
 .courseMedia img {
@@ -780,7 +780,7 @@
 
 .coursePrice {
   right: 10px;
-  background: #164765eF;
+  background: var(--test-raised, #164765ef);
   color: #ffffff;
 }
 
@@ -863,7 +863,7 @@
   gap: 5px;
   padding: 4px 9px;
   border-radius: 999px;
-  background: #123d58;
+  background: var(--navy-light);
   color: #cbd5e1;
   font-size: 11.5px;
   font-weight: 550;
@@ -980,12 +980,12 @@
     padding-right: 12px;
     border: 1px solid #28516b;
     border-radius: 999px;
-    background: #0b3049;
+    background: var(--navy-main);
   }
 
   .sidebarActive {
     border-radius: 999px;
-    background: #164765;
+    background: var(--test-raised, #164765);
   }
 
   .sidebarIcon {
@@ -1039,3 +1039,6 @@
     transition: none;
   }
 }
+
+/* TestColorButton draws its own page light. */
+:global(html[data-test-color]) .subjectPage::before { display: none; }

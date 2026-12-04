@@ -3,7 +3,7 @@
   padding: clamp(42px, 7vw, 88px) 22px 90px;
   background:
     radial-gradient(ellipse at 8% 8%, #0c43604d, transparent 38%),
-    linear-gradient(180deg, #071f30, #081b29);
+    linear-gradient(180deg, var(--page-background), #081b29);
   color: #e7f0f7;
 }
 
@@ -90,7 +90,7 @@
   padding: 22px 24px;
   border: 1px solid #70d8ee33;
   border-radius: 18px;
-  background: #0b3049a6;
+  background: color-mix(in srgb, var(--navy-main) 65%, transparent);
 }
 
 .contact h2 { color: #f4f8ff; font-size: 18px; font-weight: 750; }

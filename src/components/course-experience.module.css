@@ -244,7 +244,7 @@
 
 .primaryButton {
   color: white;
-  background: var(--course-cta);
+  background: var(--course-cta, linear-gradient(100deg, #245ce7, #7534e8));
 }
 
 .primaryButton:hover {
@@ -415,6 +415,20 @@
 .detailContent {
   grid-area: body;
   min-width: 0;
+  color: #eaf2fc;
+}
+
+/* White panels on the dark page keep dark text. */
+.detailContent :is(.outcomes, .curriculumSection) {
+  color: var(--course-ink);
+}
+
+.shell :global(nav[aria-label="Breadcrumb"]) {
+  color: #a9bfd4;
+}
+
+.shell :global(nav[aria-label="Breadcrumb"] [aria-current="page"]) {
+  color: #72cfff;
 }
 
 .sectionNav,
@@ -423,6 +437,10 @@
   flex-wrap: wrap;
   gap: 4px clamp(14px, 3vw, 33px);
   border-bottom: 1px solid var(--course-border);
+}
+
+.detailContent .sectionNav {
+  border-bottom-color: #ffffff38;
 }
 
 .sectionNav a,
@@ -434,6 +452,10 @@
   font-weight: 750;
 }
 
+.detailContent .sectionNav a {
+  color: #b5c7dc;
+}
+
 .sectionNav a:hover,
 .sectionNav a:focus-visible,
 .sectionNav a:first-child,
@@ -443,15 +465,22 @@
   color: var(--course-blue);
 }
 
+.detailContent .sectionNav a:hover,
+.detailContent .sectionNav a:focus-visible,
+.detailContent .sectionNav a:first-child {
+  border-color: #56d8ff;
+  color: #56d8ff;
+}
+
 .detailContent:has(#curriculum:target, #related-courses:target) .sectionNav a:first-child:not(:hover, :focus-visible) {
   border-color: transparent;
-  color: var(--course-muted);
+  color: #b5c7dc;
 }
 
 .detailContent:has(#curriculum:target) .sectionNav a[href="#curriculum"],
 .detailContent:has(#related-courses:target) .sectionNav a[href="#related-courses"] {
-  border-color: var(--course-blue);
-  color: var(--course-blue);
+  border-color: #56d8ff;
+  color: #56d8ff;
 }
 
 .contentSection {
@@ -465,12 +494,20 @@
   letter-spacing: -0.015em;
 }
 
+.detailContent .contentSection > h2 {
+  color: #f4f8ff;
+}
+
 .contentSection > p,
 .lessonOverview > p {
   margin-block: 8px 14px;
   color: var(--course-ink);
   font-size: 0.93rem;
   line-height: 1.65;
+}
+
+.detailContent .contentSection > p {
+  color: #b8c9dc;
 }
 
 .outcomes,
@@ -689,13 +726,13 @@
   align-items: center;
   gap: 7px;
   padding-block: 3px 12px;
-  color: var(--course-muted);
+  color: #a9bfd4;
   font-size: 0.9rem;
   font-weight: 650;
 }
 
 .backLink:hover {
-  color: var(--course-blue);
+  color: #72cfff;
   text-decoration: underline;
 }
 

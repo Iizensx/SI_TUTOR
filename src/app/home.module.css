@@ -4,34 +4,40 @@
   overflow-x: clip;
   min-height: 100vh;
   color: #f4f8ff;
-  background: #12384f;
+  background: #0d3146;
 }
 
+/* Still light: bright top right, a softer echo on the left, darker between.
+   Oversized so the drift never shows an edge. */
 .glow {
   position: fixed;
-  inset: 0;
+  inset: -8%;
   z-index: -1;
   background:
-    radial-gradient(
-      circle at 75% 25%,
-      rgba(13, 116, 163, 0.32),
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 15% 65%,
-      rgba(8, 74, 112, 0.20),
-      transparent 45%
-    ),
-    linear-gradient(
-      180deg,
-      #143e55 0%,
-      #11384e 48%,
-      #0e3046 100%
-    );
+    radial-gradient(58% 72% at 86% 6%, #1b7299, transparent 72%),
+    radial-gradient(38% 50% at 4% 16%, #1b729966, transparent 75%),
+    radial-gradient(72% 66% at 98% 98%, #1b729959, transparent 75%),
+    linear-gradient(115deg, #0b2c40 30%, #10394f);
   pointer-events: none;
   animation: homeGlowDrift 28s ease-in-out infinite alternate;
 }
 
+/* Moving light */
+.glow::after {
+  position: absolute;
+  top: -25vmax;
+  left: 30vw;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(closest-side, #42d9ff29, transparent);
+  content: "";
+  animation: homeLightSweep 16s ease-in-out infinite alternate;
+}
+
+@keyframes homeLightSweep {
+  from { transform: translate(-35vw, 5vh); }
+  to { transform: translate(15vw, 45vh); }
+}
 
 @keyframes homeGlowDrift {
   0% {
@@ -46,10 +52,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glow {
-    inset: 0;
+  .glow,
+  .glow::after {
     animation: none;
-    transform: none;
   }
 }
 
@@ -79,7 +84,7 @@
 }
 
 .eyebrow {
-  color: #42d9ff;
+  color: var(--cyan);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .2em;
@@ -140,7 +145,7 @@
 }
 
 .secondary:hover {
-  border-color: #42d9ff;
+  border-color: var(--cyan);
   background: #ffffff;
 }
 
@@ -447,7 +452,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #42d9ff;
+  color: var(--cyan);
   font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
@@ -461,76 +466,115 @@
 
 /* Home category posters */
 .categorySection {
+  position: relative;
+  z-index: 1; /* keeps the next section's glow behind the cards */
   width: 86%;
   margin-inline: auto;
+}
+
+.categorySection .highlight {
+  background-image: linear-gradient(100deg, var(--cyan) 0%, #7fb2ff 50%, #b79bff 100%);
 }
 
 .categoryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* --accent follows each poster's artwork; --focus keeps its subject in the crop. */
 .categoryItem {
+  --accent: var(--cyan);
+  --focus: 50%;
   min-width: 0;
 }
 
+.categoryItem[data-slug="hsc"] { --accent: #5aa9ff; --focus: 46%; }
+.categoryItem[data-slug="ielts"] { --accent: #ff7d9c; --focus: 12%; }
+.categoryItem[data-slug="robotics"] { --accent: #c58bff; }
+.categoryItem[data-slug="mathematics"] { --accent: #ff7be0; }
+.categoryItem[data-slug="engineering"] { --accent: #ffb04d; }
+.categoryItem[data-slug="citizenship"] { --accent: #6fe08a; }
+
 .categoryCard {
+  container-type: inline-size;
   position: relative;
   display: block;
   width: 100%;
   overflow: hidden;
-  border: 1px solid #42d9ff33;
-  border-radius: 20px;
-  background: #10344b;
-  box-shadow: 0 20px 44px -34px #00111f44;
+  border-radius: 24px;
+  background: #0d2c41;
+  box-shadow: 0 24px 48px -28px #00111fb3;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
 }
 
 .categoryCard:hover,
 .categoryCard:focus-visible {
-  transform: translateY(-3px);
-  border-color: #42d9ff;
-  box-shadow: 0 30px 55px -30px #00111f66;
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -26px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .categoryVisual {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 33 / 14;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
 }
 
+/* Sized from the card so the pill stays below the artwork at every width. */
 .categoryAction {
+  position: absolute;
+  bottom: 4cqw;
+  left: 4.5cqw;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 16px;
-  background: #10344b;
-  color: #eaf7ff;
-  font-size: 13px;
-  font-weight: 700;
+  gap: 4cqw;
+  height: clamp(30px, 8.4cqw, 48px);
+  padding: 0 clamp(3px, .8cqw, 5px) 0 4cqw;
+  border-radius: 999px;
+  background: #0a1830a6;
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: clamp(12px, 3.1cqw, 17px);
+  font-weight: 650;
 }
 
-.categoryAction svg {
-  color: #42d9ff;
-  transition: transform .25s ease;
+.categoryArrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  height: calc(100% - 8px);
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  border-radius: 50%;
+  transition: background-color .25s, color .25s;
 }
 
-.categoryCard:hover .categoryAction svg,
-.categoryCard:focus-visible .categoryAction svg {
-  transform: translateX(4px);
+.categoryArrow svg {
+  width: 55%;
+  height: 55%;
+}
+
+.categoryCard:hover .categoryArrow,
+.categoryCard:focus-visible .categoryArrow {
+  background: var(--accent);
+  color: #0a1830;
 }
 
 .categoryPoster {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: var(--focus) 50%;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.categoryCard:hover .categoryPoster,
+.categoryCard:focus-visible .categoryPoster {
+  transform: scale(1.04);
 }
 
 /* How it works */
@@ -629,9 +673,17 @@
       transparent 65%
     );
 
+  mask-image: linear-gradient(transparent, #000 30%);
   pointer-events: none;
 }
 
+
+/* TestColorButton draws its own page light, so the blue layers step aside. */
+:global(html[data-test-color]) .page { background: none; }
+:global(html[data-test-color]) .glow,
+:global(html[data-test-color]) .howSection::after { display: none; }
+:global(html[data-test-color]) .howSection .stepIcon,
+:global(html[data-test-color]) .courseCard a { background: var(--navy-main); }
 
 /* faint dot pattern that fades towards the edges */
 .howSection::before {
@@ -645,7 +697,7 @@
   pointer-events: none;
 }
 
-.howSection .eyebrow { color: #42d9ff; }
+.howSection .eyebrow { color: var(--cyan); }
 .howSection .sectionHead h2 { color: #f4f8ff; }
 
 .howSection .sectionHead > p:last-child {
@@ -658,7 +710,7 @@
 
 .howSection .stepIcon {
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #174966, #0b3049 75%);
+  background: radial-gradient(circle at 50% 35%, #174966, var(--navy-main) 75%);
   box-shadow: 0 24px 40px -26px #00111f66, 0 0 0 8px #42d9ff18;
   transition: transform .4s cubic-bezier(.22, 1, .36, 1), box-shadow .4s;
 }
@@ -693,16 +745,16 @@
   height: 100%;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #42d9ff33;
+  border: 1px solid #4aa2bd66;
   border-radius: 24px;
-  background: #10344b;
-  box-shadow: 0 18px 40px -34px #00111f55;
+  background: #16445a;
+  box-shadow: 0 18px 40px -34px #00111f88;
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .3s;
 }
 
 .courseCard a:hover {
   transform: translateY(-6px);
-  border-color: #42d9ff;
+  border-color: var(--cyan);
   box-shadow: 0 28px 54px -32px #00111f77;
 }
 
@@ -729,7 +781,8 @@
   left: 10px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #ffffffd9;
+  background: #0a1830d9;
+  color: #fff;
   font-size: 11px;
   font-weight: 700;
   backdrop-filter: blur(8px);
@@ -771,7 +824,7 @@
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
-  color: #42d9ff;
+  color: var(--cyan);
   padding-top: 6px;
   font-size: 14px;
   font-weight: 700;
@@ -807,7 +860,7 @@
   overflow: hidden;
   padding: clamp(28px, 4vw, 48px);
   border-radius: 36px;
-  background: linear-gradient(120deg, #0b1324 0%, #172554 60%, #1d4ed8 130%);
+  background: var(--test-banner, linear-gradient(120deg, #0b1324 0%, #172554 60%, #1d4ed8 130%));
   color: #fff;
   box-shadow: 0 40px 80px -50px #1e3a8a;
 }
@@ -939,14 +992,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .categoryCard,
-  .categoryAction svg {
+  .categoryPoster,
+  .categoryArrow {
     transition: none;
   }
 
   .categoryCard:hover,
   .categoryCard:focus-visible,
-  .categoryCard:hover .categoryAction svg,
-  .categoryCard:focus-visible .categoryAction svg {
+  .categoryCard:hover .categoryPoster,
+  .categoryCard:focus-visible .categoryPoster {
     transform: none;
   }
 
