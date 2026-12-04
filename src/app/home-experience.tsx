@@ -21,7 +21,7 @@ function Arrow({ size = 16 }: { size?: number }) {
 
 /* ─────────── Hero ─────────── */
 
-function Hero({ courseCount }: { courseCount: number }) {
+function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 60]);
@@ -29,9 +29,6 @@ function Hero({ courseCount }: { courseCount: number }) {
   return (
     <section ref={ref} className={styles.hero} aria-labelledby="home-title">
       <div className={styles.heroCopy}>
-        <motion.p className={styles.badge} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>
-          <i aria-hidden="true" /> AI-powered learning · {courseCount} courses
-        </motion.p>
         <h1 id="home-title" className={styles.title}>
           {["Learn smarter", "with your own"].map((line, index) => (
             <span key={line} className={styles.line}>
@@ -46,21 +43,13 @@ function Hero({ courseCount }: { courseCount: number }) {
           ))}
         </h1>
         <motion.p className={styles.lead} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.4 }}>
-          HSC, IELTS, AI &amp; Robotics, University STEM, Australian Citizenship, and Engineering Short Courses. Personalised lessons, interactive practice, and progress tracking, all in one place.
+          Prepare for the HSC, IELTS, AI and Robotics, university STEM, Australian Citizenship, and engineering short courses with personalised lessons, interactive practice, and progress tracking, all in one place.
         </motion.p>
         <motion.div className={styles.ctas} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.5 }}>
           <Link href="/subjects" className={styles.primary}>
             Explore subjects <span className={styles.ctaArrow}><Arrow /></span>
           </Link>
           <Link href="/pricing" className={styles.secondary}>View pricing</Link>
-        </motion.div>
-        <motion.div className={styles.trust} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.7 }}>
-          <span className={styles.avatars} aria-hidden="true">
-            {["blue", "violet", "green", "amber"].map((color) => (
-              <Image key={color} src={`/account-avatars/${color}.png`} alt="" width={34} height={34} />
-            ))}
-          </span>
-          <span>Learn at your own pace · <strong>3 months</strong> access per course</span>
         </motion.div>
       </div>
 
@@ -241,14 +230,15 @@ function CtaBand() {
       transition={{ duration: 0.8, ease }}
     >
       <span className={styles.ctaGlow} aria-hidden="true" />
-      <div>
-        <p className={styles.ctaTag}>Save 20% • 3-Course Bundle</p>
-        <h2 id="cta-title">Three courses. One price. <span>$69.</span></h2>
-        <p>Mix any 3 courses across categories — or unlock everything with the All-Access Pass.</p>
+      <div className={styles.ctaContent}>
+        <p className={styles.ctaTag}>YOUR FUTURE STARTS HERE</p>
+        <h2 id="cta-title">Learn Today.<br />Lead Tomorrow.</h2>
+        <p>Unlock your potential with AI-powered learning, personalised lessons and practical skills for your future.</p>
+        <p className={styles.ctaTagline}>Learn Anytime · Anywhere · At Your Own Pace</p>
       </div>
       <div className={styles.ctaButtons}>
-        <Link href="/pricing" className={styles.primary}>See plans <span className={styles.ctaArrow}><Arrow /></span></Link>
-        <Link href="/signup" className={styles.ghostLight}>Create free account</Link>
+        <Link href="/subjects" className={styles.primary}>Explore Courses <span className={styles.ctaArrow}><Arrow /></span></Link>
+        <Link href="/signup" className={styles.ghostLight}>Create Free Account</Link>
       </div>
     </motion.section>
   );
@@ -256,11 +246,9 @@ function CtaBand() {
 
 export function HomeExperience({
   subjects,
-  courseCount,
   popular,
 }: {
   subjects: readonly Subject[];
-  courseCount: number;
   popular: readonly Course[];
 }) {
   const subjectNames = Object.fromEntries(subjects.map((subject) => [subject.slug, subject.name]));
@@ -270,7 +258,7 @@ export function HomeExperience({
         <div className={styles.glow} aria-hidden="true" />
         <main id="main-content" tabIndex={-1}>
           <div className={`${styles.inner} ${styles.heroInner}`}>
-            <Hero courseCount={courseCount} />
+            <Hero />
           </div>
           <Categories subjects={subjects} />
           <div className={styles.inner}>

@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
-// Brand font: Poppins (self-hosted @font-face in globals.css).
-// Noto Sans Thai covers Thai glyphs, which Poppins does not include.
-import "@fontsource-variable/noto-sans-thai";
 import "./globals.css";
 import Footer from "@/components/Footer";
 

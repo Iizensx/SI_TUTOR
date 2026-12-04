@@ -1,0 +1,106 @@
+.page {
+  min-height: 70vh;
+  padding: clamp(42px, 7vw, 88px) 22px 90px;
+  background:
+    radial-gradient(ellipse at 8% 8%, #0c43604d, transparent 38%),
+    linear-gradient(180deg, #071f30, #081b29);
+  color: #e7f0f7;
+}
+
+.article {
+  width: min(100%, 900px);
+  margin-inline: auto;
+}
+
+.header {
+  padding-bottom: 38px;
+  border-bottom: 1px solid #9ec9df26;
+}
+
+.eyebrow {
+  color: #70d8ee;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+.header h1 {
+  margin-top: 14px;
+  color: #f4f8ff;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.updated {
+  margin-top: 12px;
+  color: #9fb4c4;
+  font-size: 13px;
+}
+
+.introduction {
+  max-width: 72ch;
+  margin-top: 24px;
+  color: #d2e0e9;
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.75;
+}
+
+.sections {
+  display: grid;
+  gap: 30px;
+  padding-top: 36px;
+}
+
+.section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  margin-bottom: 12px;
+  color: #f4f8ff;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.section h2 span {
+  color: #70d8ee;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.section p,
+.section li {
+  color: #bdcede;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.section p + p { margin-top: 10px; }
+.section ul { display: grid; gap: 7px; margin: 12px 0 0; padding-left: 21px; }
+.section li::marker { color: #70d8ee; }
+.sectionLink { display: inline-block; margin-top: 12px; color: #70d8ee; font-size: 14px; font-weight: 700; }
+.sectionLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sectionLink:focus-visible { outline: 2px solid #70d8ee; outline-offset: 4px; }
+
+.contact {
+  margin-top: 42px;
+  padding: 22px 24px;
+  border: 1px solid #70d8ee33;
+  border-radius: 18px;
+  background: #0b3049a6;
+}
+
+.contact h2 { color: #f4f8ff; font-size: 18px; font-weight: 750; }
+.contact p { margin-top: 6px; color: #bdcede; font-size: 13px; line-height: 1.6; }
+.contact div { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+.contact a { color: #70d8ee; font-size: 13px; font-weight: 700; }
+.contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.contact a:focus-visible { outline: 2px solid #70d8ee; outline-offset: 4px; }
+
+@media (max-width: 600px) {
+  .page { padding-inline: 18px; }
+  .contact { padding: 18px; }
+}
