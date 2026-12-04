@@ -112,7 +112,7 @@
 
 
 @theme {
-  --font-sans: "Poppins", "Noto Sans Thai Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --color-brand: #1d4ed8;
   --color-ink: #0f172a;
   --color-mist: #f8fafc;

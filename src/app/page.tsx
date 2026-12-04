@@ -22,5 +22,5 @@ export default async function Home() {
     .sort((a, b) => score(b) - score(a))
     .slice(0, 4);
 
-  return <HomeExperience subjects={subjects} courseCount={courses.length} popular={popular} />;
+  return <HomeExperience subjects={subjects} popular={popular} />;
 }
