@@ -123,12 +123,12 @@
   place-items: center;
   border: 1px solid #28516b;
   border-radius: 50%;
-  background: #123d58;
+  background: var(--navy-light);
   color: #f4f8ff;
   cursor: pointer;
 }
 
-.toggle:hover { background: #164765; }
+.toggle:hover { background: var(--test-raised, #164765); }
 .toggle:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
 .panel[data-collapsed] .toggle svg { transform: rotate(180deg); }
 

@@ -540,9 +540,9 @@
 .page {
   background: linear-gradient(
     180deg,
-    #071f30 0%,
+    var(--page-background) 0%,
     #09283d 50%,
-    #071f30 100%
+    var(--page-background) 100%
   );
   color: #f4f8ff;
 }
@@ -568,7 +568,7 @@
 
 /* Header */
 .eyebrow {
-  color: #42d9ff;
+  color: var(--cyan);
 }
 
 .title {
@@ -582,7 +582,7 @@
 /* Access pill */
 .accessPill {
   border-color: #28516b;
-  background: #0b3049cc;
+  background: color-mix(in srgb, var(--navy-main) 80%, transparent);
   color: #bdcede;
   box-shadow: 0 10px 24px -16px #00000099;
 }
@@ -601,9 +601,9 @@
   border-color: #24465f;
   background: linear-gradient(
     165deg,
-    #0b3049 0%,
-    #102f49 60%,
-    #123d58 100%
+    var(--navy-main) 0%,
+    var(--test-surface, #102f49) 60%,
+    var(--navy-light) 100%
   );
   color: #f4f8ff;
   box-shadow: 0 24px 50px -32px #000000cc;
@@ -646,7 +646,7 @@
 /* Plan badge */
 .badge {
   border: 1px solid #ffffff20;
-  background: #164765;
+  background: var(--test-raised, #164765);
   color: #bae6fd;
 }
 
@@ -788,7 +788,7 @@
 
 .subject {
   border: 1px solid #28516b;
-  background: #0b3049;
+  background: var(--navy-main);
 }
 
 .subject summary {
@@ -800,12 +800,12 @@
 }
 
 .subject summary span::after {
-  background: #164765;
+  background: var(--test-raised, #164765);
   color: #7dd3fc;
 }
 
 .subject ul {
-  background: #102f49;
+  background: var(--test-surface, #102f49);
 }
 
 .subject li + li {
@@ -830,3 +830,7 @@
   outline: 2px solid #38bdf8;
   outline-offset: 3px;
 }
+
+/* TestColorButton draws its own page light. */
+:global(html[data-test-color]) .page .glow { display: none; }
+:global(html[data-test-color]) .page .card.card { background: linear-gradient(165deg, var(--navy-main), var(--navy-light)); }

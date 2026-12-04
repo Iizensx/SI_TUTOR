@@ -77,12 +77,12 @@ function Hero() {
 /* ─────────── Categories ─────────── */
 
 const categoryPosters: Record<string, string> = {
-  hsc: "/home/category-posters/Edited-Poster/new-hsc.jpg",
-  ielts: "/home/category-posters/Edited-Poster/new-ielts.jpg",
-  robotics: "/home/category-posters/Edited-Poster/new-robotics.jpg",
-  mathematics: "/home/category-posters/Edited-Poster/new-university-stem.jpg",
-  engineering: "/home/category-posters/Edited-Poster/new-engineering.jpg",
-  citizenship: "/home/category-posters/Edited-Poster/new-citizenship.jpg",
+  hsc: "/home/category-posters/cards/hsc.jpg",
+  ielts: "/home/category-posters/cards/ielts.jpg",
+  robotics: "/home/category-posters/cards/robotics.jpg",
+  mathematics: "/home/category-posters/cards/university-stem.jpg",
+  engineering: "/home/category-posters/cards/engineering.jpg",
+  citizenship: "/home/category-posters/cards/citizenship.jpg",
 };
 function Categories({ subjects }: { subjects: readonly Subject[] }) {
   return (
@@ -111,12 +111,12 @@ function Categories({ subjects }: { subjects: readonly Subject[] }) {
                   src={categoryPosters[subject.slug] ?? subject.image}
                   alt=""
                   fill
-                  sizes="(max-width: 640px) calc(100vw - 24px), (max-width: 1099px) calc(50vw - 24px), calc(33.333vw - 32px)"
+                  sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
                 />
               </span>
               <span className={styles.categoryAction}>
                 View Courses
-                <Arrow size={18} aria-hidden="true" />
+                <span className={styles.categoryArrow}><Arrow size={18} /></span>
               </span>
             </Link>
           </motion.li>
@@ -178,8 +178,8 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
     <section className={styles.section} aria-labelledby="popular-title">
       <motion.div className={`${styles.sectionHead} ${styles.sectionHeadRow}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <div>
-          <p className={styles.eyebrow}>POPULAR</p>
-          <h2 id="popular-title">Learners’ favourite courses</h2>
+          <p className={styles.eyebrow}>FEATURED</p>
+          <h2 id="popular-title">Featured Courses</h2>
         </div>
         <Link href="/subjects" className={styles.textLink}>See all subjects <Arrow size={15} /></Link>
       </motion.div>
@@ -199,10 +199,12 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
                 <span className={styles.courseTag}>{subjectNames[course.subjectSlug]}</span>
               </span>
               <span className={styles.courseBody}>
-                <span className={styles.courseRating}>
-                  <span aria-hidden="true">★</span> {course.rating.toFixed(1)} <small>({course.reviews})</small>
-                  <span className="sr-only"> out of 5</span>
-                </span>
+                {course.rating > 0 && course.reviews !== "0" && (
+                  <span className={styles.courseRating}>
+                    <span aria-hidden="true">★</span> {course.rating.toFixed(1)} <small>({course.reviews})</small>
+                    <span className="sr-only"> out of 5</span>
+                  </span>
+                )}
                 <strong>{course.title}</strong>
                 <span className={styles.courseFoot}>
                   <span>{formatCoursePrice(course.price)}</span>

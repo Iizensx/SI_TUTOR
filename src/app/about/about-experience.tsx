@@ -185,7 +185,7 @@ function Mission() {
 
         <Shape delay={0.15}>
           <svg viewBox="0 0 100 100" className="h-full w-full">
-            <path d="M88 2c6 0 10 4 10 10v76c0 6-4 10-10 10H14C5 98 1 91 7 84L80 6c2-3 5-4 8-4z" fill="#123d58" />
+            <path d="M88 2c6 0 10 4 10 10v76c0 6-4 10-10 10H14C5 98 1 91 7 84L80 6c2-3 5-4 8-4z" fill="var(--navy-light)" />
           </svg>
         </Shape>
 
@@ -202,7 +202,7 @@ function Mission() {
 
         <Shape delay={0.2}>
           <svg viewBox="0 0 100 100" className="h-full w-full">
-            <path d="M0 24C0 6 22-2 34 16c10 15 14 34 24 34s14-26 26-34C94 8 100 16 100 26v62c0 6-4 10-10 10H10C4 98 0 94 0 88z" fill="#123d58" />
+            <path d="M0 24C0 6 22-2 34 16c10 15 14 34 24 34s14-26 26-34C94 8 100 16 100 26v62c0 6-4 10-10 10H10C4 98 0 94 0 88z" fill="var(--navy-light)" />
           </svg>
         </Shape>
 
@@ -254,7 +254,7 @@ function TrackCard({ track, index, total, progress, stacked }: { track: Track; i
               AI-powered
             </span>
           </div>
-          <div className="rounded-3xl border border-[#28516b] bg-[#0b3049] p-5 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.5)] sm:p-6">
+          <div className="rounded-3xl border border-[#28516b] bg-[var(--navy-main)] p-5 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.5)] sm:p-6">
             <p className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">{track.product}</p>
             <p className="mt-1 text-sm text-slate-500">{track.focus}</p>
             <div className="mt-4 flex flex-wrap gap-2">

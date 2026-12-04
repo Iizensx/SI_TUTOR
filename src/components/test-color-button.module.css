@@ -1,0 +1,65 @@
+/* "button.button" outranks the header's shared ".actions > *" sizing. */
+button.button {
+  display: flex;
+  min-width: 184px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 4px 18px 4px 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.button:hover {
+  background: #ffffff20;
+}
+
+button.button:focus-visible {
+  outline: 3px solid #42d9ff;
+  outline-offset: 3px;
+}
+
+.swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.text {
+  display: grid;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.text em {
+  color: #ffd166;
+  font-size: 11px;
+  font-style: normal;
+}
+
+/* No room beside the account links: hang just below the navbar. */
+@media (min-width: 861px) and (max-width: 1240px) {
+  button.button {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 24px;
+    background: var(--navy-main);
+  }
+}
+
+/* Own row in the mobile menu, so the account links keep theirs. */
+@media (max-width: 860px) {
+  :has(> button.button) {
+    flex-wrap: wrap;
+  }
+
+  button.button {
+    flex-basis: 100%;
+  }
+}

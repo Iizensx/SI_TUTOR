@@ -14,7 +14,7 @@
 .notchRight {
   position: absolute;
   z-index: 5;
-  background: #071f30;
+  background: var(--page-background);
 }
 
 .notchTop::before,
@@ -41,13 +41,13 @@
 .notchTop::before {
   top: 0;
   right: 100%;
-  background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet));
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet));
 }
 
 .notchTop::after {
   top: 0;
   left: 100%;
-  background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet));
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet));
 }
 
 .notchLeft,
@@ -67,10 +67,10 @@
   border-radius: 999px 0 0 999px;
 }
 
-.notchLeft::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet)); }
-.notchLeft::after { top: 100%; left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet)); }
-.notchRight::before { bottom: 100%; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet)); }
-.notchRight::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - .5px), #071f30 var(--fillet)); }
+.notchLeft::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet)); }
+.notchLeft::after { top: 100%; left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet)); }
+.notchRight::before { bottom: 100%; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet)); }
+.notchRight::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - .5px), var(--page-background) var(--fillet)); }
 
 /* Pulsing hotspot dot */
 .hotspot {
@@ -186,7 +186,7 @@
 .notchTop,
 .notchLeft,
 .notchRight {
-  background: #071f30;
+  background: var(--page-background);
 }
 
 /* Hotspot colors */
@@ -205,8 +205,8 @@
 .footerBanner {
   background: linear-gradient(
     110deg,
-    #0b3049 0%,
-    #123d58 45%,
+    var(--navy-main) 0%,
+    var(--navy-light) 45%,
     #312e81 100%
   );
   border: 1px solid #38bdf855;
@@ -225,9 +225,9 @@
   min-height: 100vh;
   background: linear-gradient(
     180deg,
-    #071f30 0%,
+    var(--page-background) 0%,
     #09283d 48%,
-    #071f30 100%
+    var(--page-background) 100%
   );
   color: #f4f8ff;
 }
@@ -247,18 +247,18 @@
 
 /* Brand accent */
 .aboutPage :global(.text-brand) {
-  color: #42d9ff;
+  color: var(--cyan);
 }
 
 /* Light gray surfaces */
 .aboutPage :global(.bg-mist),
 .aboutPage :global(.bg-slate-100) {
-  background-color: #123d58;
+  background-color: var(--navy-light);
 }
 
 /* Journey accordion */
 .aboutPage :global(.hover\:bg-slate-100:hover) {
-  background-color: #164765;
+  background-color: var(--test-raised, #164765);
 }
 
 /* Journey and testimonial cards */
@@ -273,7 +273,7 @@
 
 /* Decorative SVG shapes */
 .aboutPage :global(.bg-slate-100) {
-  background-color: #123d58;
+  background-color: var(--navy-light);
 }
 
 /* Testimonials */
@@ -284,7 +284,7 @@
 /* Track information panels */
 .aboutPage :global(.rounded-3xl.bg-white.p-5) {
   border: 1px solid #28516b;
-  background: #0b3049;
+  background: var(--navy-main);
 }
 
 .aboutPage :global(.rounded-3xl.bg-white.p-5 .text-slate-500) {
@@ -303,12 +303,12 @@
 
 /* Track availability panels */
 .aboutPage :global(.bg-slate-100.p-4) {
-  background: #123d58;
+  background: var(--navy-light);
 }
 
 /* Accordion active panel */
 .aboutPage :global(.bg-mist) {
-  background-color: #0b3049;
+  background-color: var(--navy-main);
 }
 
 /* Smooth dark theme */
