@@ -63,6 +63,14 @@
   margin-inline: auto;
 }
 
+.fullBand {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding-inline: 7vw;
+}
+
 /* Align the Hero artwork with the 7% page gutter. */
 @media (min-width: 1280px) {
   .heroInner .heroVisual {
@@ -468,8 +476,14 @@
 .categorySection {
   position: relative;
   z-index: 1;
-  width: 86%;
-  margin-inline: auto;
+  width: 100%;
+  margin: 0;
+  padding-inline: 7vw;
+  padding-bottom: clamp(48px, 7vw, 88px);
+  isolation: isolate;
+  background: linear-gradient(180deg, transparent 0%, #071f30 260px, #071f30 calc(100% - 260px), #071f30 100%);
+  --band-glow-a: #38bdf824;
+  --band-glow-b: #7c3aed1c;
 }
 
 .categorySection .highlight {
@@ -652,6 +666,9 @@
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(32px, 5vw, 64px);
+  background: linear-gradient(180deg, #071f30 0%, #164b70 260px, #164b70 calc(100% - 260px), #164b70 100%);
+  --band-glow-a: #38d8ff30;
+  --band-glow-b: #82aaff22;
 }
 
 
@@ -708,7 +725,12 @@
 
 /* Popular courses */
 .featuredSection {
+  position: relative;
   isolation: isolate;
+  padding-bottom: clamp(52px, 7vw, 88px);
+  background: linear-gradient(180deg, #164b70 0%, #071f30 260px, #071f30 calc(100% - 260px), #071f30 100%);
+  --band-glow-a: #7c3aed24;
+  --band-glow-b: #38bdf824;
 }
 
 .courseRow {
@@ -832,7 +854,39 @@
 .cta {
   position: relative;
   isolation: isolate;
-  margin-top: clamp(64px, 8vw, 104px);
+  margin-top: 0;
+  margin-bottom: -56px;
+  padding-block: clamp(40px, 6vw, 76px) calc(clamp(40px, 6vw, 76px) + 56px);
+  background: linear-gradient(180deg, #071f30 0%, #164b70 260px, #164b70 calc(100% - 260px), #061c2b 100%);
+  --band-glow-a: #34d7ef29;
+  --band-glow-b: #7c3aed20;
+}
+
+.categorySection::after,
+.howSection::after,
+.featuredSection::after,
+.cta::after {
+  position: absolute;
+  inset: 0 -10%;
+  z-index: -1;
+  background:
+    radial-gradient(36% 48% at 18% 34%, var(--band-glow-a), transparent 72%),
+    radial-gradient(34% 46% at 82% 68%, var(--band-glow-b), transparent 72%);
+  content: "";
+  pointer-events: none;
+  animation: bandGlowDrift 36s ease-in-out infinite alternate;
+}
+
+@keyframes bandGlowDrift {
+  from { transform: translateX(-1.5%); opacity: .65; }
+  to { transform: translateX(1.5%); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categorySection::after,
+  .howSection::after,
+  .featuredSection::after,
+  .cta::after { animation: none; }
 }
 
 .ctaArtwork {

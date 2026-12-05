@@ -136,7 +136,7 @@ const steps = [
 ];
 function HowItWorks() {
   return (
-    <section className={`${styles.section} ${styles.howSection}`} aria-labelledby="how-title">
+    <section className={`${styles.section} ${styles.fullBand} ${styles.howSection}`} aria-labelledby="how-title">
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <p className={styles.eyebrow}>HOW IT WORKS</p>
         <h2 id="how-title">Three steps to a better study routine</h2>
@@ -176,7 +176,7 @@ function HowItWorks() {
 
 function PopularCourses({ courses, subjectNames }: { courses: readonly Course[]; subjectNames: Record<string, string> }) {
   return (
-    <section className={`${styles.section} ${styles.featuredSection}`} aria-labelledby="popular-title">
+    <section className={`${styles.section} ${styles.fullBand} ${styles.featuredSection}`} aria-labelledby="popular-title">
       <motion.div className={`${styles.sectionHead} ${styles.sectionHeadRow}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <div>
           <p className={styles.eyebrow}>FEATURED</p>
@@ -225,7 +225,7 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
 function CtaBand() {
   return (
     <motion.section
-      className={styles.cta}
+      className={`${styles.cta} ${styles.fullBand}`}
       initial={{ opacity: 0, y: 40, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
