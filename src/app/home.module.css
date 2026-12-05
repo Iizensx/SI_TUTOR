@@ -467,7 +467,7 @@
 /* Home category posters */
 .categorySection {
   position: relative;
-  z-index: 1; /* keeps the next section's glow behind the cards */
+  z-index: 1;
   width: 86%;
   margin-inline: auto;
 }
@@ -655,33 +655,10 @@
 }
 
 
-.howSection::after {
-  content: "";
-  position: absolute;
-  inset: -8% -14% -14%;
-  z-index: -2;
-
-  background:
-    radial-gradient(
-      circle at 20% 40%,
-      #0e527566,
-      transparent 65%
-    ),
-    radial-gradient(
-      circle at 80% 60%,
-      #087eaf33,
-      transparent 65%
-    );
-
-  mask-image: linear-gradient(transparent, #000 30%);
-  pointer-events: none;
-}
-
 
 /* TestColorButton draws its own page light, so the blue layers step aside. */
 :global(html[data-test-color]) .page { background: none; }
-:global(html[data-test-color]) .glow,
-:global(html[data-test-color]) .howSection::after { display: none; }
+:global(html[data-test-color]) .glow { display: none; }
 :global(html[data-test-color]) .howSection .stepIcon,
 :global(html[data-test-color]) .courseCard a { background: var(--navy-main); }
 
@@ -730,6 +707,10 @@
 .howSection .step p { color: #bdcede; }
 
 /* Popular courses */
+.featuredSection {
+  isolation: isolate;
+}
+
 .courseRow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -851,76 +832,64 @@
 .cta {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   margin-top: clamp(64px, 8vw, 104px);
+}
+
+.ctaArtwork {
+  position: relative;
+  width: min(92%, 1500px);
+  margin-inline: auto;
   overflow: hidden;
-  padding: clamp(28px, 4vw, 48px);
-  border-radius: 36px;
-  background: var(--test-banner, linear-gradient(120deg, #0b1324 0%, #172554 60%, #1d4ed8 130%));
-  color: #fff;
-  box-shadow: 0 40px 80px -50px #1e3a8a;
+  border: 1px solid #60d6f080;
+  border-radius: 18px;
+  box-shadow: 0 16px 38px -24px #020617b3;
 }
 
-.ctaContent {
-  flex: 1 1 520px;
-  max-width: 720px;
-}
-
-.ctaGlow {
-  position: absolute;
-  inset: -50% -10% auto auto;
-  z-index: -1;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #7dd3fc4d, transparent 65%);
-  animation: drift 10s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  to { transform: translate(-80px, 60px); }
-}
-
-.ctaTag {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: #bae6fd;
-  color: #0c4a6e;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.cta h2 {
-  margin-top: 14px;
-  font-size: clamp(28px, 3.6vw, 46px);
-  font-weight: 650;
-  letter-spacing: -.04em;
-  line-height: 1.05;
-}
-
-.ctaContent > p:nth-of-type(2),
-.ctaContent .ctaTagline {
-  max-width: 520px;
-  margin-top: 10px;
-  color: #cbd5e1;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.ctaContent .ctaTagline {
-  color: #7dd3fc;
-  font-weight: 650;
+.ctaImage {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .ctaButtons {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  z-index: 1;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
+  white-space: nowrap;
+}
+
+.ctaButtons .primary {
+  position: relative;
+  min-height: 46px;
+  padding-left: 22px;
+  border: 1px solid #8df7ff;
+  font-style: italic;
+  font-weight: 800;
+  box-shadow: 0 0 8px #7df5ff, 0 0 20px #29dfffbd, inset 0 0 12px #ffffff66;
+}
+
+.ctaButtons .ctaArrow {
+  width: 36px;
+  height: 36px;
+}
+
+.ctaButtons .ghostLight {
+  min-height: 46px;
+  border-color: #d08affb8;
+  background: #130b3fd9;
+  font-weight: 750;
+  box-shadow: inset 0 0 16px #b44dff20;
+}
+
+.ctaButtons .ghostLight:hover {
+  border-color: #ef9bff;
+  background: #7b2bca70;
+  box-shadow: 0 0 22px #c55bff60;
 }
 
 /* ─────────── Responsive ─────────── */
@@ -988,6 +957,30 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .cta {
+    overflow: visible;
+  }
+
+  .ctaArtwork {
+    width: 96%;
+    border-radius: 14px;
+  }
+
+  .ctaButtons {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: 0 12px 16px;
+    background: #090a35;
+    white-space: normal;
+  }
+
+  .ctaButtons .primary,
+  .ctaButtons .ghostLight {
+    min-height: 42px;
+    font-size: 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1005,8 +998,7 @@
   }
 
   .heroVisual::before { animation: none; }
-  .float,
-  .ctaGlow {
+  .float {
     animation: none;
   }
 }
@@ -1024,3 +1016,4 @@
 @media (prefers-reduced-motion: reduce) {
   .subjectPanel { animation: none; }
 }
+
