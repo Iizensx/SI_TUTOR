@@ -9,6 +9,7 @@ import type { Course, Subject } from "@/lib/catalog";
 import { formatCoursePrice } from "@/lib/catalog";
 import styles from "./home.module.css";
 
+
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function Arrow({ size = 16 }: { size?: number }) {
@@ -47,7 +48,7 @@ function Hero() {
         </motion.p>
         <motion.div className={styles.ctas} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.5 }}>
           <Link href="/subjects" className={styles.primary}>
-            Explore subjects <span className={styles.ctaArrow}><Arrow /></span>
+            Explore Courses <span className={styles.ctaArrow}><Arrow /></span>
           </Link>
           <Link href="/pricing" className={styles.secondary}>View pricing</Link>
         </motion.div>
@@ -175,7 +176,7 @@ function HowItWorks() {
 
 function PopularCourses({ courses, subjectNames }: { courses: readonly Course[]; subjectNames: Record<string, string> }) {
   return (
-    <section className={styles.section} aria-labelledby="popular-title">
+    <section className={`${styles.section} ${styles.featuredSection}`} aria-labelledby="popular-title">
       <motion.div className={`${styles.sectionHead} ${styles.sectionHeadRow}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <div>
           <p className={styles.eyebrow}>FEATURED</p>
@@ -225,22 +226,26 @@ function CtaBand() {
   return (
     <motion.section
       className={styles.cta}
-      aria-labelledby="cta-title"
       initial={{ opacity: 0, y: 40, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.8, ease }}
     >
-      <span className={styles.ctaGlow} aria-hidden="true" />
-      <div className={styles.ctaContent}>
-        <p className={styles.ctaTag}>YOUR FUTURE STARTS HERE</p>
-        <h2 id="cta-title">Learn Today.<br />Lead Tomorrow.</h2>
-        <p>Unlock your potential with AI-powered learning, personalised lessons and practical skills for your future.</p>
-        <p className={styles.ctaTagline}>Learn Anytime · Anywhere · At Your Own Pace</p>
-      </div>
-      <div className={styles.ctaButtons}>
-        <Link href="/subjects" className={styles.primary}>Explore Courses <span className={styles.ctaArrow}><Arrow /></span></Link>
-        <Link href="/signup" className={styles.ghostLight}>Create Free Account</Link>
+      <div className={styles.ctaArtwork}>
+        <Image
+          src="/home/ielts-complete-package-banner-wide.png"
+          alt="IELTS Complete Package with Listening, Speaking, Reading and Writing sections, offered for $99 AUD"
+          width={2173}
+          height={724}
+          unoptimized
+          className={styles.ctaImage}
+        />
+        <div className={styles.ctaButtons}>
+          <Link href="/pricing" className={styles.primary}>
+            Promotion Package <span className={styles.ctaArrow}><Arrow /></span>
+          </Link>
+          <Link href="/signup" className={styles.ghostLight}>Create Free Account</Link>
+        </div>
       </div>
     </motion.section>
   );

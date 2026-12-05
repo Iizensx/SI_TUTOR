@@ -13,7 +13,6 @@ const footerLinks = [
 const legalLinks = [
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms-and-conditions", label: "Terms and Conditions" },
-  { href: "/refund-policy", label: "Refund Policy" },
 ];
 
 export default function Footer() {
@@ -23,14 +22,14 @@ export default function Footer() {
         <div className={styles.mainRow}>
           <div className={styles.brandBlock}>
             <Link className={styles.brand} href="/" aria-label="SI Tutor home">
-              <Image src="/brand/si-navbar-logo-flat-silver.png" alt="" width={54} height={54} className={styles.brandLogo} unoptimized />
+              <Image src="/brand/si-navbar-logo-flat-silver.png" alt="" width={64} height={64} className={styles.brandLogo} unoptimized />
               <span className={styles.brandCopy}>
                 <span className={styles.brandName}>SI TUTOR</span>
                 <span className={styles.brandTagline}>SUPER INTELLIGENCE TUTOR</span>
               </span>
             </Link>
             <p className={styles.description}>
-              Explore courses, learn at your own pace, and keep track of your progress.
+              Learn smarter, explore courses, and track your progress at your own pace.
             </p>
           </div>
 
