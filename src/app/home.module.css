@@ -656,7 +656,7 @@
 
 
 
-/* TestColorButton draws its own page light, so the blue layers step aside. */
+/* TestColorButton keeps each section's light/dark background treatment. */
 :global(html[data-test-color]) .page { background: none; }
 :global(html[data-test-color]) .glow { display: none; }
 :global(html[data-test-color]) .howSection .stepIcon,
