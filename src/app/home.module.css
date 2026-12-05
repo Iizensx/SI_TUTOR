@@ -79,9 +79,9 @@
   transform: translateX(-50%);
   background: linear-gradient(
     180deg,
-    transparent 0%,
-    #0d314612 48%,
-    #0d314680 82%,
+    #081b2de6 0%,
+    #0b2c40c7 35%,
+    #0d314680 70%,
     #0d3146 100%
   );
   content: "";
