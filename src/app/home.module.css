@@ -63,6 +63,31 @@
   margin-inline: auto;
 }
 
+.heroInner {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(72px, 14vh, 150px);
+}
+
+/* Full-bleed lower wash joins the Hero background to Categories. */
+.heroInner::before {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #0d314612 48%,
+    #0d314680 82%,
+    #0d3146 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .fullBand {
   position: relative;
   left: 50%;
@@ -481,7 +506,7 @@
   padding-inline: 7vw;
   padding-bottom: clamp(48px, 7vw, 88px);
   isolation: isolate;
-  background: linear-gradient(180deg, transparent 0%, #071f30 260px, #071f30 calc(100% - 260px), #071f30 100%);
+  background: linear-gradient(180deg, #0d3146 0%, #101a32 100%);
   --band-glow-a: #38bdf824;
   --band-glow-b: #7c3aed1c;
 }
@@ -666,7 +691,7 @@
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(32px, 5vw, 64px);
-  background: linear-gradient(180deg, #071f30 0%, #164b70 260px, #164b70 calc(100% - 260px), #164b70 100%);
+  background: linear-gradient(180deg, #101a32 0%, #164b70 100%);
   --band-glow-a: #38d8ff30;
   --band-glow-b: #82aaff22;
 }
@@ -728,7 +753,7 @@
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(52px, 7vw, 88px);
-  background: linear-gradient(180deg, #164b70 0%, #071f30 260px, #071f30 calc(100% - 260px), #071f30 100%);
+  background: linear-gradient(180deg, #164b70 0%, #101a32 100%);
   --band-glow-a: #7c3aed24;
   --band-glow-b: #38bdf824;
 }
@@ -857,7 +882,7 @@
   margin-top: 0;
   margin-bottom: -56px;
   padding-block: clamp(40px, 6vw, 76px) calc(clamp(40px, 6vw, 76px) + 56px);
-  background: linear-gradient(180deg, #071f30 0%, #164b70 260px, #164b70 calc(100% - 260px), #061c2b 100%);
+  background: linear-gradient(180deg, #101a32 0%, #061c2b 100%);
   --band-glow-a: #34d7ef29;
   --band-glow-b: #7c3aed20;
 }
