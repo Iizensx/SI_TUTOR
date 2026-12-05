@@ -3,14 +3,16 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
   flex-direction: column;
   align-items: center;
-  /* Card stays centred in the viewport; logo and footer are pinned to the edges */
+  /* Keep the auth card centred in the available viewport. */
   justify-content: center;
-  padding: 78px clamp(14px, 4vw, 48px);
+  padding: clamp(20px, 4vh, 42px) clamp(14px, 4vw, 48px);
   overflow: hidden;
   background: #9fd0f0 url("/auth/sky-clouds.jpg") center bottom / cover no-repeat;
+  background-attachment: fixed;
 }
 
 .sky {
@@ -67,23 +69,10 @@
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
-/* ─────────── Top bar & footer ─────────── */
-.footer {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  translate: -50% 0;
-  width: min(calc(100% - 28px), 1100px);
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  color: #475569;
-  font-size: 12px;
-}
-
 /* ─────────── Card ─────────── */
 .card {
   display: grid;
+  flex: 0 0 auto;
   width: min(100%, 1100px);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
   gap: 12px;
@@ -216,6 +205,12 @@
   color: #64748b;
   font-size: 14px;
   line-height: 1.6;
+}
+
+.page[data-mode="signup"] .subtitle {
+  max-width: 320px;
+  margin-bottom: 34px;
+  line-height: 1.7;
 }
 
 /* ─────────── Underline fields (floating labels) ─────────── */
@@ -903,7 +898,7 @@
 
 @media (max-width: 520px) {
   .page {
-    padding: 78px 10px;
+    padding: 20px 10px;
   }
 
   .card {
@@ -932,11 +927,6 @@
     justify-content: center;
   }
 
-  .footer {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

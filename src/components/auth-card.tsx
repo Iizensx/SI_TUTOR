@@ -121,10 +121,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
           </LayoutGroup>
         </motion.div>
 
-        <footer className={styles.footer}>
-          <span>© 2026 SI Tutor</span>
-          <span>Learn at your pace. Grow beyond limits.</span>
-        </footer>
       </main>
     </MotionConfig>
   );

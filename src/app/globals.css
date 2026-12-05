@@ -157,6 +157,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Auth pages use a focused, full-screen layout without either site footer. */
+body:has(main[data-mode="login"]) footer,
+body:has(main[data-mode="signup"]) footer {
+  display: none;
+}
+
 @layer base {
   h1,
   h2,
