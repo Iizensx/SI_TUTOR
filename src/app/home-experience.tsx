@@ -50,7 +50,7 @@ function Hero() {
           <Link href="/subjects" className={styles.primary}>
             Explore Courses <span className={styles.ctaArrow}><Arrow /></span>
           </Link>
-          <Link href="/pricing" className={styles.secondary}>View pricing</Link>
+          <Link href="/pricing" className={styles.secondary}>View Pricing</Link>
         </motion.div>
       </div>
 
