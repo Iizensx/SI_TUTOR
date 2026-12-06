@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountMenu } from "./account-menu";
 import { useAuth } from "./auth-provider";
-import { TestColorButton } from "./test-color-button";
 
 import styles from "./site-header.module.css";
 
@@ -52,14 +51,13 @@ export function SiteHeader() {
         <nav className={styles.navigation} aria-label="Main navigation">
           <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closeMenu}>Home</Link>
           <Link href="/subjects" aria-current={pathname === "/subjects" ? "page" : inSubjects ? "location" : undefined} onClick={closeMenu}>
-            Subjects
+            Courses
           </Link>
           <Link href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined} onClick={closeMenu}>Pricing</Link>
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} onClick={closeMenu}>About</Link>
         </nav>
 
         <div className={styles.actions}>
-          <TestColorButton />
           {loading ? <span role="status" aria-label="Loading account">…</span> : user ? (
             <AccountMenu key={user.id} user={user} />
           ) : (
