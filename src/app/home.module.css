@@ -506,7 +506,13 @@
   padding-inline: 7vw;
   padding-bottom: clamp(48px, 7vw, 88px);
   isolation: isolate;
-  background: linear-gradient(180deg, #0d3146 0%, #101a32 100%);
+  background: linear-gradient(
+    180deg,
+    #0d3146 0%,
+    #061728 8%,
+    #061728 92%,
+    #091b2c 100%
+  );
   --band-glow-a: #38bdf824;
   --band-glow-b: #7c3aed1c;
 }
@@ -691,7 +697,13 @@
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(32px, 5vw, 64px);
-  background: linear-gradient(180deg, #101a32 0%, #164b70 100%);
+  background: linear-gradient(
+    180deg,
+    #091b2c 0%,
+    #0b2940 8%,
+    #0b2940 92%,
+    #071525 100%
+  );
   --band-glow-a: #38d8ff30;
   --band-glow-b: #82aaff22;
 }
@@ -753,7 +765,13 @@
   position: relative;
   isolation: isolate;
   padding-bottom: clamp(52px, 7vw, 88px);
-  background: linear-gradient(180deg, #164b70 0%, #101a32 100%);
+  background: linear-gradient(
+    180deg,
+    #071525 0%,
+    #040e19 8%,
+    #040e19 92%,
+    #101a32 100%
+  );
   --band-glow-a: #7c3aed24;
   --band-glow-b: #38bdf824;
 }

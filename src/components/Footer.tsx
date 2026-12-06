@@ -4,10 +4,10 @@ import { Camera, Code2, Mail, MapPin, Music2, Phone } from "lucide-react";
 import styles from "./footer.module.css";
 
 const footerLinks = [
-  { href: "/subjects", label: "Subjects" },
+  { href: "/subjects", label: "Courses" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
-  { href: "/my-courses", label: "My Courses" },
+  { href: "/about", label: "About Us" },
+  { href: "/my-courses", label: "My Learning" },
 ];
 
 const legalLinks = [
