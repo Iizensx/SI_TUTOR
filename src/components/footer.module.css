@@ -3,17 +3,18 @@
   z-index: 10;
   width: 100%;
   margin-top: 56px;
-  border-top: 1px solid rgba(79, 199, 231, .36);
+  border-top: 3px solid rgba(79, 199, 231, .45);
   background: #071d2c;
   color: #c2d2df;
 }
 
 .footer::before {
   position: absolute;
-  top: -1px;
+  top: -4px;
   left: 7%;
-  width: 100px;
-  height: 2px;
+  width: 120px;
+  height: 5px;
+  border-radius: 0 0 3px 3px;
   background: #49c7e8;
   content: "";
 }
@@ -202,7 +203,7 @@
 .amexCard { border-color: #176bc0; background: #176bc0; color: #fff; font-size: 6px; font-weight: 850; line-height: 1.05; letter-spacing: .025em; text-align: center; }
 .googlePayCard { display: flex; justify-content: center; gap: 3px; color: #444; font-size: 10px; font-weight: 650; }
 .googlePayCard b { background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 47%, #fbbc05 47% 70%, #ea4335 70% 88%, #4285f4 88%); background-clip: text; color: transparent; font-size: 15px; font-weight: 800; }
-.copyright { align-self: center; justify-self: start; margin: 0; color: #aebfcf; font-size: 11px; white-space: nowrap; }
+.copyright { align-self: center; justify-self: start; margin: 0; color: #aebfcf; font-size: 13px; white-space: nowrap; }
 .follow { justify-self: end; }
 
 @media (max-width: 680px) {

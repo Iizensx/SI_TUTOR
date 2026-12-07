@@ -1,9 +1,21 @@
 /* Temporary: the site-wide look behind TestColorButton.
    Login and admin have no site header, so they keep their own design. */
+/* Default look is midnight navy (button "Set 1"): the root layout renders <html data-test-color="3">.
+   TestColorButton overrides the hue and strength inline; the original blue removes the attribute. */
+html {
+  --test-hue: 235;
+  --test-chroma: 0.9;
+}
+
 html[data-test-color]:has(> body > header) {
   --deep: oklch(.205 calc(.044 * var(--test-chroma)) var(--test-hue));
   --base: oklch(.3 calc(.07 * var(--test-chroma)) var(--test-hue));
   --glow: oklch(.5 calc(.105 * var(--test-chroma)) var(--test-hue));
+  --test-band-dark: oklch(.17 calc(.035 * var(--test-chroma)) var(--test-hue));
+  --test-band-mid: oklch(.205 calc(.042 * var(--test-chroma)) var(--test-hue));
+  --test-band-surface: oklch(.235 calc(.05 * var(--test-chroma)) var(--test-hue));
+  --test-band-light: oklch(.27 calc(.055 * var(--test-chroma)) var(--test-hue));
+  --test-band-deep: oklch(.145 calc(.03 * var(--test-chroma)) var(--test-hue));
 
   --page-background: var(--deep);
   --navy-main: oklch(.31 calc(.065 * var(--test-chroma)) var(--test-hue));
@@ -12,6 +24,12 @@ html[data-test-color]:has(> body > header) {
   --test-surface: var(--navy-main);
   --test-raised: oklch(.43 calc(.085 * var(--test-chroma)) var(--test-hue));
   --test-banner: linear-gradient(120deg, var(--deep), var(--navy-main) 55%, var(--glow) 125%);
+  /* Courses page: lines, accents and light text follow the set instead of fixed teal. */
+  --test-line: color-mix(in srgb, var(--cyan) 22%, var(--navy-main));
+  --test-accent: var(--cyan);
+  --test-accent-soft: color-mix(in srgb, var(--cyan) 80%, #fff);
+  --test-soft-text: color-mix(in srgb, var(--cyan) 55%, #fff);
+  --test-cta-ink: var(--deep);
 
   background: var(--deep);
 
@@ -60,6 +78,40 @@ html[data-test-color]:has(> body > header) {
     border-color: color-mix(in oklab, var(--cyan) 36%, transparent);
     background: var(--deep);
   }
+}
+
+/* Set 3 is the supplied midnight-navy reference; keep it visibly blue. */
+/* Same values TestColorButton sets inline, so the first load matches clicking to it. */
+html[data-test-color="3"]:has(> body > header) {
+  --test-hue: 225;
+  --test-chroma: 0.72;
+  --deep: #0b1225;
+  --base: #172947;
+  --glow: #3b5885;
+  --navy-main: #142746;
+  --navy-light: #20385f;
+  --cyan: #9bcaff;
+  --test-band-dark: #0b1830;
+  --test-band-mid: #142746;
+  --test-band-surface: #1b3154;
+  --test-band-light: #263f68;
+  --test-band-deep: #081326;
+  --test-raised: #2a4672; /* active items (e.g. Courses sidebar) in navy, not teal */
+}
+
+/* Set 4 is bright sky blue, with darker bands for readable contrast. */
+html[data-test-color="4"]:has(> body > header) {
+  --deep: #10345a;
+  --base: #1b5990;
+  --glow: #79c9ff;
+  --navy-main: #174b76;
+  --navy-light: #2a6fa7;
+  --cyan: #bdeeff;
+  --test-band-dark: #123c63;
+  --test-band-mid: #1a5783;
+  --test-band-surface: #22679b;
+  --test-band-light: #327eaf;
+  --test-band-deep: #0c2b4a;
 }
 
 @keyframes test-color-light {

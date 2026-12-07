@@ -6,7 +6,7 @@
   gap: 10px;
   padding: 0 8px 0 18px;
   border: 1px solid #e2e8f0;
-  border-color: #28516b;
+  border-color: var(--test-line, #28516b);
   border-radius: 999px;
   background: color-mix(in srgb, var(--navy-main) 94%, transparent);
   color: #bdcede;
@@ -16,8 +16,8 @@
 }
 
 .search:focus-within {
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 4px #38bdf833, 0 14px 30px -22px #00000099;
+  border-color: var(--test-accent, #38bdf8);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--test-accent, #38bdf8) 20%, transparent), 0 14px 30px -22px #00000099;
 }
 
 .search input {
@@ -114,7 +114,7 @@
   padding: 0 8px;
   border-radius: 8px;
   background: var(--navy-light);
-  color: #bae6fd;
+  color: var(--test-soft-text, #bae6fd);
   font-size: 12px;
   font-weight: 650;
   cursor: pointer;
@@ -130,7 +130,7 @@
 }
 
 .t-clear-btn:focus-visible {
-  outline-color: #38bdf8;
+  outline-color: var(--test-accent, #38bdf8);
   outline: 2px solid #125dcc;
   outline-offset: -2px;
 }
@@ -282,7 +282,7 @@
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, #7dd3fc55, transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--test-accent-soft, #7dd3fc) 33%, transparent), transparent 65%);
   animation: banner-glow 8s ease-in-out infinite alternate;
 }
 
@@ -300,7 +300,7 @@
   border: 1px solid #ffffff2e;
   border-radius: 999px;
   background: #ffffff14;
-  color: #bae6fd;
+  color: var(--test-soft-text, #bae6fd);
   font-size: 12px;
   font-weight: 600;
 }
@@ -327,8 +327,8 @@
   margin-top: 16px;
   padding: 10px 18px;
   border-radius: 999px;
-  background: linear-gradient(100deg, #bae6fd, #7dd3fc);
-  color: #0c4a6e;
+  background: linear-gradient(100deg, var(--test-soft-text, #bae6fd), var(--test-accent-soft, #7dd3fc));
+  color: var(--test-cta-ink, #0c4a6e);
   font-size: 13.5px;
   font-weight: 700;
   transition: transform .2s;
@@ -368,7 +368,7 @@
   top: calc(var(--site-header-clearance) + 8px);
   padding: 12px;
   border: 1px solid #e2e8f0;
-  border-color: #24465f;
+  border-color: var(--test-line, #24465f);
   border-radius: 24px;
   background: color-mix(in srgb, var(--navy-main) 91%, transparent);
   backdrop-filter: blur(10px);
@@ -467,7 +467,7 @@
 
 .sidebar a[aria-current="page"] .sidebarCount {
   background: var(--navy-main);
-  color: #7dd3fc;
+  color: var(--test-accent-soft, #7dd3fc);
 }
 
 .sidebar a:focus-visible {
@@ -500,7 +500,7 @@
   gap: 18px;
   overflow: hidden;
   padding: 22px 24px;
-  border-color: color-mix(in srgb, var(--accent) 35%, #24465f);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--test-line, #24465f));
   border-radius: 24px;
   background: var(--tone);
   box-shadow: 0 16px 36px -30px #000000cc;
@@ -557,7 +557,7 @@
 }
 
 .subjectCard:focus-visible {
-  outline-color: #38bdf8;
+  outline-color: var(--test-accent, #38bdf8);
   outline-offset: 3px;
 }
 
@@ -656,7 +656,7 @@
   gap: 8px;
   min-height: 42px;
   padding: 0 6px 0 16px;
-  border: 1px solid #28516b;
+  border: 1px solid var(--test-line, #28516b);
   border-radius: 999px;
   background: var(--navy-main);
   color: #bdcede;
@@ -679,7 +679,7 @@
   display: inline-flex;
   gap: 2px;
   padding: 4px;
-  border: 1px solid #28516b;
+  border: 1px solid var(--test-line, #28516b);
   border-radius: 999px;
   background: var(--navy-main);
 }
@@ -717,7 +717,7 @@
 .courseCard {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #24465f;
+  border: 1px solid var(--test-line, #24465f);
   border-radius: 24px;
   background: var(--navy-main);
   box-shadow: 0 16px 36px -30px #000000cc;
@@ -727,7 +727,7 @@
 .courseCard:hover,
 .courseCard:focus-within {
   transform: translateY(-5px);
-  border-color: #38bdf8;
+  border-color: var(--test-accent, #38bdf8);
   box-shadow: 0 26px 50px -30px #000000cc;
 }
 
@@ -774,8 +774,8 @@
 
 .courseCategory {
   left: 10px;
-  background: #071f30e8;
-  color: #bae6fd;
+  background: color-mix(in srgb, var(--test-band-deep, #071f30) 91%, transparent);
+  color: var(--test-soft-text, #bae6fd);
 }
 
 .coursePrice {
@@ -885,7 +885,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #38bdf8;
+  color: var(--test-accent, #38bdf8);
   font-size: 12.5px;
   font-weight: 650;
   transition: gap .2s;
@@ -916,7 +916,7 @@
   justify-items: center;
   gap: 12px;
   padding: 48px 20px;
-  border: 1.5px dashed #365a73;
+  border: 1.5px dashed var(--test-line, #365a73);
   border-radius: 24px;
   color: #bdcede;
   text-align: center;
@@ -978,7 +978,7 @@
   .sidebar a {
     min-height: 42px;
     padding-right: 12px;
-    border: 1px solid #28516b;
+    border: 1px solid var(--test-line, #28516b);
     border-radius: 999px;
     background: var(--navy-main);
   }
@@ -1042,3 +1042,31 @@
 
 /* TestColorButton draws its own page light. */
 :global(html[data-test-color]) .subjectPage::before { display: none; }
+
+/* ============ Hero-style background (all colour sets) ============
+   Same navy as the Home hero, with its faint grid at the top, then the blue keeps
+   fading gradually down the whole page (no white). */
+:global(html[data-pattern="paper"]) .subjectPage {
+  background: linear-gradient(180deg,
+    var(--deep, #061c2b) 0,
+    var(--base, #0d3146) 640px,
+    color-mix(in srgb, var(--base, #0d3146) 70%, var(--glow, #1b668d)) 100%);
+}
+:global(html[data-pattern="paper"]) .subjectPage::before {
+  --c: clamp(48px, 4.4vw, 68px);
+  --grid-line: color-mix(in srgb, var(--cyan) 5%, transparent);
+  --tile-light: color-mix(in srgb, var(--cyan) 3.5%, transparent);
+  --tile-dark: #0000001a;
+  display: block;
+  inset: -100px 0 auto;
+  height: 900px;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 50% 0 / var(--c) var(--c),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 50% 0 / var(--c) var(--c),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0) calc(50% + var(--c)) var(--c) / calc(var(--c) * 5) calc(var(--c) * 3),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0) calc(50% + var(--c) * 4) calc(var(--c) * 2) / calc(var(--c) * 7) calc(var(--c) * 4),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0) calc(50% + var(--c) * 2) 0 / calc(var(--c) * 3) calc(var(--c) * 4),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0) calc(50% + var(--c) * 5) var(--c) / calc(var(--c) * 7) calc(var(--c) * 3);
+  /* grid fades out as it goes down */
+  mask-image: linear-gradient(180deg, #000 30%, transparent 95%);
+}

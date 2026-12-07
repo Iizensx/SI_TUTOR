@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
 
 import type { Course, Subject } from "@/lib/catalog";
@@ -85,43 +85,116 @@ const categoryPosters: Record<string, string> = {
   engineering: "/home/category-posters/cards/engineering.jpg",
   citizenship: "/home/category-posters/cards/citizenship.jpg",
 };
-function Categories({ subjects }: { subjects: readonly Subject[] }) {
+// Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
+function tiltCard(event: PointerEvent<HTMLElement>) {
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  card.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+  card.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+}
+
+function resetTilt(event: PointerEvent<HTMLElement>) {
+  event.currentTarget.style.removeProperty("--rx");
+  event.currentTarget.style.removeProperty("--ry");
+}
+
+function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; courseCounts: Record<string, number> }) {
+  const gridRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+
+  // The card crossing the middle of the screen is named under the sticky title.
+  useEffect(() => {
+    const items = gridRef.current?.querySelectorAll<HTMLElement>("li[data-index]");
+    if (!items?.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  const current = subjects[active];
+
   return (
     <section className={`${styles.section} ${styles.categorySection}`} id="subjects" aria-labelledby="subjects-title">
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <p className={styles.eyebrow}>CATEGORIES</p>
-        <h2 id="subjects-title">Choose a <span className={styles.highlight}>Categories</span></h2>
+        <h2 id="subjects-title">Choose <span className={styles.highlight}>Categories</span></h2>
         <p>Explore the subjects you can learn with SI Tutor.</p>
+        {current && (
+          <div className={styles.categoryNow} aria-hidden="true">
+            <span className={styles.categoryNowCount}>
+              {String(active + 1).padStart(2, "0")}<small> / {String(subjects.length).padStart(2, "0")}</small>
+            </span>
+            <span key={current.slug} className={styles.categoryNowName}>
+              <Arrow size={18} /> {current.name}
+            </span>
+          </div>
+        )}
       </motion.div>
 
-      <ul className={styles.categoryGrid}>
-        {subjects.map((subject, index) => (
-          <motion.li
-            key={subject.slug}
-            className={styles.categoryItem}
-            data-slug={subject.slug}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.7, ease, delay: index * 0.08 }}
-          >
-            <Link href={`/subjects/${subject.slug}`} className={styles.categoryCard} aria-label={`View ${subject.name} courses`}>
-              <span className={styles.categoryVisual}>
-                <Image
-                  className={styles.categoryPoster}
-                  src={categoryPosters[subject.slug] ?? subject.image}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
-                />
-              </span>
-              <span className={styles.categoryAction}>
-                View Courses
-                <span className={styles.categoryArrow}><Arrow size={18} /></span>
-              </span>
-            </Link>
-          </motion.li>
-        ))}
+      <ul className={styles.categoryGrid} ref={gridRef}>
+        {subjects.map((subject, index) => {
+          const count = courseCounts[subject.slug] ?? 0;
+          return (
+            <motion.li
+              key={subject.slug}
+              className={styles.categoryItem}
+              data-slug={subject.slug}
+              data-index={index}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, ease, delay: index * 0.08 }}
+            >
+              <Link
+                href={`/subjects/${subject.slug}`}
+                className={styles.categoryCard}
+                aria-label={`View ${subject.name} courses`}
+                onPointerMove={tiltCard}
+                onPointerLeave={resetTilt}
+                onPointerEnter={() => setActive(index)}
+              >
+                <span className={styles.categoryVisual} data-category={subject.slug}>
+                  <Image
+                    className={styles.categoryPoster}
+                    src={categoryPosters[subject.slug] ?? subject.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
+                  />
+                  {subject.slug === "hsc" && (
+                    <Image
+                      className={`${styles.categoryPoster} ${styles.categoryPosterSet3}`}
+                      src="/home/category-posters/cards/hsc-set3-bright.png"
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 116vw, (max-width: 1099px) 58vw, 39vw"
+                    />
+                  )}
+                </span>
+                <span className={styles.categoryAction}>
+                  View Courses
+                  <span className={styles.categoryArrow}><Arrow size={18} /></span>
+                </span>
+                <span className={styles.categoryInfo} aria-hidden="true">
+                  <span>
+                    <strong>{subject.name}</strong>
+                    <small>{count} {count === 1 ? "course" : "courses"}</small>
+                  </span>
+                  <span className={styles.categoryInfoGo}>Explore <Arrow size={15} /></span>
+                </span>
+              </Link>
+            </motion.li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -174,6 +247,14 @@ function HowItWorks() {
 
 /* ─────────── Popular courses ─────────── */
 
+// Feeds the pointer position to CSS (--mx / --my) for the card spotlight.
+function trackPointer(event: PointerEvent<HTMLElement>) {
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty("--mx", `${event.clientX - box.left}px`);
+  card.style.setProperty("--my", `${event.clientY - box.top}px`);
+}
+
 function PopularCourses({ courses, subjectNames }: { courses: readonly Course[]; subjectNames: Record<string, string> }) {
   return (
     <section className={`${styles.section} ${styles.fullBand} ${styles.featuredSection}`} aria-labelledby="popular-title">
@@ -193,6 +274,7 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, ease, delay: index * 0.08 }}
+            onPointerMove={trackPointer}
           >
             <Link href={`/courses/${course.slug}`}>
               <span className={styles.courseMedia}>
@@ -270,11 +352,41 @@ function CtaBand() {
 export function HomeExperience({
   subjects,
   popular,
+  courseCounts,
 }: {
   subjects: readonly Subject[];
   popular: readonly Course[];
+  courseCounts: Record<string, number>;
 }) {
   const subjectNames = Object.fromEntries(subjects.map((subject) => [subject.slug, subject.name]));
+
+  // Marks each section while it is on screen; Set 3 CSS uses data-shown for its staged reveal.
+  // The mark is cleared once a section is fully off screen, so the reveal plays again on return.
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>("#home main section");
+    const show = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) (entry.target as HTMLElement).dataset.shown = "";
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -20% 0px" },
+    );
+    const reset = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) delete (entry.target as HTMLElement).dataset.shown;
+      }
+    });
+    sections.forEach((section) => {
+      show.observe(section);
+      reset.observe(section);
+    });
+    return () => {
+      show.disconnect();
+      reset.disconnect();
+    };
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className={styles.page} id="home">
@@ -283,7 +395,7 @@ export function HomeExperience({
           <div className={`${styles.inner} ${styles.heroInner}`}>
             <Hero />
           </div>
-          <Categories subjects={subjects} />
+          <Categories subjects={subjects} courseCounts={courseCounts} />
           <div className={styles.inner}>
             <HowItWorks />
             <PopularCourses courses={popular} subjectNames={subjectNames} />
