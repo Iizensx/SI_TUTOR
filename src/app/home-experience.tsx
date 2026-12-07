@@ -90,7 +90,7 @@ function Categories({ subjects }: { subjects: readonly Subject[] }) {
     <section className={`${styles.section} ${styles.categorySection}`} id="subjects" aria-labelledby="subjects-title">
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <p className={styles.eyebrow}>CATEGORIES</p>
-        <h2 id="subjects-title">Choose a <span className={styles.highlight}>Category</span></h2>
+        <h2 id="subjects-title">Choose a <span className={styles.highlight}>Categories</span></h2>
         <p>Explore the subjects you can learn with SI Tutor.</p>
       </motion.div>
 
@@ -232,14 +232,30 @@ function CtaBand() {
       transition={{ duration: 0.8, ease }}
     >
       <div className={styles.ctaArtwork}>
-        <Image
-          src="/home/ielts-complete-package-banner-wide.png"
-          alt="IELTS Complete Package with Listening, Speaking, Reading and Writing sections, offered for $99 AUD"
-          width={2173}
-          height={724}
-          unoptimized
-          className={styles.ctaImage}
-        />
+        <div className={styles.promoCopy}>
+          <span className={styles.promoBadge}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 1.8 4.8 13h5.7l-.8 9.2L19.2 10h-5.8l-.2-8.2Z" /></svg>
+            Special Offer
+          </span>
+          <h2>IELTS <span>Complete Package</span></h2>
+          <p>Master all 4 IELTS sections with a structured, AI-powered learning program, practice tests, and personal progress tracking.</p>
+          <strong className={styles.promoTagline}>Learn Anytime · Anywhere · At Your Own Pace</strong>
+        </div>
+
+        <div className={styles.promoSections} aria-label="Includes all four IELTS sections">
+          <Link href="/courses/ielts-listening" className={`${styles.promoSection} ${styles.promoListening}`} aria-label="Open IELTS Listening Foundations"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 26v-3a17 17 0 0 1 34 0v3M7 25h6v13H9a2 2 0 0 1-2-2V25Zm34 0h-6v13h4a2 2 0 0 0 2-2V25ZM20 31v7m4-10v13m4-17v20m4-15v10" /></svg><strong>Listening</strong></Link>
+          <Link href="/courses/ielts-speaking" className={`${styles.promoSection} ${styles.promoSpeaking}`} aria-label="Open IELTS Speaking Foundations"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="25" rx="7" /><path d="M11 22a13 13 0 0 0 26 0M24 35v8m-8 0h16M21 12h6m-6 6h6" /></svg><strong>Speaking</strong></Link>
+          <Link href="/courses/ielts-reading" className={`${styles.promoSection} ${styles.promoReading}`} aria-label="Open IELTS Reading Foundations"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-6-5-13-5-19-3v29c7-2 13-2 19 3m0-29c6-5 13-5 19-3v29c-7-2-13-2-19 3V12Zm-13 3c4-.4 7 .2 10 2m-10 5c4-.4 7 .2 10 2m16-9c-4-.4-7 .2-10 2m10 5c-4-.4-7 .2-10 2" /></svg><strong>Reading</strong></Link>
+          <Link href="/courses/ielts-writing" className={`${styles.promoSection} ${styles.promoWriting}`} aria-label="Open IELTS Writing Foundations"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m8 34 4 7 7-4L39 17l-7-7L12 30l-4 4Zm21-20 7 7M7 42h34" /></svg><strong>Writing</strong></Link>
+        </div>
+
+        <div className={styles.promoDeal}>
+          <span className={styles.bestValue}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Zm2 15h14" /></svg><strong>Best Value</strong></span>
+          <h3>4 IELTS Sections <span>(Complete Package)</span></h3>
+          <div className={styles.promoPrice}><del>$236</del><strong>$199</strong><span>AUD</span></div>
+          <span className={styles.packageDeal}>Package Deal</span>
+        </div>
+
         <div className={styles.ctaButtons}>
           <Link href="/pricing" className={styles.primary}>
             Promotion Package <span className={styles.ctaArrow}><Arrow /></span>

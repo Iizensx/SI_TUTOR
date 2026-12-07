@@ -52,7 +52,7 @@
 
 .brandName {
   color: #cbd5e1;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -.045em;
   line-height: 1;
@@ -60,7 +60,7 @@
 
 .brandTagline {
   color: #aebfcf;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .035em;
   line-height: 1.2;
@@ -70,7 +70,7 @@
   max-width: 350px;
   margin: 18px 0 0;
   color: #b9cad8;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
 }
 
@@ -80,7 +80,7 @@
   display: block;
   margin-bottom: 14px;
   color: #70d8ee;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -96,7 +96,7 @@
   width: fit-content;
   border-radius: 3px;
   color: #e3edf5;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   transition: color .2s ease;
 }
@@ -106,7 +106,7 @@
 
 .contact, .follow { min-width: 0; }
 .contact .navLabel, .follow .navLabel { margin: 0 0 14px; }
-.follow .navLabel { margin-bottom: 12px; font-size: 10px; letter-spacing: .12em; }
+.follow .navLabel { margin-bottom: 12px; font-size: 13px; letter-spacing: .12em; }
 
 .contactDetails {
   display: grid;
@@ -121,7 +121,7 @@
   align-items: flex-start;
   gap: 10px;
   color: #d7e4ee;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.5;
   overflow-wrap: anywhere;
   transition: color .2s ease;
