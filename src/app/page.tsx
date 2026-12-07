@@ -6,9 +6,9 @@ import { getPublicCourses } from "@/lib/server/catalog-store";
 import { HomeExperience } from "./home-experience";
 
 const featuredCourseSlugs = [
-  "cctv-security-camera",
-  "ielts-speaking",
   "citizenship-preparation",
+  "ielts-speaking",
+  "cctv-security-camera",
   "university-calculus",
 ] as const;
 
