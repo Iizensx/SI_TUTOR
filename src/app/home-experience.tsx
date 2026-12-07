@@ -31,7 +31,7 @@ function Hero() {
     <section ref={ref} className={styles.hero} aria-labelledby="home-title">
       <div className={styles.heroCopy}>
         <h1 id="home-title" className={styles.title}>
-          {["Learn smarter", "with your own"].map((line, index) => (
+          {["Learn Smarter", "with your own"].map((line, index) => (
             <span key={line} className={styles.line}>
               <motion.span
                 initial={{ y: "110%" }}
