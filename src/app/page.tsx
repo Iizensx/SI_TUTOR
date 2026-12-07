@@ -24,5 +24,9 @@ export default async function Home() {
         : course,
     );
 
-  return <HomeExperience subjects={subjects} popular={featured} />;
+  const courseCounts = Object.fromEntries(
+    subjects.map((subject) => [subject.slug, courses.filter((course) => course.subjectSlug === subject.slug).length]),
+  );
+
+  return <HomeExperience subjects={subjects} popular={featured} courseCounts={courseCounts} />;
 }
