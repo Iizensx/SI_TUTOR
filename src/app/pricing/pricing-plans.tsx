@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { MotionConfig, animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import type { Plan } from "@/lib/plans";
 import styles from "./pricing.module.css";
@@ -39,6 +39,27 @@ function Icon({ included }: { included: boolean }) {
 
 function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   const featured = plan.id === "bundle";
+  function updateCardEdgeGlow(event: ReactPointerEvent<HTMLDivElement>) {
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const nearestEdge = [
+      { edge: "left", distance: x, glowX: 0, glowY: y },
+      { edge: "right", distance: bounds.width - x, glowX: bounds.width, glowY: y },
+      { edge: "top", distance: y, glowX: x, glowY: 0 },
+      { edge: "bottom", distance: bounds.height - y, glowX: x, glowY: bounds.height },
+    ].reduce((nearest, candidate) => candidate.distance < nearest.distance ? candidate : nearest);
+
+    card.dataset.hoverEdge = nearestEdge.edge;
+    card.style.setProperty("--edge-glow-x", `${nearestEdge.glowX}px`);
+    card.style.setProperty("--edge-glow-y", `${nearestEdge.glowY}px`);
+  }
+
+  function clearCardEdgeGlow(event: ReactPointerEvent<HTMLDivElement>) {
+    delete event.currentTarget.dataset.hoverEdge;
+  }
+
   const card = (
     <article className={styles.card} data-plan={plan.id} aria-labelledby={`plan-${plan.id}`}>
       <span className={styles.badge}>
@@ -103,6 +124,8 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
     <motion.div
       className={styles.cardWrap}
       data-plan={plan.id}
+      onPointerMove={updateCardEdgeGlow}
+      onPointerLeave={clearCardEdgeGlow}
       initial={{ opacity: 0, y: 48 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
