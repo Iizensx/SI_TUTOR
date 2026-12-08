@@ -251,9 +251,9 @@
   translate: 0 clamp(14px, 2.5vh, 28px);
 }
 
-/* Give the After Edit hero art consistent breathing room below the nav. */
+/* Give the hero art consistent breathing room below the nav. */
 @media (min-width: 961px) {
-  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .heroVisual {
+  :global(html[data-pattern="paper"]) .heroVisual {
     translate: 0 clamp(44px, 4.5vh, 58px);
   }
 }
@@ -564,8 +564,8 @@
   list-style: none;
 }
 
-/* After Edit: nudge the full Categories card group right by 1 mm. */
-:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection .categoryGrid {
+/* Nudge the full Categories card group right by 1 mm. */
+:global(html[data-pattern="paper"]) .categorySection .categoryGrid {
   translate: 1mm 0;
 }
 
@@ -768,34 +768,8 @@
   font-size: clamp(30px, 3.6vw, 46px);
 }
 
-/* Before Edit keeps the original, roomier section for comparison. */
-:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection {
-  padding-top: clamp(64px, 8vw, 104px);
-  padding-bottom: clamp(32px, 5vw, 64px);
-}
-
-:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .sectionHead {
-  margin-bottom: 34px;
-}
-
-:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .sectionHead h2 {
-  font-size: clamp(32px, 4.2vw, 54px);
-}
-
-:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .step {
-  padding: 20px;
-}
-
-:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .stepIcon {
-  width: 180px;
-  height: 180px;
-}
-
-:global(html[data-pattern="paper"][data-test-layout="before"]) .heroInner .heroVisual {
-  translate: 0 clamp(14px, 2.5vh, 28px);
-}
-
-
+/* Before Edit = the approved version (identical to After Edit for now).
+   Scope new experiments with  so Before stays as approved. */
 
 /* TestColorButton keeps each section's light/dark background treatment. */
 :global(html[data-test-color]) .page { background: none; }
@@ -2172,9 +2146,19 @@
    1) The page base is a pale tint of the set's blue instead of pure white; the hero fade
       ends in --paper, so it follows automatically. Cards stay white and lift off it.
    Revert: delete this block. */
-/* After Edit only; Before Edit keeps pure white so the two can be compared. */
-:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page {
-  /* magenta-violet tint, from the reference's #ff50e4 → #b60ee9 (was a tint of the set's cyan) */
+/* Approved: tinted page base (both Before and After Edit). */
+:global(html[data-pattern="paper"]) .page {
+  /* pale tint of the current set's own light colour, so blue sets stay blue */
+  --paper: color-mix(in oklab, var(--cyan, #7dd3fc) 14%, #fff);
+  --paper-soft: color-mix(in oklab, var(--cyan, #7dd3fc) 24%, #fff);
+}
+/* Set 4 (midnight navy) only: a clearer light blue */
+:global(html[data-pattern="paper"][data-test-color="3"]) .page {
+  --paper: color-mix(in oklab, #9bcaff 30%, #fff);
+  --paper-soft: color-mix(in oklab, #9bcaff 42%, #fff);
+}
+/* Set 2 (Purple) only: magenta-violet tint, from the reference's #ff50e4 → #b60ee9 */
+:global(html[data-pattern="paper"][data-test-color="4"]) .page {
   --paper: color-mix(in oklab, #d936e8 9%, #fff);
   --paper-soft: color-mix(in oklab, #d936e8 16%, #fff);
 }
@@ -2204,12 +2188,170 @@
 }
 
 /* ============ Tighter gaps around the "Three steps" band ============
-   1) After Edit layout only: less empty navy under the step text (the curved edge is
+   1) Less empty navy under the step text (the curved edge is
       shallower now, so it no longer needs the old 130–170px of room).
    2) Featured Courses heading sits closer to the curve, matching the other section gaps. */
-:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection {
+:global(html[data-pattern="paper"]) .howSection {
   padding-bottom: clamp(80px, 6vw, 96px);
 }
 :global(html[data-pattern="paper"]) .featuredSection {
   padding-top: clamp(40px, 4vw, 64px);
+}
+
+/* ============ After Edit: the "Three steps" dark band moves up to Choose Categories ============
+   The hero's light fade ends at the hero; Categories now carries the navy dome (rises on scroll,
+   hero-style grid, curved bottom edge) with light text, and How it works is light again.
+   Before Edit (approved) is untouched. Revert: delete this block. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before {
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 60% at 50% 0%, color-mix(in srgb, var(--glow) 35%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--deep), var(--base));
+  mask-image: none;
+}
+/* grid like the hero: same cells and scattered fills, shown only in patches (centre and upper right) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::after {
+  --c: clamp(48px, 4.4vw, 68px);
+  --grid-line: color-mix(in srgb, var(--cyan) 7%, transparent);
+  --tile-light: color-mix(in srgb, var(--cyan) 4.5%, transparent);
+  --tile-dark: #0000001f;
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0);
+  background-size:
+    var(--c) var(--c),
+    var(--c) var(--c),
+    calc(var(--c) * 5) calc(var(--c) * 3),
+    calc(var(--c) * 7) calc(var(--c) * 4),
+    calc(var(--c) * 4) calc(var(--c) * 5),
+    calc(var(--c) * 3) calc(var(--c) * 4),
+    calc(var(--c) * 7) calc(var(--c) * 3),
+    calc(var(--c) * 5) calc(var(--c) * 7);
+  background-position:
+    50% 0, 50% 0,
+    calc(50% + var(--c)) var(--c),
+    calc(50% + var(--c) * 4) calc(var(--c) * 2),
+    calc(50% + var(--c) * 2) calc(var(--c) * 3),
+    calc(50% + var(--c) * 2) 0,
+    calc(50% + var(--c) * 5) var(--c),
+    calc(50% + var(--c) * 3) calc(var(--c) * 4);
+  mask-image:
+    radial-gradient(ellipse 42% 55% at 50% 38%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 88% 12%, #000 5%, transparent 70%),
+    radial-gradient(ellipse 20% 30% at 8% 30%, #0009 5%, transparent 70%);
+  pointer-events: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::after,
+    :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before {
+      animation: set3Dome linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+
+/* bottom edge curves away (mirrors the dome on top) instead of fading through grey */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::after {
+  border-bottom-left-radius: 50% clamp(40px, 4.5vw, 80px);
+  border-bottom-right-radius: 50% clamp(40px, 4.5vw, 80px);
+}
+
+/* light text on the dark band */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .sectionHead h2,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .step h3 { color: #f4f8ff; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .sectionHead > p:last-of-type,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .step p { color: #c3d3ea; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .eyebrow { color: var(--cyan); }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .stepLine {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--cyan) 40%, transparent) 0 8px, transparent 8px 16px);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .stepIcon {
+  box-shadow: 0 24px 40px -26px #000a, 0 0 0 8px color-mix(in srgb, var(--cyan) 14%, transparent);
+}
+
+
+/* Categories extras on the dark band */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .highlight { color: #fff; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .eyebrow { -webkit-text-stroke: 0; text-shadow: none; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .categoryNow {
+  border-top-color: color-mix(in srgb, #fff 16%, transparent);
+  color: #fff;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection :is(.categoryNowCount, .categoryNowName svg) { color: var(--cyan); }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .categoryNowCount small { color: color-mix(in srgb, #fff 60%, transparent); }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .categoryCard { box-shadow: 0 30px 60px -30px #000a; }
+
+/* Navy runs on from Categories through How it works: only the top of the band is curved
+   (the dome on Categories); no curve between them and a straight edge into Featured. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::after,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection::after {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection::after {
+  animation: none;
+  clip-path: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection { background: var(--base); }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection::before {
+  background: linear-gradient(180deg, var(--base), var(--deep));
+}
+
+/* Categories has no base ::before, so give the band layer its box */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Navy carries on through Featured Courses and the IELTS promo down to the footer. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .featuredSection,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .cta,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .inner:has(> .cta)::before {
+  background: var(--deep);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .featuredSection .sectionHead h2 { color: #f4f8ff; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .featuredSection :is(.eyebrow, .textLink) { color: var(--cyan); }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .featuredSection .textLink:hover { color: #fff; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .featuredSection::before {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--cyan) 16%, transparent);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 80%);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .courseCard a {
+  border-color: transparent;
+  box-shadow: 0 2px 6px #0003, 0 26px 50px -24px #000c;
+}
+
+/* Three steps: white circle behind each icon (After Edit) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection .stepIcon {
+  background: #fff;
+  box-shadow: 0 24px 40px -26px #000c, 0 0 0 8px color-mix(in srgb, #fff 18%, transparent);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection .step:hover .stepIcon {
+  box-shadow: 0 30px 46px -24px #000c, 0 0 0 10px color-mix(in srgb, #fff 35%, transparent);
+}
+
+/* How it works heading sits higher: less room under the Categories cards (After Edit, desktop) */
+@media (min-width: 1100px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection {
+    padding-bottom: clamp(60px, 6vw, 110px);
+  }
 }
