@@ -1,24 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import styles from "./test-color-button.module.css";
 import "./test-color-theme.css";
 
-/* Button order: the midnight navy look first, then the original blue, deep blue and sky blue.
-   `id` is the data-test-color value the CSS targets, so it stays as it was even though the
-   button numbers changed (the midnight navy look is still data-test-color="3"). */
-// Every set shares the white-page layout (hero grid, white sections, dark "Three steps" dome):
-// the root layout renders <html data-pattern="paper"> and home.module.css targets that.
-type TestSet = { id: number; hue: number; chroma: number } | null;
+/* Set 1 is the finished blue. Set 2 copies its layout with a purple palette. */
+type TestSet = { label: 1 | 2 | 4 | 5; colorId: number | null; hue?: number; chroma?: number; note?: string };
 const sets: readonly TestSet[] = [
-  { id: 3, hue: 225, chroma: 0.72 }, // midnight navy (default)
-  null, // original blue
-  { id: 2, hue: 214, chroma: 0.95 }, // deep blue
-  { id: 4, hue: 205, chroma: 0.98 }, // bright sky blue
+  { label: 1, colorId: null, note: "After Edit" }, // finished primary blue
+  { label: 2, colorId: 4, hue: 292, chroma: 0.92, note: "Purple" }, // same layout as Set 1
+  { label: 4, colorId: 3, hue: 225, chroma: 0.72 }, // former Set 1: midnight navy
+  { label: 5, colorId: 2, hue: 214, chroma: 0.95 }, // former Set 3: deep blue
 ];
 
-// Set 3 follows the supplied midnight-blue reference. Apply these tokens directly
+// Set 4 follows the supplied midnight-blue reference. Apply these tokens directly
 // on the root when selected so every section and shared site surface picks them up.
 const set3Colors = {
   "--deep": "#0b1225",
@@ -34,22 +30,8 @@ const set3Colors = {
   "--test-band-deep": "#081326",
 } as const;
 
-const set4Colors = {
-  "--deep": "#10345a",
-  "--base": "#1b5990",
-  "--glow": "#79c9ff",
-  "--navy-main": "#174b76",
-  "--navy-light": "#2a6fa7",
-  "--cyan": "#bdeeff",
-  "--test-band-dark": "#123c63",
-  "--test-band-mid": "#1a5783",
-  "--test-band-surface": "#22679b",
-  "--test-band-light": "#327eaf",
-  "--test-band-deep": "#0c2b4a",
-} as const;
-
 // Outlives the header, which unmounts on the login and admin pages.
-// Starts on Set 1 (midnight navy); the root layout renders <html data-test-color="3"> to match.
+// Starts on Set 1, the finished original-blue palette.
 let current = 0;
 
 /** Temporary: tries out site colours. Remove before launch. */
@@ -59,25 +41,24 @@ export function TestColorButton() {
   function showNext() {
     current = (index + 1) % sets.length;
     const root = document.documentElement;
-    for (const property of [...Object.keys(set3Colors), ...Object.keys(set4Colors)]) {
+    for (const property of Object.keys(set3Colors)) {
       root.style.removeProperty(property);
     }
+    root.style.removeProperty("--test-hue");
+    root.style.removeProperty("--test-chroma");
+    delete root.dataset.testColor;
     const set = sets[current];
     if (set) {
-      root.style.setProperty("--test-hue", String(set.hue));
-      root.style.setProperty("--test-chroma", String(set.chroma));
-      root.dataset.testColor = String(set.id);
-      if (set.id === 3) {
-        for (const [property, value] of Object.entries(set3Colors)) {
-          root.style.setProperty(property, value);
-        }
-      } else if (set.id === 4) {
-        for (const [property, value] of Object.entries(set4Colors)) {
-          root.style.setProperty(property, value);
+      if (set.colorId !== null) {
+        if (set.hue !== undefined) root.style.setProperty("--test-hue", String(set.hue));
+        if (set.chroma !== undefined) root.style.setProperty("--test-chroma", String(set.chroma));
+        root.dataset.testColor = String(set.colorId);
+        if (set.colorId === 3) {
+          for (const [property, value] of Object.entries(set3Colors)) {
+            root.style.setProperty(property, value);
+          }
         }
       }
-    } else {
-      delete root.dataset.testColor;
     }
     setIndex(current);
   }
@@ -86,8 +67,45 @@ export function TestColorButton() {
     <button type="button" className={styles.button} onClick={showNext}>
       <span className={styles.swatch} aria-hidden="true" />
       <span className={styles.text}>
-        <span aria-live="polite">Change color: Set {index + 1}</span>
-        <em>For testing only</em>
+        <span aria-live="polite">Change color: Set {sets[index].label}</span>
+        <em>{sets[index].note ?? "For testing only"}</em>
+      </span>
+    </button>
+  );
+}
+
+let beforeEditActive = false;
+
+/** Switches the comparison layout independently from the selected color set. */
+export function BeforeEditButton() {
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    beforeEditActive = document.documentElement.dataset.testLayout === "before";
+    setActive(beforeEditActive);
+  }, []);
+
+  function toggleBeforeEdit() {
+    beforeEditActive = !beforeEditActive;
+    const root = document.documentElement;
+    if (beforeEditActive) root.dataset.testLayout = "before";
+    else delete root.dataset.testLayout;
+    setActive(beforeEditActive);
+  }
+
+  return (
+    <button
+      type="button"
+      className={styles.beforeButton}
+      aria-pressed={active}
+      aria-label={`Current: ${active ? "Before Edit" : "After Edit"}. Click to view ${active ? "After Edit" : "Before Edit"}.`}
+      onClick={toggleBeforeEdit}
+    >
+      <span className={styles.beforeStatus} aria-live="polite">
+        Current: {active ? "Before Edit" : "After Edit"}
+      </span>
+      <span className={styles.beforeAction}>
+        Click to view {active ? "After Edit" : "Before Edit"}
       </span>
     </button>
   );

@@ -248,6 +248,14 @@
   position: relative;
   isolation: isolate;
   aspect-ratio: 1.08;
+  translate: 0 clamp(14px, 2.5vh, 28px);
+}
+
+/* Give the After Edit hero art consistent breathing room below the nav. */
+@media (min-width: 961px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .heroVisual {
+    translate: 0 clamp(44px, 4.5vh, 58px);
+  }
 }
 
 /* Ocean halo behind the robot picture, fading out at the edges */
@@ -278,6 +286,14 @@
   filter: blur(8px);
   pointer-events: none;
   animation: oceanBreathe 9s ease-in-out infinite alternate;
+}
+
+/* Set 2: echo its purple palette in the aura behind the hero robot. */
+:global(html[data-test-color="4"]) .heroVisual::before {
+  background:
+    radial-gradient(closest-side, #7c3aed 0%, #7c3aedcc 42%, #a855f766 68%, transparent 100%),
+    radial-gradient(40% 40% at 25% 75%, #d946ef55 0%, transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, #6366f166 0%, transparent 70%);
 }
 
 @keyframes oceanBreathe {
@@ -548,6 +564,11 @@
   list-style: none;
 }
 
+/* After Edit: nudge the full Categories card group right by 1 mm. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection .categoryGrid {
+  translate: 1mm 0;
+}
+
 /* --accent follows each poster's artwork; --focus keeps its subject in the crop. */
 .categoryItem {
   --accent: var(--cyan);
@@ -631,6 +652,7 @@
 .categoryPoster {
   object-fit: cover;
   object-position: var(--focus) 50%;
+  transform: translateX(1.5%) scale(1.03);
   transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
 }
 
@@ -648,7 +670,7 @@
 
 .categoryCard:hover .categoryPoster,
 .categoryCard:focus-visible .categoryPoster {
-  transform: scale(1.04);
+  transform: translateX(1.5%) scale(1.06);
 }
 
 /* How it works */
@@ -677,15 +699,15 @@
   display: grid;
   justify-items: center;
   gap: 10px;
-  padding: 20px;
+  padding: 12px;
   text-align: center;
 }
 
 .stepIcon {
   position: relative;
   display: grid;
-  width: 180px;
-  height: 180px;
+  width: 140px;
+  height: 140px;
   place-items: center;
 }
 
@@ -725,7 +747,8 @@
 .howSection {
   position: relative;
   isolation: isolate;
-  padding-bottom: clamp(32px, 5vw, 64px);
+  padding-top: clamp(38px, 4.5vw, 60px);
+  padding-bottom: clamp(20px, 2.5vw, 36px);
   background: linear-gradient(
     180deg,
     #091b2c 0%,
@@ -735,6 +758,41 @@
   );
   --band-glow-a: #38d8ff30;
   --band-glow-b: #82aaff22;
+}
+
+.howSection .sectionHead {
+  margin-bottom: 18px;
+}
+
+.howSection .sectionHead h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+
+/* Before Edit keeps the original, roomier section for comparison. */
+:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection {
+  padding-top: clamp(64px, 8vw, 104px);
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .sectionHead {
+  margin-bottom: 34px;
+}
+
+:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .sectionHead h2 {
+  font-size: clamp(32px, 4.2vw, 54px);
+}
+
+:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .step {
+  padding: 20px;
+}
+
+:global(html[data-pattern="paper"][data-test-layout="before"]) .howSection .stepIcon {
+  width: 180px;
+  height: 180px;
+}
+
+:global(html[data-pattern="paper"][data-test-layout="before"]) .heroInner .heroVisual {
+  translate: 0 clamp(14px, 2.5vh, 28px);
 }
 
 
@@ -1316,6 +1374,7 @@
     max-width: 620px;
     width: 100%;
     margin-inline: auto;
+    translate: none;
   }
 
 }
@@ -2101,4 +2160,55 @@
 }
 @media (prefers-reduced-motion: reduce) {
   :global(html[data-pattern="paper"]) .categorySection .categoryGrid::before { animation: none; }
+}
+
+/* ============ Hero glow under the robot fades over the white instead of being cut ============
+   The halo and frame shadow spill a little past the hero; Categories (z-index 1) used to paint
+   over that spill with a hard edge. Layering the hero above lets it fade out naturally.
+   Nothing moves: no size, padding or position changes. */
+:global(html[data-pattern="paper"]) .heroInner { z-index: 2; }
+
+/* ============ Light background with depth (owner feedback: flat white looked plain) ============
+   1) The page base is a pale tint of the set's blue instead of pure white; the hero fade
+      ends in --paper, so it follows automatically. Cards stay white and lift off it.
+   Revert: delete this block. */
+/* After Edit only; Before Edit keeps pure white so the two can be compared. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page {
+  --paper: color-mix(in oklab, var(--cyan, #7dd3fc) 14%, #fff);
+  --paper-soft: color-mix(in oklab, var(--cyan, #7dd3fc) 24%, #fff);
+}
+
+/* Plain, even tint: the radial glows and grid patches read as blotches, so they were removed. */
+:global(html[data-pattern="paper"]) :is(.categorySection, .featuredSection, .cta) { background: var(--paper); }
+
+/* ============ Hero → page fade without blotches ============
+   - The grid tiles (dark/light squares) used to reach down into the fade and show as grey
+     patches on the light part, so the grid now stops above where the fade begins.
+   - The fade itself is one gradient mixed in oklab with eased stops, going navy → set blue
+     → tinted paper, instead of a white layer over navy (which passed through grey bands). */
+:global(html[data-pattern="paper"]) .page {
+  --grid-mask: radial-gradient(ellipse 80% 46% at 55% 8%, #000 20%, transparent 72%);
+}
+:global(html[data-pattern="paper"]) .heroInner::before {
+  background: linear-gradient(180deg in oklab,
+    var(--deep) 0%,
+    var(--base) 38%,
+    color-mix(in oklab, var(--base) 88%, var(--paper)) 48%,
+    color-mix(in oklab, var(--base) 70%, var(--paper)) 56%,
+    color-mix(in oklab, var(--base) 48%, var(--paper)) 64%,
+    color-mix(in oklab, var(--base) 28%, var(--paper)) 72%,
+    color-mix(in oklab, var(--base) 13%, var(--paper)) 80%,
+    color-mix(in oklab, var(--base) 4%, var(--paper)) 88%,
+    var(--paper) 95%);
+}
+
+/* ============ Tighter gaps around the "Three steps" band ============
+   1) After Edit layout only: less empty navy under the step text (the curved edge is
+      shallower now, so it no longer needs the old 130–170px of room).
+   2) Featured Courses heading sits closer to the curve, matching the other section gaps. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .howSection {
+  padding-bottom: clamp(80px, 6vw, 96px);
+}
+:global(html[data-pattern="paper"]) .featuredSection {
+  padding-top: clamp(40px, 4vw, 64px);
 }

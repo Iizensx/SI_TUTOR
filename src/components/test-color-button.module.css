@@ -43,6 +43,48 @@ button.button:focus-visible {
   font-style: normal;
 }
 
+button.beforeButton {
+  display: flex;
+  min-width: 170px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 10px;
+  border: 2px solid #ff9f0a;
+  border-radius: 999px;
+  color: #241900;
+  background: #ffdc32;
+  box-shadow: 0 0 0 2px #ffdc3240, 0 4px 16px #f59e0b66;
+  cursor: pointer;
+}
+
+button.beforeButton:hover,
+button.beforeButton[aria-pressed="true"] {
+  border-color: #ff8a00;
+  background: #ffc21c;
+  box-shadow: 0 0 0 3px #ffdc3280, 0 5px 18px #f59e0b80;
+}
+
+.beforeStatus {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .055em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.beforeAction {
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+button.beforeButton:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
 /* No room beside the account links: hang just below the navbar. */
 @media (min-width: 861px) and (max-width: 1240px) {
   button.button {
@@ -50,6 +92,12 @@ button.button:focus-visible {
     top: calc(100% + 8px);
     right: 24px;
     background: var(--navy-main);
+  }
+
+  .beforeButton {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 202px;
   }
 }
 
@@ -60,6 +108,10 @@ button.button:focus-visible {
   }
 
   button.button {
+    flex-basis: 100%;
+  }
+
+  .beforeButton {
     flex-basis: 100%;
   }
 }
