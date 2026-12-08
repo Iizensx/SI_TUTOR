@@ -5,16 +5,21 @@ import { useEffect, useState } from "react";
 import styles from "./test-color-button.module.css";
 import "./test-color-theme.css";
 
-/* Set 1 is the finished blue. Set 2 copies its layout with a purple palette. */
-type TestSet = { label: 1 | 2 | 4 | 5; colorId: number | null; hue?: number; chroma?: number; note?: string };
+/* Set 1 is the midnight navy (moved up from Set 4); the root layout renders it on load. */
+type TestSet = { label: number; colorId: number | null; hue?: number; chroma?: number; note?: string };
 const sets: readonly TestSet[] = [
-  { label: 1, colorId: null, note: "After Edit" }, // finished primary blue
-  { label: 2, colorId: 4, hue: 328, chroma: 1.3, note: "Purple" }, // same layout as Set 1
-  { label: 4, colorId: 3, hue: 225, chroma: 0.72 }, // former Set 1: midnight navy
-  { label: 5, colorId: 2, hue: 214, chroma: 0.95 }, // former Set 3: deep blue
+  { label: 1, colorId: 3, hue: 225, chroma: 0.72 }, // midnight navy (was Set 4)
+  { label: 2, colorId: 2, hue: 214, chroma: 0.95 }, // deep blue (was Set 5)
 ];
 
-// Set 4 follows the supplied midnight-blue reference. Apply these tokens directly
+/* Backup: the former Set 1 and Set 2, out of the rotation. To bring one back, copy its
+   line into `sets` above.
+  { label: 1, colorId: null, note: "After Edit" }, // finished primary blue (no data-test-color)
+  { label: 2, colorId: 4, hue: 328, chroma: 1.3, note: "Purple" }, // purple-pink; its colours live in
+     test-color-theme.css (html[data-test-color="4"]) and home.module.css (Set 2 paper tint)
+*/
+
+// Set 1 follows the supplied midnight-blue reference. Apply these tokens directly
 // on the root when selected so every section and shared site surface picks them up.
 const set3Colors = {
   "--deep": "#0b1225",
@@ -31,7 +36,7 @@ const set3Colors = {
 } as const;
 
 // Outlives the header, which unmounts on the login and admin pages.
-// Starts on Set 1, the finished original-blue palette.
+// Starts on Set 1, the midnight navy the layout renders on load.
 let current = 0;
 
 /** Temporary: tries out site colours. Remove before launch. */
