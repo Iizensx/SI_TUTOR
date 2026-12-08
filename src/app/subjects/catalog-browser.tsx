@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
@@ -232,7 +232,10 @@ function CatalogFrame({
             <div className={styles.bannerCopy}>
               <span className={styles.bannerTag}>3 months access · every course</span>
               <h2 id="catalog-banner-title">Learn at your own pace</h2>
-              <p>Buy a course once and keep its lessons and study files for 3 months — or save with a bundle.</p>
+              <p>
+                Buy once and keep every lesson and study file for 3 months<br className={styles.bannerDescriptionBreak} />
+                Choose a bundle to save more while you learn at your pace.
+              </p>
               <Link href="/pricing" className={styles.bannerCta}>
                 View plans <CatalogIcon name="arrow" size={15} />
               </Link>
@@ -328,9 +331,32 @@ function Stars({ rating }: { rating: number }) {
 }
 
 function CourseCard({ course, subject, index }: { course: Course; subject: Subject; index: number }) {
+  function updateCardEdgeGlow(event: ReactPointerEvent<HTMLElement>) {
+    const card = event.currentTarget;
+    const bounds = card.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const nearestEdge = [
+      { edge: "left", distance: x, glowX: 0, glowY: y },
+      { edge: "right", distance: bounds.width - x, glowX: bounds.width, glowY: y },
+      { edge: "top", distance: y, glowX: x, glowY: 0 },
+      { edge: "bottom", distance: bounds.height - y, glowX: x, glowY: bounds.height },
+    ].reduce((nearest, candidate) => candidate.distance < nearest.distance ? candidate : nearest);
+
+    card.dataset.hoverEdge = nearestEdge.edge;
+    card.style.setProperty("--edge-glow-x", `${nearestEdge.glowX}px`);
+    card.style.setProperty("--edge-glow-y", `${nearestEdge.glowY}px`);
+  }
+
+  function clearCardEdgeGlow(event: ReactPointerEvent<HTMLElement>) {
+    delete event.currentTarget.dataset.hoverEdge;
+  }
+
   return (
     <motion.article
       className={styles.courseCard}
+      onPointerMove={updateCardEdgeGlow}
+      onPointerLeave={clearCardEdgeGlow}
       layout
       initial={{ opacity: 0, y: 26 }}
       animate={{ opacity: 1, y: 0 }}
