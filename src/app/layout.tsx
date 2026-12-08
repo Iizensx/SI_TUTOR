@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-pattern="paper">
+    <html lang="en" data-test-color="3" data-pattern="paper">
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <AuthProvider>

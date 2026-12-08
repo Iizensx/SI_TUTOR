@@ -263,7 +263,7 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
           <p className={styles.eyebrow}>FEATURED</p>
           <h2 id="popular-title">Featured Courses</h2>
         </div>
-        <Link href="/subjects" className={styles.textLink}>See all subjects <Arrow size={15} /></Link>
+        <Link href="/subjects" className={styles.textLink}>See all Courses <Arrow size={15} /></Link>
       </motion.div>
       <div className={styles.courseRow}>
         {courses.map((course, index) => (
