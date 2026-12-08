@@ -291,9 +291,9 @@
 /* Set 2: echo its purple palette in the aura behind the hero robot. */
 :global(html[data-test-color="4"]) .heroVisual::before {
   background:
-    radial-gradient(closest-side, #7c3aed 0%, #7c3aedcc 42%, #a855f766 68%, transparent 100%),
-    radial-gradient(40% 40% at 25% 75%, #d946ef55 0%, transparent 70%),
-    radial-gradient(40% 40% at 80% 20%, #6366f166 0%, transparent 70%);
+    radial-gradient(closest-side, #b62ad0 0%, #b62ad0cc 42%, #d946ef66 68%, transparent 100%),
+    radial-gradient(40% 40% at 25% 75%, #ec489955 0%, transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, #a855f766 0%, transparent 70%);
 }
 
 @keyframes oceanBreathe {
@@ -2174,8 +2174,9 @@
    Revert: delete this block. */
 /* After Edit only; Before Edit keeps pure white so the two can be compared. */
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page {
-  --paper: color-mix(in oklab, var(--cyan, #7dd3fc) 14%, #fff);
-  --paper-soft: color-mix(in oklab, var(--cyan, #7dd3fc) 24%, #fff);
+  /* magenta-violet tint, from the reference's #ff50e4 → #b60ee9 (was a tint of the set's cyan) */
+  --paper: color-mix(in oklab, #d936e8 9%, #fff);
+  --paper-soft: color-mix(in oklab, #d936e8 16%, #fff);
 }
 
 /* Plain, even tint: the radial glows and grid patches read as blotches, so they were removed. */

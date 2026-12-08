@@ -9,7 +9,7 @@ import "./test-color-theme.css";
 type TestSet = { label: 1 | 2 | 4 | 5; colorId: number | null; hue?: number; chroma?: number; note?: string };
 const sets: readonly TestSet[] = [
   { label: 1, colorId: null, note: "After Edit" }, // finished primary blue
-  { label: 2, colorId: 4, hue: 292, chroma: 0.92, note: "Purple" }, // same layout as Set 1
+  { label: 2, colorId: 4, hue: 328, chroma: 1.3, note: "Purple" }, // same layout as Set 1
   { label: 4, colorId: 3, hue: 225, chroma: 0.72 }, // former Set 1: midnight navy
   { label: 5, colorId: 2, hue: 214, chroma: 0.95 }, // former Set 3: deep blue
 ];

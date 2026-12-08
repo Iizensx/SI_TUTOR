@@ -98,6 +98,22 @@ html[data-test-color="3"]:has(> body > header) {
   --test-raised: #2a4672; /* active items (e.g. Courses sidebar) in navy, not teal */
 }
 
+/* Set 2 (Purple): brighter, more saturated purple-pink than the generic hue formula,
+   which came out too dark and grey at this hue. */
+html[data-test-color="4"]:has(> body > header) {
+  --deep: oklch(.28 .12 324);
+  --base: oklch(.38 .16 328);
+  --glow: oklch(.6 .22 334);
+  --navy-main: oklch(.36 .14 326);
+  --navy-light: oklch(.45 .17 328);
+  --cyan: oklch(.86 .1 332);
+  --test-band-dark: oklch(.25 .11 324);
+  --test-band-mid: oklch(.3 .13 326);
+  --test-band-surface: oklch(.34 .14 326);
+  --test-band-light: oklch(.39 .15 328);
+  --test-band-deep: oklch(.21 .09 322);
+}
+
 @keyframes test-color-light {
   from { transform: translate(-35vw, 5vh); }
   to { transform: translate(15vw, 45vh); }
