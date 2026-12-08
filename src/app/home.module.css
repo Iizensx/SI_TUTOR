@@ -1769,6 +1769,22 @@
   }
 }
 
+/* After Edit: swap sides - cards on the left, sticky title on the right */
+@media (min-width: 1100px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  }
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection .categoryGrid {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection .sectionHead {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+
 /* ============ Set 3: category images bounce gently ============ */
 @media (prefers-reduced-motion: no-preference) {
   /* entrance overshoots a little, then settles */
@@ -1786,6 +1802,13 @@
   :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(5) .categoryCard { --float-delay: -2.1s; }
   :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(6) .categoryCard { --float-delay: -3.5s; }
   :global(html[data-pattern="paper"]) .categorySection .categoryCard:hover { animation-play-state: paused; }
+}
+/* After Edit: cards stay still - no floating, no overshoot on entrance */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .categoryCard {
+  animation: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .categoryItem:nth-child(n) {
+  transition-timing-function: ease;
 }
 @keyframes set3Float {
   0%, 100% { translate: 0 0; }
@@ -2338,6 +2361,58 @@
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .courseCard a {
   border-color: transparent;
   box-shadow: 0 2px 6px #0003, 0 26px 50px -24px #000c;
+}
+
+/* Featured Courses + IELTS offer: same hero-style grid pattern as the navy band above,
+   full-bleed and shown in soft patches (After Edit) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) :is(.featuredSection, .cta)::after {
+  --c: clamp(48px, 4.4vw, 68px);
+  /* a touch stronger than the band above: these sections sit on the darker --deep */
+  --grid-line: color-mix(in srgb, var(--cyan) 10%, transparent);
+  --tile-light: color-mix(in srgb, var(--cyan) 7%, transparent);
+  --tile-dark: #00000026;
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  transform: none;
+  opacity: 1;
+  animation: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0);
+  background-size:
+    var(--c) var(--c),
+    var(--c) var(--c),
+    calc(var(--c) * 5) calc(var(--c) * 3),
+    calc(var(--c) * 7) calc(var(--c) * 4),
+    calc(var(--c) * 4) calc(var(--c) * 5),
+    calc(var(--c) * 3) calc(var(--c) * 4),
+    calc(var(--c) * 7) calc(var(--c) * 3),
+    calc(var(--c) * 5) calc(var(--c) * 7);
+  background-position:
+    50% 0, 50% 0,
+    calc(50% + var(--c)) var(--c),
+    calc(50% + var(--c) * 4) calc(var(--c) * 2),
+    calc(50% + var(--c) * 2) calc(var(--c) * 3),
+    calc(50% + var(--c) * 2) 0,
+    calc(50% + var(--c) * 5) var(--c),
+    calc(50% + var(--c) * 3) calc(var(--c) * 4);
+  mask-image:
+    radial-gradient(ellipse 42% 55% at 50% 45%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 12% 15%, #000 5%, transparent 70%),
+    radial-gradient(ellipse 25% 35% at 90% 80%, #0009 5%, transparent 70%);
+  pointer-events: none;
 }
 
 /* Three steps: white circle behind each icon (After Edit) */
