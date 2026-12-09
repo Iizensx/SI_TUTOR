@@ -2319,6 +2319,14 @@
   background: linear-gradient(180deg, var(--base), var(--deep));
 }
 
+/* Categories band is a straight block: no rising dome / curved top */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection::after {
+  animation: none;
+  clip-path: none;
+  border-radius: 0;
+}
+
 /* Categories has no base ::before, so give the band layer its box */
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection::before {
   content: "";
@@ -2344,6 +2352,65 @@
   box-shadow: 0 2px 6px #0003, 0 26px 50px -24px #000c;
 }
 
+/* Featured Courses + IELTS offer: same hero-style grid pattern as the navy band above,
+   full-bleed and shown in soft patches (After Edit) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) :is(.featuredSection, .cta)::after {
+  --c: clamp(48px, 4.4vw, 68px);
+  /* a touch stronger than the band above: these sections sit on the darker --deep */
+  --grid-line: color-mix(in srgb, var(--cyan) 10%, transparent);
+  --tile-light: color-mix(in srgb, var(--cyan) 7%, transparent);
+  --tile-dark: #00000026;
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  transform: none;
+  opacity: 1;
+  animation: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-dark) 0);
+  background-size:
+    var(--c) var(--c),
+    var(--c) var(--c),
+    calc(var(--c) * 5) calc(var(--c) * 3),
+    calc(var(--c) * 7) calc(var(--c) * 4),
+    calc(var(--c) * 4) calc(var(--c) * 5),
+    calc(var(--c) * 3) calc(var(--c) * 4),
+    calc(var(--c) * 7) calc(var(--c) * 3),
+    calc(var(--c) * 5) calc(var(--c) * 7);
+  background-position:
+    50% 0, 50% 0,
+    calc(50% + var(--c)) var(--c),
+    calc(50% + var(--c) * 4) calc(var(--c) * 2),
+    calc(50% + var(--c) * 2) calc(var(--c) * 3),
+    calc(50% + var(--c) * 2) 0,
+    calc(50% + var(--c) * 5) var(--c),
+    calc(50% + var(--c) * 3) calc(var(--c) * 4);
+  mask-image:
+    radial-gradient(ellipse 42% 55% at 50% 45%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 12% 15%, #000 5%, transparent 70%),
+    radial-gradient(ellipse 25% 35% at 90% 80%, #0009 5%, transparent 70%);
+  pointer-events: none;
+}
+
+/* IELTS offer box is exactly as wide as the Featured Courses row above (After Edit) */
+@media (min-width: 641px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .ctaArtwork {
+    width: 100%;
+  }
+}
+
 /* Three steps: white circle behind each icon (After Edit) */
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection .stepIcon {
   background: #fff;
@@ -2358,4 +2425,594 @@
   :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .categorySection {
     padding-bottom: clamp(60px, 6vw, 110px);
   }
+}
+
+/* ============ After Edit: IELTS offer redesigned after the promo artwork ============
+   Hero navy background with a light arc sweeping across the bottom, solid colour skill
+   tiles on a glowing platform, a violet-edged price card with a yellow sticker, and the
+   buttons centred under the tiles and price. Before Edit is untouched. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork {
+  border-color: color-mix(in srgb, var(--cyan) 30%, transparent);
+  background:
+    radial-gradient(60% 70% at 50% 0%, color-mix(in srgb, var(--glow) 40%, transparent), transparent 70%),
+    radial-gradient(40% 60% at 100% 100%, color-mix(in srgb, #8b5cf6 30%, transparent), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 70%),
+    linear-gradient(180deg in oklab, var(--deep), var(--base));
+  box-shadow: inset 0 1px 0 #ffffff1f, 0 30px 70px -34px #000;
+}
+/* the light arc along the bottom, cyan fading into violet */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork::before {
+  inset: 64% -12% -60%;
+  border: 0;
+  border-top: 2px solid #7dd3fc;
+  border-radius: 50%;
+  background: radial-gradient(60% 30% at 50% 0%, #6366f126, transparent 70%);
+  box-shadow:
+    0 -6px 22px -6px #38bdf8,
+    inset 0 10px 22px -10px #a855f7,
+    inset 0 2px 6px -2px #e0f2fe;
+  opacity: .9;
+}
+
+/* title: white IELTS, cyan-to-violet "Complete Package" in title case */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy h2 {
+  text-transform: none;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy h2 span {
+  background: linear-gradient(90deg, #5eead4, #38bdf8 40%, #a78bfa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-size: .62em;
+  letter-spacing: -.02em;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px #38bdf866);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoTagline { color: #67e8f9; }
+
+/* skill tiles: solid colour, white icon and label */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSections {
+  gap: 14px;
+  padding-bottom: 34px;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection {
+  --tile-a: #60a5fa;
+  --tile-b: #2563eb;
+  color: var(--tile-a);
+  border: 1px solid color-mix(in srgb, #fff 45%, transparent);
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 80% at 30% 0%, #ffffff40, transparent 60%),
+    linear-gradient(160deg, var(--tile-a), var(--tile-b));
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--tile-a) 55%, transparent),
+    0 18px 30px -16px #000c,
+    inset 0 1px 0 #ffffff80,
+    inset 0 -12px 24px #00000030;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSpeaking { --tile-a: #c084fc; --tile-b: #7c3aed; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoReading  { --tile-a: #4ade80; --tile-b: #15803d; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoWriting  { --tile-a: #fdba74; --tile-b: #ea580c; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection:is(:hover, :focus-visible) {
+  box-shadow:
+    0 0 30px color-mix(in srgb, var(--tile-a) 80%, transparent),
+    0 22px 34px -16px #000c,
+    inset 0 1px 0 #ffffff99,
+    inset 0 -12px 24px #00000030;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection > svg {
+  stroke: #fff;
+  filter: drop-shadow(0 2px 4px #0005);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection strong {
+  font-style: normal;
+  font-weight: 800;
+  text-shadow: 0 2px 6px #0006;
+}
+/* glowing platform the tiles stand on */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSections::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 52px;
+  border: 2px solid #67e8f9;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #22d3ee55, #6366f122 70%, transparent);
+  box-shadow: 0 0 18px #22d3ee, 0 0 40px #6366f180, inset 0 0 18px #22d3ee88;
+  pointer-events: none;
+}
+
+/* price card: violet glowing edge, bold heading, yellow sticker hanging off the bottom */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoDeal {
+  margin-bottom: 24px;
+  border: 2px solid #a78bfa;
+  background: linear-gradient(160deg, color-mix(in srgb, #4c1d95 45%, var(--deep)), color-mix(in srgb, var(--deep) 92%, transparent));
+  box-shadow: 0 0 18px #8b5cf6, 0 0 44px #7c3aed80, inset 0 0 26px #a78bfa40;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoDeal h3 {
+  font-style: normal;
+  font-weight: 800;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .packageDeal {
+  margin-bottom: -46px;
+  padding: 8px 22px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  filter: drop-shadow(0 6px 10px #0008);
+}
+
+/* buttons centred under the tiles and the price card */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* IELTS offer extras (After Edit): a few scattered filled cells inside the box, a scatter of small
+   sparkles, and a soft light streak behind the tiles */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork::after {
+  --c: clamp(40px, 3.4vw, 54px);
+  --tile-light: color-mix(in srgb, var(--cyan) 11%, transparent);
+  display: block;
+  inset: 0;
+  height: auto;
+  z-index: 0;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+  background-image:
+    /* sparkles */
+    radial-gradient(circle at 8% 78%, #fff 0 2px, transparent 3.5px),
+    radial-gradient(circle at 31% 12%, #bae6fd 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 46% 86%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 9%, #e9d5ff 0 2px, transparent 3.5px),
+    radial-gradient(circle at 70% 70%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 93% 22%, #bae6fd 0 2px, transparent 3.5px),
+    radial-gradient(circle at 97% 64%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 23% 48%, #e9d5ff 0 1px, transparent 2px),
+    /* light streak behind the tiles */
+    radial-gradient(28% 46% at 47% 46%, color-mix(in srgb, #60a5fa 30%, transparent), transparent 70%),
+    /* a few scattered filled cells only, no continuous grid lines */
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, #00000030 0);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100% 100%,
+    calc(var(--c) * 9) calc(var(--c) * 5),
+    calc(var(--c) * 11) calc(var(--c) * 6),
+    calc(var(--c) * 13) calc(var(--c) * 4),
+    calc(var(--c) * 7) calc(var(--c) * 7);
+  background-position:
+    0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+    0 0,
+    calc(50% + var(--c)) var(--c),
+    calc(50% + var(--c) * 4) calc(var(--c) * 3),
+    calc(50% + var(--c) * 7) 0,
+    calc(50% + var(--c) * 2) calc(var(--c) * 2);
+  /* grid strongest top-right and left, fading toward the copy and the bottom arc */
+  mask-image:
+    radial-gradient(ellipse 55% 80% at 88% 20%, #000 25%, transparent 80%),
+    radial-gradient(ellipse 45% 70% at 4% 25%, #000 15%, transparent 80%),
+    radial-gradient(ellipse 70% 70% at 50% 45%, #000a 20%, transparent 85%);
+  animation: ieltsTwinkle 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes ieltsTwinkle {
+  from { opacity: .75; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork::after { animation: none; }
+}
+
+/* ============ After Edit: "How it works" keeps the navy band, with its own pattern ============
+   A fine dot grid at the left and right edges sets it apart from the grid in Categories. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection::after {
+  display: block;
+  inset: 0;
+  clip-path: none;
+  border-radius: 0;
+  animation: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cyan) 30%, transparent) 1.3px, transparent 1.8px) 0 0 / 22px 22px;
+  mask-image:
+    radial-gradient(ellipse 40% 60% at 8% 30%, #000 10%, transparent 75%),
+    radial-gradient(ellipse 40% 60% at 92% 70%, #000 10%, transparent 75%);
+}
+
+/* How it works: the band itself stays the plain dark navy (Categories into Featured);
+   the indigo tint now lives inside the glass card (.howCard) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection::before {
+  background: linear-gradient(180deg in oklab, var(--base), var(--deep));
+}
+
+/* ============ After Edit: each dark section keeps the navy but has its own pattern ============
+   Categories: grid (unchanged) · Featured: fine diagonal lines · IELTS: a star field */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .featuredSection::after {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cyan) 9%, transparent) 0 1px, transparent 1px 18px);
+  mask-image:
+    radial-gradient(ellipse 35% 55% at 6% 25%, #000 10%, transparent 75%),
+    radial-gradient(ellipse 35% 55% at 94% 75%, #000 10%, transparent 75%);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .cta::after {
+  background-image:
+    radial-gradient(circle at 20px 30px, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 140px 90px, #bae6fd 0 1px, transparent 1.8px),
+    radial-gradient(circle at 210px 20px, #e9d5ff 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 80px 160px, #fff 0 .9px, transparent 1.6px),
+    radial-gradient(circle at 250px 170px, #bae6fd 0 1.2px, transparent 2px);
+  background-size: 280px 200px;
+  background-position: 0 0;
+  opacity: .55;
+  mask-image: linear-gradient(180deg, #000, #0008);
+}
+
+/* ============ IELTS skill tiles use the 3D glowing tile artwork ============
+   The art only shows in After Edit; Before Edit keeps the outlined icon tiles. */
+.promoTileArt { display: none; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection:is(:hover, :focus-visible) {
+  box-shadow: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection > svg { display: none; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoTileArt {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px #0009) drop-shadow(0 0 14px color-mix(in srgb, var(--tile-a) 45%, transparent));
+  transition: filter .24s ease;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection:is(:hover, :focus-visible) .promoTileArt {
+  filter: drop-shadow(0 18px 22px #0009) drop-shadow(0 0 22px color-mix(in srgb, var(--tile-a) 75%, transparent));
+}
+/* label sits in the empty lower half of each tile */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSection strong {
+  position: absolute;
+  inset: auto 0 17%;
+  text-align: center;
+  font-size: clamp(13px, 1.15vw, 17px);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--tile-a) 70%, transparent), 0 2px 4px #000a;
+}
+
+/* After Edit: move the two promo actions farther toward the lower-right. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons {
+  translate: 16px 16px;
+}
+
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoListening { --tile-a: #38bdf8; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSections { gap: 6px; }
+
+/* IELTS offer about 20% shorter (After Edit, desktop): less padding and row gap, slightly smaller tiles */
+@media (min-width: 1100px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork {
+    min-height: 0;
+    padding-block: 40px;
+    row-gap: 14px;
+  }
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoSections {
+    width: min(100%, 305px);
+    justify-self: center;
+    padding-bottom: 26px;
+  }
+}
+
+/* ============ How it works sits in a see-through glass card (After Edit) ============
+   Same feel as the pricing cards: translucent navy, thin light border, a cyan glint
+   along the top-left edge. In Before Edit the wrapper does nothing. */
+.howCard { display: contents; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
+  position: relative;
+  display: block;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: clamp(36px, 4vw, 56px) clamp(20px, 3vw, 48px) clamp(40px, 4.5vw, 64px);
+  border: 1px solid color-mix(in srgb, #9bcaff 20%, transparent);
+  border-radius: 32px;
+  /* the indigo tint and violet glow that used to fill the whole band, slightly see-through */
+  --how-tint: color-mix(in oklab, var(--base) 84%, #7468ff);
+  background:
+    radial-gradient(55% 65% at 50% 40%, color-mix(in srgb, #8b7dff 16%, transparent), transparent 72%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--how-tint) 48%, transparent),
+      color-mix(in srgb, color-mix(in oklab, var(--how-tint) 70%, var(--deep)) 36%, transparent));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 30px 70px -34px #000c, inset 0 1px 0 #ffffff14;
+}
+/* cyan glint on the top-left corner of the border */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--cyan), transparent 28%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* grid inside the How it works card: only a few scattered patches, not the whole card */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard::after {
+  --c: clamp(44px, 3.8vw, 60px);
+  --grid-line: color-mix(in srgb, var(--cyan) 14%, transparent);
+  --tile-light: color-mix(in srgb, var(--cyan) 8%, transparent);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, var(--tile-light) 0),
+    conic-gradient(at var(--c) var(--c), transparent 75%, #0000002a 0);
+  background-size:
+    var(--c) var(--c),
+    var(--c) var(--c),
+    calc(var(--c) * 9) calc(var(--c) * 5),
+    calc(var(--c) * 11) calc(var(--c) * 6),
+    calc(var(--c) * 7) calc(var(--c) * 4);
+  background-position:
+    50% 0, 50% 0,
+    calc(50% + var(--c)) var(--c),
+    calc(50% + var(--c) * 4) calc(var(--c) * 3),
+    calc(50% + var(--c) * 2) calc(var(--c) * 2);
+  /* small separate patches: top-left, top-right, bottom-left, bottom-right */
+  mask-image:
+    radial-gradient(ellipse 18% 30% at 10% 16%, #000 10%, transparent 75%),
+    radial-gradient(ellipse 20% 32% at 88% 22%, #000 10%, transparent 75%),
+    radial-gradient(ellipse 16% 26% at 22% 86%, #000c 10%, transparent 75%),
+    radial-gradient(ellipse 18% 28% at 80% 84%, #000c 10%, transparent 75%);
+  pointer-events: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard { isolation: isolate; }
+
+/* ============ How it works card: decoration in the spirit of the IELTS offer ============
+   (its own take, not a copy) - an outlined glowing eyebrow pill, a white-to-lavender
+   heading, a coloured light beam joining the steps, a halo around each step in the colour
+   of its icon, a soft horizon glow along the bottom and a few sparkles. After Edit only. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
+  background:
+    radial-gradient(circle at 7% 58%, #fff 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 18% 12%, #bae6fd 0 1.1px, transparent 2px),
+    radial-gradient(circle at 36% 30%, #e9d5ff 0 1px, transparent 1.9px),
+    radial-gradient(circle at 66% 14%, #fff 0 1.3px, transparent 2.3px),
+    radial-gradient(circle at 79% 40%, #bbf7d0 0 1px, transparent 1.9px),
+    radial-gradient(circle at 94% 62%, #e9d5ff 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 54% 92%, #fff 0 1px, transparent 1.9px),
+    /* horizon glow rising from the bottom edge, violet in the middle, cyan at the sides */
+    radial-gradient(60% 34% at 50% 108%, color-mix(in srgb, #8b5cf6 34%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 6% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 94% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
+    radial-gradient(55% 65% at 50% 40%, color-mix(in srgb, #8b7dff 16%, transparent), transparent 72%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--how-tint) 48%, transparent),
+      color-mix(in srgb, color-mix(in oklab, var(--how-tint) 70%, var(--deep)) 36%, transparent));
+}
+
+/* eyebrow as an outlined glowing pill (the IELTS one is filled) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .eyebrow {
+  display: inline-block;
+  padding: 7px 18px;
+  border: 1px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--cyan) 30%, transparent), inset 0 0 10px color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: #a5f3fc;
+}
+
+/* heading fades from white into lavender */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .sectionHead h2 {
+  background: linear-gradient(90deg, #fff 35%, #c4b5fd);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px #8b7dff40);
+}
+
+/* the dashed connector becomes a light beam: blue -> violet -> green, like the icons */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .stepLine {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa 50%, #4ade80);
+  box-shadow: 0 0 10px #a78bfa99, 0 0 22px #38bdf855;
+}
+
+/* a halo around each step circle in the colour of its icon */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .step { --halo: #38bdf8; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .step:nth-of-type(2) { --halo: #a78bfa; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .step:nth-of-type(3) { --halo: #4ade80; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .stepIcon {
+  box-shadow:
+    0 24px 40px -26px #000c,
+    0 0 0 6px color-mix(in srgb, var(--halo) 28%, transparent),
+    0 0 30px color-mix(in srgb, var(--halo) 55%, transparent);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .step:hover .stepIcon {
+  box-shadow:
+    0 30px 46px -24px #000c,
+    0 0 0 9px color-mix(in srgb, var(--halo) 40%, transparent),
+    0 0 44px color-mix(in srgb, var(--halo) 75%, transparent);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .step h3 {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--halo) 45%, transparent);
+}
+
+/* ============ IELTS price card: Best Value ribbon and Package Deal starburst artwork ============
+   After Edit only; Before Edit keeps the CSS badges. The text stays for screen readers. */
+.badgeArt { display: none; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .badgeArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page :is(.bestValue, .packageDeal) {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
+/* keep the words for screen readers only */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .bestValue :is(svg, strong),
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .packageDeal .badgeText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .bestValue {
+  width: min(78%, 230px);
+  margin-top: -56px;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 6px 12px #0008) drop-shadow(0 0 12px #ffbf2466);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .packageDeal {
+  width: min(84%, 250px);
+  margin-top: -6px;
+  margin-bottom: -64px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 8px 14px #0009) drop-shadow(0 0 14px #ffb30055);
+}
+
+/* ============ Categories title column: faint study formulas and symbols (After Edit) ============
+   Maths, science, language and code marks scattered behind the heading, fading out. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .categorySection .sectionHead::before {
+  content: "";
+  position: absolute;
+  inset: -70px -90px -90px -110px;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27320%27%20height%3D%27320%27%20font-family%3D%27Georgia%2C%20serif%27%20font-style%3D%27italic%27%20fill%3D%27%23a5d8ff%27%3E%3Ctext%20x%3D%2730%27%20y%3D%2750%27%20font-size%3D%2730%27%20transform%3D%27rotate(-8%2030%2050)%27%3E%CF%80%3C%2Ftext%3E%3Ctext%20x%3D%27150%27%20y%3D%2740%27%20font-size%3D%2722%27%20transform%3D%27rotate(6%20150%2040)%27%3E%E2%88%9Ax%3C%2Ftext%3E%3Ctext%20x%3D%27230%27%20y%3D%27110%27%20font-size%3D%2730%27%20transform%3D%27rotate(-4%20230%20110)%27%3E%E2%88%91%3C%2Ftext%3E%3Ctext%20x%3D%2740%27%20y%3D%27150%27%20font-size%3D%2718%27%20transform%3D%27rotate(-6%2040%20150)%27%3EE%3Dmc%C2%B2%3C%2Ftext%3E%3Ctext%20x%3D%27170%27%20y%3D%27190%27%20font-size%3D%2718%27%20transform%3D%27rotate(4%20170%20190)%27%3EABC%3C%2Ftext%3E%3Ctext%20x%3D%2790%27%20y%3D%27240%27%20font-size%3D%2720%27%20transform%3D%27rotate(0%2090%20240)%27%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3Ctext%20x%3D%27260%27%20y%3D%27250%27%20font-size%3D%2730%27%20transform%3D%27rotate(8%20260%20250)%27%3E%E2%88%AB%3C%2Ftext%3E%3Ctext%20x%3D%27200%27%20y%3D%27290%27%20font-size%3D%2715%27%20transform%3D%27rotate(-3%20200%20290)%27%3Ex%C2%B2%2By%C2%B2%3C%2Ftext%3E%3Ctext%20x%3D%2720%27%20y%3D%27290%27%20font-size%3D%2724%27%20transform%3D%27rotate(5%2020%20290)%27%3E%CE%94%3C%2Ftext%3E%3Ctext%20x%3D%27120%27%20y%3D%27110%27%20font-size%3D%2720%27%20transform%3D%27rotate(-10%20120%20110)%27%3E%25%3C%2Ftext%3E%3Ctext%20x%3D%27280%27%20y%3D%2730%27%20font-size%3D%2722%27%20transform%3D%27rotate(0%20280%2030)%27%3E%E2%88%9E%3C%2Ftext%3E%3Ctext%20x%3D%2760%27%20y%3D%2790%27%20font-size%3D%2715%27%20transform%3D%27rotate(6%2060%2090)%27%3EH%E2%82%82O%3C%2Ftext%3E%3C%2Fsvg%3E");
+  background-size: 320px 320px;
+  background-position: 30px 10px;
+  opacity: .24;
+  mask-image: radial-gradient(ellipse 60% 55% at 45% 42%, #000 20%, transparent 78%);
+  pointer-events: none;
+}
+
+/* ============ IELTS price card uses the purple neon panel artwork (After Edit) ============ */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoDeal {
+  border: 0;
+  border-radius: 0;
+  background: url("/home/ielts-tiles/price-panel.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 26px #0009);
+  padding: 34px 26px 30px;
+}
+
+/* IELTS buttons: a little bigger and nudged right of centre (After Edit) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons {
+  gap: 16px;
+  padding-left: clamp(60px, 7vw, 140px);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons :is(.primary, .ghostLight) {
+  min-height: 54px;
+  padding-inline: 28px;
+  font-size: 16px;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons .primary { padding-right: 9px; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaButtons .ctaArrow {
+  width: 40px;
+  height: 40px;
+}
+
+/* After Edit: bring the How it Works heading closer to the section's top edge. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howSection {
+  padding-top: clamp(24px, 2.5vw, 38px);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
+  padding-top: clamp(24px, 2.5vw, 36px);
+}
+
+/* ============ How it works card: heading higher + extra decoration (After Edit) ============ */
+/* heading sits closer to the top edge */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
+  padding-top: clamp(20px, 2vw, 28px);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .eyebrow { margin-top: 0; }
+
+/* a glowing light bar centred on the top edge, cyan fading into violet */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .sectionHead { position: relative; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .sectionHead::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * clamp(20px, 2vw, 28px) - 1px);
+  left: 50%;
+  width: min(46%, 420px);
+  height: 2px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #67e8f9 30%, #a78bfa 70%, transparent);
+  box-shadow: 0 0 12px #67e8f9aa, 0 0 26px #a78bfa88;
+  pointer-events: none;
+}
+
+/* HUD-style corner brackets */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard {
+  --bracket: color-mix(in srgb, var(--cyan) 55%, transparent);
+  background-image:
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    radial-gradient(circle at 7% 58%, #fff 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 18% 12%, #bae6fd 0 1.1px, transparent 2px),
+    radial-gradient(circle at 36% 30%, #e9d5ff 0 1px, transparent 1.9px),
+    radial-gradient(circle at 66% 14%, #fff 0 1.3px, transparent 2.3px),
+    radial-gradient(circle at 79% 40%, #bbf7d0 0 1px, transparent 1.9px),
+    radial-gradient(circle at 94% 62%, #e9d5ff 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 54% 92%, #fff 0 1px, transparent 1.9px),
+    radial-gradient(60% 34% at 50% 108%, color-mix(in srgb, #8b5cf6 34%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 6% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 94% 104%, color-mix(in srgb, #22d3ee 22%, transparent), transparent 70%),
+    radial-gradient(55% 65% at 50% 40%, color-mix(in srgb, #8b7dff 16%, transparent), transparent 72%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--how-tint) 48%, transparent),
+      color-mix(in srgb, color-mix(in oklab, var(--how-tint) 70%, var(--deep)) 36%, transparent));
+  background-size:
+    26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px, 26px 2px, 2px 26px,
+    auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto;
+  background-position:
+    22px 22px, 22px 22px,
+    calc(100% - 22px) 22px, calc(100% - 22px) 22px,
+    22px calc(100% - 22px), 22px calc(100% - 22px),
+    calc(100% - 22px) calc(100% - 22px), calc(100% - 22px) calc(100% - 22px),
+    0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+}
+
+/* a soft glowing pedestal under each step circle, in the step's colour */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .stepIcon::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -14px;
+  width: 120%;
+  height: 26px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--halo) 55%, transparent), transparent);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* step number badges glow in the step's colour */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .stepIcon em {
+  box-shadow: 0 0 0 3px #fff, 0 0 14px color-mix(in srgb, var(--halo) 80%, transparent);
 }
