@@ -8,17 +8,6 @@
   color: #c2d2df;
 }
 
-.footer::before {
-  position: absolute;
-  top: -4px;
-  left: 7%;
-  width: 120px;
-  height: 5px;
-  border-radius: 0 0 3px 3px;
-  background: #49c7e8;
-  content: "";
-}
-
 .inner {
   width: 86%;
   max-width: 1280px;
