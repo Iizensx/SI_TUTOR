@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { AuthProvider } from "@/components/auth-provider";
+import "@/components/test-color-theme.css";
 import "./globals.css";
 import Footer from "@/components/Footer";
 
