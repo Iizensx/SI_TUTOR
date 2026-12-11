@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountMenu } from "./account-menu";
 import { useAuth } from "./auth-provider";
-import { BeforeEditButton, TestColorButton } from "./test-color-button";
 
 import styles from "./site-header.module.css";
 
@@ -59,8 +58,6 @@ export function SiteHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <TestColorButton />
-          <BeforeEditButton />
           {loading ? <span role="status" aria-label="Loading account">…</span> : user ? (
             <AccountMenu key={user.id} user={user} />
           ) : (
