@@ -1773,27 +1773,10 @@
   }
 }
 
-/* ============ Set 3: category images bounce gently ============ */
-@media (prefers-reduced-motion: no-preference) {
-  /* entrance overshoots a little, then settles */
-  :global(html[data-pattern="paper"]) .page .categorySection .categoryItem:nth-child(n) {
-    transition-timing-function: cubic-bezier(.34, 1.56, .64, 1), ease;
-  }
-  /* then each card keeps floating softly, out of step with its neighbours */
-  :global(html[data-pattern="paper"]) .categorySection .categoryCard {
-    animation: set3Float 4.2s ease-in-out infinite;
-    animation-delay: var(--float-delay, 0s);
-  }
-  :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(2) .categoryCard { --float-delay: -1.4s; }
-  :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(3) .categoryCard { --float-delay: -2.8s; }
-  :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(4) .categoryCard { --float-delay: -0.7s; }
-  :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(5) .categoryCard { --float-delay: -2.1s; }
-  :global(html[data-pattern="paper"]) .categorySection .categoryItem:nth-child(6) .categoryCard { --float-delay: -3.5s; }
-  :global(html[data-pattern="paper"]) .categorySection .categoryCard:hover { animation-play-state: paused; }
-}
-@keyframes set3Float {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -12px; }
+/* ============ Set 3: category images stay still ============
+   No floating loop and no overshoot on entry: cards ease in once and then rest. */
+:global(html[data-pattern="paper"]) .page .categorySection .categoryItem:nth-child(n) {
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1), ease;
 }
 
 /* ============ Set 3: shorter category images ============ */
@@ -3016,3 +2999,169 @@
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .howCard .stepIcon em {
   box-shadow: 0 0 0 3px #fff, 0 0 14px color-mix(in srgb, var(--halo) 80%, transparent);
 }
+
+/* ============ Featured course cards, refreshed (After Edit) ============
+   Soft sky-blue card instead of plain white, bolder Poppins type, a divider above the
+   price, a coloured round arrow, and a textured gradient category pill. */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard > a {
+  background:
+    radial-gradient(120% 60% at 100% 100%, #d9f99d33 0%, transparent 60%),
+    linear-gradient(180deg in oklab, #e6f2ff 0%, #cfe4ff 100%);
+  font-family: "Poppins", system-ui, sans-serif;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseBody strong {
+  color: #0b1b3d;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseRating {
+  color: #1e2b4a;
+  font-weight: 700;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseFoot {
+  position: relative;
+  padding-top: 14px;
+  border-top: 2px solid #9fb6d8;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseFoot > span:first-child {
+  color: #0b2a6b;
+  font-weight: 800;
+  font-size: 1.12em;
+  letter-spacing: -0.01em;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseGo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg in oklab, #1d4ed8 0%, #0ea5e9 55%, #22c55e 100%);
+  box-shadow: 0 6px 14px #1d4ed84d, inset 0 1px 0 #ffffff59;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard > a:hover .courseGo {
+  transform: translateX(2px);
+  box-shadow: 0 8px 20px #0ea5e973, inset 0 1px 0 #ffffff73;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseTag {
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid #ffffff59;
+  background:
+    repeating-linear-gradient(135deg, #ffffff1f 0 2px, transparent 2px 7px),
+    linear-gradient(90deg in oklab, #1e3a8a 0%, #2563eb 55%, #22c55e 100%);
+  box-shadow: 0 4px 12px #0b1b3d59, inset 0 1px 0 #ffffff40;
+  backdrop-filter: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseGo svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.6;
+}
+
+/* Featured cards: thin divider between the title and the price (both layouts) */
+.page .courseCard .courseFoot {
+  padding-top: 14px;
+  border-top: 2px solid #9fb6d8;
+}
+
+
+/* Categories: the "CATEGORIES" label and the big counter number (01-06) in teal-green;
+   " / 06" and the category name keep their own colours (both layouts). */
+:global(html[data-pattern="paper"]) .page .categorySection .sectionHead .eyebrow { color: #2dd4bf !important; }
+:global(html[data-pattern="paper"]) .page .categorySection .categoryNowCount { color: #2dd4bf !important; }
+:global(html[data-pattern="paper"]) .page .categorySection .categoryNowCount small { color: color-mix(in srgb, #fff 60%, transparent) !important; }
+
+/* Featured cards: on hover the round arrow tilts up (like the original) and its colour
+   shifts from blue toward green (After Edit). */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseGo {
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-position .45s ease, box-shadow .3s ease;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard .courseGo svg {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard > a:is(:hover, :focus-visible) .courseGo {
+  transform: none;
+  background-position: 100% 50%;
+  box-shadow: 0 8px 22px #22c55e66, inset 0 1px 0 #ffffff73;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard > a:is(:hover, :focus-visible) .courseGo svg {
+  transform: rotate(-45deg);
+}
+/* "FEATURED" label in the same teal-green as "CATEGORIES" (both layouts) */
+:global(html[data-pattern="paper"]) .page .featuredSection .sectionHead .eyebrow { color: #2dd4bf !important; }
+:global(html[data-pattern="paper"]) .page .featuredSection .textLink { color: #2dd4bf !important; }
+:global(html[data-pattern="paper"]) .page .featuredSection .textLink:hover { color: #5eead4 !important; }
+
+/* IELTS offer (After Edit): drop the "Learn Anytime" tagline, lighter body copy, and the
+   two buttons move up into the left column, in the tagline's place (desktop). */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .promoTagline { display: none; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .promoCopy p { font-weight: 400; }
+@media (min-width: 1100px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .promoCopy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .ctaButtons {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    justify-content: flex-start;
+    padding-left: 0;
+    margin-left: -16px; /* the copy column sits 16px further left than the grid cell */
+    padding-inline-start: 0;
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* IELTS old price: crossed out with an X instead of a single line (After Edit) */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice del {
+  position: relative;
+  text-decoration: none;
+  padding-inline: 2px;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice del::before,
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice del::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #ff2d6f;
+  box-shadow: 0 0 6px #ff2d6f99;
+  pointer-events: none;
+}
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice del::before { rotate: 28deg; }
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoPrice del::after { rotate: -28deg; }
+
+/* IELTS offer sits closer to Featured above and the footer below (After Edit, desktop) */
+@media (min-width: 641px) {
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .featuredSection { padding-bottom: 36px; }
+  :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .cta { padding-top: 36px; padding-bottom: 72px; }
+}
+
+/* "Complete Package": give the gradient text room so the italic "g" descender and the
+   last letter's slant are not cut off */
+:global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .ctaArtwork .promoCopy h2 span {
+  display: inline-block;
+  padding: 0 .12em .14em 0;
+  margin-bottom: -.14em;
+  line-height: 1.15;
+}
+
+/* Hero: "Smarter" in the teal-green accent (both layouts) */
+.heroAccent {
+  color: #f4f8ff;
+  padding-right: .04em;
+}
+
+/* Featured: the IELTS package card shows a sparkle "Best Value" line in place of a rating */
+.page .courseCard .courseHighlight > span { color: #f5b400; }
+.page .courseCard .courseHighlight { letter-spacing: .01em; }
+/* "HOW IT WORKS" label text in the teal-green accent, like CATEGORIES and FEATURED */
+:global(html[data-pattern="paper"]) .page .howSection .sectionHead .eyebrow { color: #2dd4bf !important; -webkit-text-fill-color: #2dd4bf; }

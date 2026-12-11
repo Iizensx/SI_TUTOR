@@ -38,7 +38,7 @@ function Hero() {
                 animate={{ y: 0 }}
                 transition={{ duration: 0.9, ease, delay: 0.1 + index * 0.1 }}
               >
-                {line}
+                {line === "Learn Smarter" ? <>Learn <span className={styles.heroAccent}>Smarter</span></> : line}
               </motion.span>
             </span>
           ))}
@@ -203,9 +203,9 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
 /* ─────────── How it works ─────────── */
 
 const steps = [
-  { title: "Pick a course", text: "Browse categories and choose a course that matches your goal.", image: "/home/steps/pick-subject.png" },
+  { title: "Pick a Course", text: "Browse categories and choose a course that matches your goal.", image: "/home/steps/pick-subject.png" },
   { title: "Learn with AI", text: "Short lessons, study files and an AI tutor that explains every step.", image: "/home/steps/learn-ai.png" },
-  { title: "Track progress", text: "See what you have mastered and jump back into your next lesson.", image: "/home/steps/track-progress.png" },
+  { title: "Track Progress", text: "See what you have mastered and jump back into your next lesson.", image: "/home/steps/track-progress.png" },
 ];
 function HowItWorks() {
   return (
@@ -213,7 +213,7 @@ function HowItWorks() {
       <div className={styles.howCard}>
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <p className={styles.eyebrow}>HOW IT WORKS</p>
-        <h2 id="how-title">Three steps to a better study routine</h2>
+        <h2 id="how-title">Three Simple Steps to Academic Success</h2>
       </motion.div>
       <ol className={styles.steps}>
         <motion.span
@@ -257,7 +257,9 @@ function trackPointer(event: PointerEvent<HTMLElement>) {
   card.style.setProperty("--my", `${event.clientY - box.top}px`);
 }
 
-function PopularCourses({ courses, subjectNames }: { courses: readonly Course[]; subjectNames: Record<string, string> }) {
+type FeaturedCourse = Course & { href?: string };
+
+function PopularCourses({ courses, subjectNames }: { courses: readonly FeaturedCourse[]; subjectNames: Record<string, string> }) {
   return (
     <section className={`${styles.section} ${styles.fullBand} ${styles.featuredSection}`} aria-labelledby="popular-title">
       <motion.div className={`${styles.sectionHead} ${styles.sectionHeadRow}`} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
@@ -278,7 +280,7 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
             transition={{ duration: 0.6, ease, delay: index * 0.08 }}
             onPointerMove={trackPointer}
           >
-            <Link href={`/courses/${course.slug}`}>
+            <Link href={course.href ?? `/courses/${course.slug}`}>
               <span className={styles.courseMedia}>
                 <Image src={course.cover} alt="" fill sizes="(max-width: 640px) 80vw, 300px" />
                 <span className={styles.courseTag}>{subjectNames[course.subjectSlug]}</span>
@@ -288,6 +290,11 @@ function PopularCourses({ courses, subjectNames }: { courses: readonly Course[];
                   <span className={styles.courseRating}>
                     <span aria-hidden="true">★</span> {course.rating.toFixed(1)} <small>({course.reviews})</small>
                     <span className="sr-only"> out of 5</span>
+                  </span>
+                )}
+                {course.href && (
+                  <span className={`${styles.courseRating} ${styles.courseHighlight}`}>
+                    <span aria-hidden="true">✦</span> Best Value <small>· All 4 sections</small>
                   </span>
                 )}
                 <strong>{course.title}</strong>
@@ -357,7 +364,7 @@ export function HomeExperience({
   courseCounts,
 }: {
   subjects: readonly Subject[];
-  popular: readonly Course[];
+  popular: readonly FeaturedCourse[];
   courseCounts: Record<string, number>;
 }) {
   const subjectNames = Object.fromEntries(subjects.map((subject) => [subject.slug, subject.name]));

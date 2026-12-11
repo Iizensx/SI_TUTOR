@@ -357,7 +357,7 @@
   width: clamp(120px, 16vw, 190px);
   margin-right: clamp(32px, 4vw, 60px);
   aspect-ratio: 1;
-  background: url("/catalog/mascot-poses.png") no-repeat 0 0 / 400% 300%;
+  background: url("/catalog/mascot-poses-courses.png") no-repeat 0 0 / 400% 300%;
   animation: mascot-pose-cycle 14.4s steps(1, end) infinite;
 }
 
@@ -1263,4 +1263,12 @@
     radial-gradient(circle at 86% 14%, #a5f3fc80 0 1.3px, transparent 2px) 0 0 / 420px 300px,
     linear-gradient(180deg, transparent, #0408164d 55%, #030614a6 100%);
   mask: linear-gradient(180deg, transparent 0%, #000 45%);
+}
+
+/* Course titles: solid near-white instead of the white-to-blue gradient, so every word
+   reads clearly on the dark card */
+.courseBody h2 {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
 }
