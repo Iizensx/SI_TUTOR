@@ -147,7 +147,7 @@ function SearchField({
 
 function Sidebar({ subjects, catalog, activeSlug }: { subjects: readonly Subject[]; catalog: readonly Course[]; activeSlug?: string }) {
   const links = [
-    { label: "All Subjects", href: "/subjects", icon: "all", active: !activeSlug, count: catalog.length },
+    { label: "All Courses", href: "/subjects", icon: "all", active: !activeSlug, count: catalog.length },
     ...subjects.map((subject) => ({
       label: subject.name,
       href: `/subjects/${subject.slug}`,
@@ -158,7 +158,7 @@ function Sidebar({ subjects, catalog, activeSlug }: { subjects: readonly Subject
   ];
 
   return (
-    <nav className={styles.sidebar} aria-label="Subject categories">
+    <nav className={styles.sidebar} aria-label="Course categories">
       <p className={styles.sidebarTitle}>Categories</p>
       <ul>
         {links.map(({ label, href, icon, active, count }) => (
@@ -213,7 +213,6 @@ function CatalogFrame({
         transition={{ duration: 0.7, ease }}
       >
         <div>
-          <p className={styles.eyebrow}>EXPLORE · {subjects.length} SUBJECTS · {catalog.length} COURSES</p>
           <h1>{title}</h1>
           <p>{subtitle}</p>
         </div>
@@ -245,9 +244,7 @@ function CatalogFrame({
               aria-hidden="true"
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <Image src="/catalog/brand-robot.jpg" alt="" width={220} height={220} sizes="220px" />
-            </motion.div>
+            />
           </motion.section>
           <div className={styles.browserLayout}>
             <Sidebar subjects={subjects} catalog={catalog} activeSlug={activeSlug} />
@@ -271,12 +268,12 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
     <CatalogFrame
       subjects={subjects}
       catalog={catalog}
-      title="Subjects"
-      subtitle="Explore every subject on SI Tutor and find the right course for your goal."
-      search={<SearchField value={query} onChange={setQuery} label="Search subjects" placeholder="What would you like to learn today?" />}
+      title="Courses"
+      subtitle="Explore every course on SI Tutor and find the right one for your goal."
+      search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="What would you like to learn today?" />}
     >
       {matchingSubjects.length > 0 ? (
-        <ul className={styles.subjectGrid} aria-label="Subjects">
+        <ul className={styles.subjectGrid} aria-label="Courses">
           <AnimatePresence mode="popLayout">
             {matchingSubjects.map((subject, index) => (
               <motion.li
@@ -312,7 +309,7 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
           </AnimatePresence>
         </ul>
       ) : (
-        <EmptyState onReset={() => setQuery("")} message="No subjects match your search." />
+        <EmptyState onReset={() => setQuery("")} message="No courses match your search." />
       )}
     </CatalogFrame>
   );
@@ -466,7 +463,7 @@ export function CourseBrowser({
           </div>
         ) : (
           <EmptyState
-            message={courses.length ? "No courses match your search." : "Courses for this subject are coming soon."}
+            message={courses.length ? "No courses match your search." : "Courses in this category are coming soon."}
             onReset={courses.length ? () => setQuery("") : undefined}
           />
         )}

@@ -13,7 +13,7 @@ import { Button, Card, Empty, Field, inputClass, PageTitle, Pill, Segmented, tex
 
 const roleText: Record<AdminRole, string> = {
   owner: "Everything, including team members and site settings",
-  editor: "Subjects, courses, lessons and files",
+  editor: "Categories, courses, lessons and files",
   support: "Orders, payments, refunds and student access",
 };
 

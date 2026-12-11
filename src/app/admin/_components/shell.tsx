@@ -16,7 +16,7 @@ import styles from "../admin.module.css";
 
 const nav = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/courses", label: "Subjects & Courses", icon: BookOpen },
+  { href: "/admin/courses", label: "Categories & Courses", icon: BookOpen },
   { href: "/admin/lessons", label: "Lessons & Files", icon: Clapperboard },
   { href: "/admin/orders", label: "Orders & Payments", icon: Receipt },
   { href: "/admin/students", label: "Students & Access", icon: Users },

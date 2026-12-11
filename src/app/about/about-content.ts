@@ -35,7 +35,7 @@ export const tracks: Track[] = [
     title: ["HSC & STEM", "MASTERY"],
     categories: ["Year 11 – 12", "Science", "Mathematics"],
     image: "/home/hsc.jpg",
-    imageAlt: "Stack of colourful subject textbooks topped with a graduation cap",
+    imageAlt: "Stack of colourful course textbooks topped with a graduation cap",
     tone: "#EDE9FE",
     product: "SI HSC STUDIO",
     focus: "Mathematics / Physics / Chemistry / Biology",

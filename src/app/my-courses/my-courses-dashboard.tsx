@@ -71,7 +71,7 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
         <h1>My Courses</h1>
         <p>Log in to see your courses and pick up where you left off.</p>
         <Link className={styles.primaryLink} href="/login?next=/my-courses">Log in <span aria-hidden="true">↗</span></Link>
-        <Link className={styles.secondaryTextLink} href="/subjects">Browse subjects</Link>
+        <Link className={styles.secondaryTextLink} href="/subjects">Browse courses</Link>
       </div>
     </main>
   );
@@ -90,7 +90,7 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
           <h1>My Courses<span>.</span></h1>
           <p className={styles.greeting}>Welcome back, <strong>{user.firstName} {user.lastName}</strong> <span aria-hidden="true">·</span> {user.level}</p>
         </div>
-        <Link className={styles.browseLink} href="/subjects">Browse subjects <span aria-hidden="true">↗</span></Link>
+        <Link className={styles.browseLink} href="/subjects">Browse courses <span aria-hidden="true">↗</span></Link>
       </div>
 
       <p className={styles.summary} aria-label="Course summary">
@@ -122,8 +122,8 @@ export function MyCoursesDashboard({ catalog: courses }: { catalog: Course[] }) 
         <div className={styles.emptyLibrary}>
           <span className={styles.emptyIcon} aria-hidden="true">◫</span>
           <h3>Your library is ready for its first course.</h3>
-          <p>Explore subjects and choose a course that sparks your curiosity.</p>
-          <Link className={styles.primaryLink} href="/subjects">Explore subjects <span aria-hidden="true">↗</span></Link>
+          <p>Explore courses and choose one that sparks your curiosity.</p>
+          <Link className={styles.primaryLink} href="/subjects">Explore courses <span aria-hidden="true">↗</span></Link>
         </div>
       ) : <p className={styles.allCaughtUp}>Your other courses will appear here.</p>}
 
