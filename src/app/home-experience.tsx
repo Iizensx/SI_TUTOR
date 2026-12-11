@@ -127,7 +127,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
       <motion.div className={styles.sectionHead} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease }}>
         <p className={styles.eyebrow}>CATEGORIES</p>
         <h2 id="subjects-title">Choose <span className={styles.highlight}>Categories</span></h2>
-        <p>Explore the subjects you can learn with SI Tutor.</p>
+        <p>Explore courses on SI Tutor and find the right one for your goal.</p>
         {current && (
           <div className={styles.categoryNow} aria-hidden="true">
             <span className={styles.categoryNowCount}>
@@ -203,7 +203,7 @@ function Categories({ subjects, courseCounts }: { subjects: readonly Subject[]; 
 /* ─────────── How it works ─────────── */
 
 const steps = [
-  { title: "Pick a subject", text: "Browse categories and choose a course that matches your goal.", image: "/home/steps/pick-subject.png" },
+  { title: "Pick a course", text: "Browse categories and choose a course that matches your goal.", image: "/home/steps/pick-subject.png" },
   { title: "Learn with AI", text: "Short lessons, study files and an AI tutor that explains every step.", image: "/home/steps/learn-ai.png" },
   { title: "Track progress", text: "See what you have mastered and jump back into your next lesson.", image: "/home/steps/track-progress.png" },
 ];

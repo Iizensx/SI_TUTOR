@@ -27,7 +27,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <Breadcrumbs items={[
           { label: "Home", href: "/" },
-          { label: "Subjects", href: "/subjects" },
+          { label: "Courses", href: "/subjects" },
           { label: subject.name, href: `/subjects/${subject.slug}` },
           { label: course.title },
         ]} />
@@ -55,7 +55,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
                 <li><CourseIcon name="check" /> {course.lessonCount} study {course.lessonCount === 1 ? "file" : "files"}</li>
                 <li><CourseIcon name="clock" /> 3 months of access from purchase</li>
               </ul>
-              <p className={styles.enrollNote}>Example price · One-time purchase per subject.</p>
+              <p className={styles.enrollNote}>Example price · One-time purchase per course.</p>
             </section>
 
             <section className={styles.instructor}>

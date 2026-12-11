@@ -87,7 +87,7 @@ export function CourseAccess({ slug }: { slug: string }) {
   const base = `/courses/${slug}`;
   const checkout = base + "/checkout";
   const href = access.active ? base + "/learn" : access.signedIn ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
-  const label = access.active ? "Continue Learning" : !access.signedIn ? "Log in to buy" : access.expired ? "Buy Again" : "Buy this subject";
+  const label = access.active ? "Continue Learning" : !access.signedIn ? "Log in to buy" : access.expired ? "Buy Again" : "Buy this course";
   return (
     <div className="my-3">
       <Link className={styles.primaryButton} href={href}>{label}</Link>
@@ -244,9 +244,9 @@ export function DemoLibrary({ courses }: { courses: Pick<Course, "slug" | "title
             </li>
           ))}
         </ul>
-      ) : <p className="my-4">Choose a subject to start your demo library.</p>}
+      ) : <p className="my-4">Choose a course to start your demo library.</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <Link className={styles.outlineButton} href="/subjects">Browse Subjects</Link>
+        <Link className={styles.outlineButton} href="/subjects">Browse Courses</Link>
         <button type="button" className={styles.outlineButton} disabled={loggingOut} onClick={async () => {
           setLoggingOut(true);
           try {

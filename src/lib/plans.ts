@@ -23,7 +23,7 @@ export const plans: Plan[] = [
     badge: "Standard",
     price: 29,
     unit: "/ 1 course",
-    description: "For learners who want to go deep into one subject they care about.",
+    description: "For learners who want to go deep into one course they care about.",
     features: [
       { text: "Access to 1 course of your choice", included: true },
       { text: "3 months of access", included: true },

@@ -93,7 +93,7 @@ export default function CoursesPage() {
   return (
     <>
       <PageTitle
-        title="Subjects &"
+        title="Categories &"
         accent="Courses"
         subtitle="Manage the 6 categories, prices, covers, descriptions and instructors. Hidden courses disappear from the website."
         actions={<Button variant="accent" onClick={() => setCreating(true)} disabled={!editable} title={editable ? undefined : "Owner or editor role required"}><Plus size={16} /> New course</Button>}

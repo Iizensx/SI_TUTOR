@@ -8,7 +8,7 @@ export default function SubjectsLayout({ children }: { children: ReactNode }) {
   return (
     <main id="main-content" tabIndex={-1} className={styles.subjectPage}>
       <div className={styles.subjectContainer}>
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Subjects" }]} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Courses" }]} />
         {children}
       </div>
     </main>

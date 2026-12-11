@@ -7,7 +7,7 @@ import { getPublicCourses } from "@/lib/server/catalog-store";
 
 import { SubjectBrowser } from "./catalog-browser";
 
-export const metadata: Metadata = { title: "Subjects | SI Tutor" };
+export const metadata: Metadata = { title: "Courses | SI Tutor" };
 
 export default async function SubjectsPage() {
   await connection();

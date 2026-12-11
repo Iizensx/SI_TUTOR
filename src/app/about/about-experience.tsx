@@ -82,7 +82,7 @@ function Hero() {
             Curiosity does not follow a timetable. SI Tutor brings clear lessons, useful study files and your progress together in one place.
           </p>
           <Link href="/subjects" className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink">
-            <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-brand group-hover:text-brand">Explore subjects</span>
+            <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-brand group-hover:text-brand">Explore courses</span>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-white transition-colors group-hover:bg-brand">
               <ArrowIcon className="h-3.5 w-3.5" />
             </span>
@@ -459,7 +459,7 @@ function PotentialBanner() {
             Try Free Demo
           </Link>
           <Link href="/subjects" className="rounded-full border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20">
-            Explore Subjects
+            Explore Courses
           </Link>
         </div>
       </motion.div>

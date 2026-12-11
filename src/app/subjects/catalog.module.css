@@ -352,17 +352,23 @@
   width: clamp(120px, 16vw, 190px);
   margin-right: clamp(32px, 4vw, 60px);
   aspect-ratio: 1;
-  overflow: hidden;
-  border: 4px solid #ffffff2e;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 20px 40px -16px #000a;
+  background: url("/catalog/mascot-poses.png") no-repeat 0 0 / 400% 300%;
+  animation: mascot-pose-cycle 14.4s steps(1, end) infinite;
 }
 
-.bannerArt img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+@keyframes mascot-pose-cycle {
+  0% { background-position: 0% 0%; }
+  8.333% { background-position: 33.333% 0%; }
+  16.667% { background-position: 66.667% 0%; }
+  25% { background-position: 100% 0%; }
+  33.333% { background-position: 0% 50%; }
+  41.667% { background-position: 33.333% 50%; }
+  50% { background-position: 66.667% 50%; }
+  58.333% { background-position: 100% 50%; }
+  66.667% { background-position: 0% 100%; }
+  75% { background-position: 33.333% 100%; }
+  83.333% { background-position: 66.667% 100%; }
+  91.667%, 100% { background-position: 100% 100%; }
 }
 
 /* ─────────── Sidebar ─────────── */
@@ -1070,6 +1076,11 @@
 @media (prefers-reduced-motion: reduce) {
   .bannerGlow {
     animation: none;
+  }
+
+  .bannerArt {
+    animation: none;
+    background-position: 0% 0%;
   }
 
   .subjectCard,
