@@ -220,32 +220,34 @@ function CatalogFrame({
       </motion.header>
       <div className={styles.catalogLayout}>
         <div className={styles.catalogMain}>
-          <motion.section
-            className={styles.catalogBanner}
-            aria-labelledby="catalog-banner-title"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, ease, delay: 0.1 }}
-          >
-            <span className={styles.bannerGlow} aria-hidden="true" />
-            <div className={styles.bannerCopy}>
-              <span className={styles.bannerTag}>3 months access · every course</span>
-              <h2 id="catalog-banner-title">Learn at your own pace</h2>
-              <p>
-                Buy once and keep every lesson and study file for 3 months<br className={styles.bannerDescriptionBreak} />
-                Choose a bundle to save more while you learn at your pace.
-              </p>
-              <Link href="/pricing" className={styles.bannerCta}>
-                View plans <CatalogIcon name="arrow" size={15} />
-              </Link>
-            </div>
-            <motion.div
-              className={styles.bannerArt}
-              aria-hidden="true"
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.section>
+          {!activeSlug && (
+            <motion.section
+              className={styles.catalogBanner}
+              aria-labelledby="catalog-banner-title"
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.8, ease, delay: 0.1 }}
+            >
+              <span className={styles.bannerGlow} aria-hidden="true" />
+              <div className={styles.bannerCopy}>
+                <span className={styles.bannerTag}>3 months access · every course</span>
+                <h2 id="catalog-banner-title">Learn at your own pace</h2>
+                <p>
+                  Buy once and keep every lesson and study file for 3 months.{" "}<br className={styles.bannerDescriptionBreak} />
+                  Choose a bundle to save more while you learn at your pace.
+                </p>
+                <Link href="/pricing" className={styles.bannerCta}>
+                  View plans <CatalogIcon name="arrow" size={15} />
+                </Link>
+              </div>
+              <motion.div
+                className={styles.bannerArt}
+                aria-hidden="true"
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </motion.section>
+          )}
           <div className={styles.browserLayout}>
             <Sidebar subjects={subjects} catalog={catalog} activeSlug={activeSlug} />
             {children}
@@ -431,7 +433,7 @@ export function CourseBrowser({
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
       <section className={styles.courses} aria-labelledby="courses-heading">
-        <h2 id="courses-heading" className={styles.courseHeading}>{subject.name} Courses</h2>
+        <h2 id="courses-heading" className="sr-only">{subject.name} Courses</h2>
         <div className={styles.courseToolbar}>
           <div className={styles.filterGroup}>
             <p className={styles.results} role="status"><strong>{filtered.length}</strong> {filtered.length === 1 ? "course" : "courses"} found</p>
