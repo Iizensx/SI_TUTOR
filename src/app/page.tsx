@@ -21,7 +21,19 @@ export default async function Home() {
     .map((course) =>
       course.slug === "cctv-security-camera"
         ? { ...course, rating: 4.9, reviews: "18" }
-        : course,
+        : course.slug === "ielts-speaking"
+          ? // The IELTS card promotes the 4-section package (same offer as the IELTS box
+            // further down the page), so it links to Pricing. No rating: the package has none.
+            {
+              ...course,
+              title: "IELTS Complete Package",
+              price: 199,
+              rating: 0,
+              reviews: "0",
+              cover: "/catalog/ielts-preparation-cover.png",
+              href: "/pricing",
+            }
+          : course,
     );
 
   const courseCounts = Object.fromEntries(
