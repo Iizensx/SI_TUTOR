@@ -37,9 +37,6 @@ export function AuthScreen({ mode, next, oauthError }: { mode: "login" | "signup
       <div className={styles.formBody}>
         <div className={styles.heading}>
           <h1 id="auth-title">{text.title}</h1>
-          <svg className={styles.squiggle} viewBox="0 0 60 40" aria-hidden="true">
-            <path d="M54 6C40 2 22 8 14 30m0 0-2-9m2 9 8-4" />
-          </svg>
         </div>
         <p className={styles.subtitle}>{text.subtitle}</p>
         <AuthForm key={mode} mode={mode} next={next} oauthError={oauthError} />

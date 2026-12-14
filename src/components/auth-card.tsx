@@ -4,33 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "framer-motion";
-import { AuthCharacters } from "./auth-characters";
+import { LayoutGroup, MotionConfig, motion } from "framer-motion";
 import styles from "./auth.module.css";
-import headerStyles from "./site-header.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const swap = { type: "spring", stiffness: 140, damping: 22, mass: 0.9 } as const;
-
-const visualCopy = {
-  signup: {
-    chip: "Your AI tutor is ready",
-    title: "Learn smarter, every day",
-    text: "Adaptive lessons, study files and progress in one place.",
-  },
-  login: {
-    chip: "We won’t peek. Promise.",
-    title: "Your learning, all in one place",
-    text: "Lessons, notes and progress waiting for you.",
-  },
-} as const;
 
 /** Persistent layout for /login and /signup. Login: image left, form right. Sign up: form left, image right. */
 export function AuthShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const mode = pathname.startsWith("/signup") ? "signup" : "login";
   const imageFirst = mode === "signup";
-  const copy = visualCopy[mode];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -51,7 +35,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           transition={{ duration: 0.8, ease }}
         >
           <LayoutGroup>
-            <motion.section layout="position" transition={swap} className={styles.formSide} style={{ order: imageFirst ? 2 : 1 }}>
+            <motion.section layout="position" transition={swap} className={styles.formSide}>
               <motion.div
                 key={mode}
                 className={styles.formSlot}
@@ -68,54 +52,39 @@ export function AuthShell({ children }: { children: ReactNode }) {
               transition={swap}
               className={styles.visual}
               data-notch={imageFirst ? "right" : "left"}
-              style={{ order: imageFirst ? 1 : 2 }}
             >
-              <Link href="/" className={styles.backNotch} aria-label="Back to home">
+              <Link href="/" className={styles.backNotch} aria-label="Go back to Page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+                <span>Go back to Page</span>
               </Link>
-              <div className={styles.photo} aria-hidden="true">
-                {/* Login: animated characters. Sign up: halftone waveform. Cross-fades on switch. */}
-                <AnimatePresence initial={false}>
-                  {mode === "login" ? (
-                    <motion.div
-                      key="characters"
-                      className={styles.photoInner}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.5 }}
-                    >
-                      <AuthCharacters />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="photo"
-                      className={styles.photoInner}
-                      initial={{ opacity: 0, scale: 1.12 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 1.2, ease }}
-                    >
-                      <Image src="/auth/signup-waveform.png" alt="" fill priority sizes="(max-width: 1024px) 0px, 520px" className={styles.photoImage} />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={`chip-${mode}`}
-                    className={styles.chip}
-                    initial={{ opacity: 0, y: -12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.45, ease, delay: 0.35 }}
-                  >
-                    <span className={styles.chipDot} />
-                    {copy.chip}
-                  </motion.div>
-                </AnimatePresence>
-
-
+              <div className={styles.photo}>
+                <svg className={styles.welcomeArc} viewBox="0 0 520 320" aria-hidden="true">
+                  <defs>
+                    <path id="auth-welcome-arc" d="M 20 275 A 240 260 0 0 1 500 275" />
+                  </defs>
+                  <text>
+                    <textPath href="#auth-welcome-arc" startOffset="50%" textAnchor="middle">WELCOME!</textPath>
+                  </text>
+                </svg>
+                <motion.div
+                  className={styles.photoInner}
+                  initial={{ opacity: 0, scale: 0.93, y: 14 }}
+                  animate={{ opacity: 1, scale: [1, 1.012, 1], y: [0, -6, 0] }}
+                  transition={{
+                    opacity: { duration: 0.75, delay: 0.12 },
+                    scale: { duration: 6.5, ease: "easeInOut", repeat: Infinity, delay: 0.9 },
+                    y: { duration: 6.5, ease: "easeInOut", repeat: Infinity, delay: 0.9 },
+                  }}
+                >
+                  <Image
+                    src="/catalog/SITutorWelcome-cutout.png"
+                    alt=""
+                    fill
+                    priority
+                    sizes="(max-width: 520px) 90vw, (max-width: 1023px) 480px, 520px"
+                    className={styles.photoImage}
+                  />
+                </motion.div>
               </div>
             </motion.aside>
           </LayoutGroup>
