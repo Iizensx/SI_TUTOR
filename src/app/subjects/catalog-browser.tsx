@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
@@ -157,8 +157,38 @@ function Sidebar({ subjects, catalog, activeSlug }: { subjects: readonly Subject
     })),
   ];
 
+  const navRef = useRef<HTMLElement>(null);
+
+  // Match the sidebar's height to the first course card beside it, so both end on the same line
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    let observed: Element | null = null;
+    const resize = new ResizeObserver(() => sync());
+    function sync() {
+      const card = document.querySelector(`.${styles.courseGrid}:not(.${styles.courseList}) > article`);
+      if (card !== observed) {
+        if (observed) resize.unobserve(observed);
+        if (card) resize.observe(card);
+        observed = card;
+      }
+      const wide = window.matchMedia("(min-width: 921px)").matches;
+      if (nav && card && wide) nav.style.height = `${card.getBoundingClientRect().height}px`;
+      else if (nav) nav.style.height = "";
+    }
+    const mutations = new MutationObserver(sync);
+    mutations.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", sync);
+    sync();
+    return () => {
+      resize.disconnect();
+      mutations.disconnect();
+      window.removeEventListener("resize", sync);
+    };
+  }, []);
+
   return (
-    <nav className={styles.sidebar} aria-label="Course categories">
+    <nav ref={navRef} className={styles.sidebar} aria-label="Course categories">
       <p className={styles.sidebarTitle}>Categories</p>
       <ul>
         {links.map(({ label, href, icon, active, count }) => (
@@ -271,7 +301,7 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
       subjects={subjects}
       catalog={catalog}
       title="Courses"
-      subtitle="Explore every course on SI Tutor and find the right one for your goal."
+      subtitle="Explore every course on SI Tutor and find the right one for your goal"
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="What would you like to learn today?" />}
     >
       {matchingSubjects.length > 0 ? (
@@ -388,11 +418,10 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
           <p className={styles.courseDescription}>{course.description}</p>
           <ul className={styles.courseMeta} aria-label="Course information">
             <li><CatalogIcon name="book" size={14} />{course.lessonCount} lesson{course.lessonCount === 1 ? "" : "s"}</li>
-            <li><CatalogIcon name="clock" size={14} />{course.duration}</li>
             <li><CatalogIcon name="check" size={14} />3 months access</li>
           </ul>
           <p className={styles.courseFooter}>
-            <span>{formatCoursePrice(course.price)}</span>
+            <span className={styles.footerPrice}>{formatCoursePrice(course.price)}</span>
             <span className={styles.details}>View details <CatalogIcon name="arrow" size={14} /></span>
           </p>
         </div>

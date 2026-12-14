@@ -391,7 +391,7 @@
   border: 1.5px solid #e2e8f0;
   border-color: var(--test-line, #24465f);
   border-radius: 24px;
-  background: color-mix(in srgb, var(--navy-main) 68%, var(--navy-light) 32%);
+  background: #0b1225;
   backdrop-filter: blur(10px);
   box-shadow: 0 18px 40px -32px #00000099;
 }
@@ -404,7 +404,7 @@
 
 .sidebarTitle {
   padding: 6px 10px 10px;
-  color: #91a9bf;
+  color: #2dd4bf;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -1167,7 +1167,7 @@
 @media (min-width: 921px) {
   .browserLayout > .sidebar { margin-top: 0; }
   .browserLayout:has(> .courses) > .sidebar {
-    margin-top: 74px; /* toolbar (44px) + its spacing above the first card row */
+    margin-top: 92px; /* toolbar (44px) + its spacing above the first card row */
   }
 }
 
@@ -1271,4 +1271,141 @@
   background: none;
   color: #fff;
   -webkit-text-fill-color: #fff;
+}
+
+/* Course card price: large and bright white so it stands out */
+.courseFooter .footerPrice {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+/* Categories sidebar: lines up with the course card next to it, with a thin divider
+   between each category */
+.sidebar {
+  padding: 16px 14px;
+  margin-top: 0;
+}
+.sidebar ul {
+  gap: 0;
+}
+.sidebar li + li {
+  border-top: 1px solid #ffffff1a;
+}
+/* When its height is set to match the card, rows share the space evenly */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.sidebar ul {
+  flex: 1;
+  grid-auto-rows: 1fr;
+}
+.sidebar li {
+  display: flex;
+}
+.sidebar li > a {
+  flex: 1;
+}
+.sidebar a {
+  min-height: 40px;
+  margin: 2px 0;
+}
+
+/* Course cards: colour accents so the card is not all white text */
+.courseBody .rating strong { color: #fbbf24; }
+.courseBody .rating > span:not(.sr-only) { color: #8fa6c4; }
+.courseDescription { color: #93abc9; }
+.courseMeta li {
+  border: 1px solid #2dd4bf40;
+  background: #2dd4bf14;
+  color: #5eead4;
+}
+.courseMeta li svg { color: #2dd4bf; }
+.courseFooter .details { color: #2dd4bf; }
+
+/* Lesson count and access chips stay on one line */
+.courseMeta {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+.courseMeta li {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 4px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Categories sidebar: lighter, more open rows so the list does not feel crowded */
+.sidebar {
+  padding: 14px 12px 12px;
+}
+.sidebar .sidebarTitle {
+  padding: 2px 8px 8px;
+}
+.sidebar a {
+  min-height: 0;
+  margin: 3px 0;
+  padding: 4px 8px 4px 6px;
+  gap: 10px;
+  font-size: 13px;
+}
+.sidebar .sidebarIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+.sidebar .sidebarIcon svg {
+  width: 16px;
+  height: 16px;
+}
+.sidebar .sidebarLabel {
+  line-height: 1.15;
+}
+.sidebar .sidebarCount {
+  padding: 1px 7px;
+  font-size: 10.5px;
+}
+.sidebar li + li {
+  border-top-color: #ffffff12;
+}
+
+/* Swap: course title in teal, lesson/access chips in white */
+.courseBody h2 {
+  color: #2dd4bf;
+  -webkit-text-fill-color: #2dd4bf;
+}
+.courseMeta li {
+  border-color: #ffffff2e;
+  background: #ffffff12;
+  color: #f4f8ff;
+}
+.courseMeta li svg { color: #f4f8ff; }
+
+/* More space between the sort bar and the cards */
+.courseToolbar {
+  margin-bottom: 36px;
+}
+
+/* Course cards a little taller: more room in the text area (the sidebar follows) */
+.courseBody {
+  padding: 18px 18px 22px;
+}
+.courseMeta {
+  margin-top: 16px;
+}
+.courseFooter {
+  padding-top: 20px;
+}
+
+/* Same side margins as the home page (its content is 86% of the page width) */
+.subjectContainer {
+  /* the page has 16px padding each side, so add it back before taking 86% */
+  width: min(100%, calc((100% + 32px) * .86));
+}
+@media (max-width: 920px) {
+  .subjectContainer { width: 100%; }
 }

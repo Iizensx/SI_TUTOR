@@ -153,6 +153,14 @@
   .footerLinks { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
 }
 
+.legalNotice {
+  margin: 0 0 16px;
+  color: #aebfcf;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .bottomRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

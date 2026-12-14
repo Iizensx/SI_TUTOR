@@ -110,7 +110,6 @@ function LessonContent({ course, subject, preview, expires }: { course: Course; 
             <header className={styles.lessonHeader}>
               <h2 id="lesson-title" ref={headingRef} tabIndex={-1}>{String(selected + 1).padStart(2, "0")}. {lesson.title}</h2>
               {(lesson.preview || (selected === 0 && !lessons.some((item) => item.preview))) && <span className={styles.previewBadge}>Preview</span>}
-              <span className={styles.lessonDuration}>{lesson.duration}</span>
             </header>
             {(!preview || lesson.preview) && lesson.video && embedUrl(lesson.video.source) ? (
               <iframe

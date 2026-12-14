@@ -42,7 +42,6 @@ export function CourseHero({
         <h1 id="course-title">{course.title}</h1>
         {showDescription && <p className={styles.heroDescription}>{course.description}</p>}
         <ul className={styles.heroMeta}>
-          <li><CourseIcon name="clock" /> {course.duration}</li>
           <li><CourseIcon name="book" /> {course.lessonCount} lesson{course.lessonCount === 1 ? "" : "s"}</li>
         </ul>
         {children}
@@ -86,7 +85,6 @@ export function Curriculum({
                   </span>
                   <span className={styles.lessonName}>{String(lessonNumber).padStart(2, "0")}. {lesson.title}</span>
                   {isPreview && <span className={styles.previewBadge}>Preview</span>}
-                  <span className={styles.lessonDuration}>{lesson.duration}</span>
                 </>
               );
               return (

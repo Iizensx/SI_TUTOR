@@ -11,8 +11,9 @@ const footerLinks = [
 ];
 
 const legalLinks = [
+  { href: "/copyright-and-intellectual-property", label: "Copyright & Intellectual Property" },
   { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-and-conditions", label: "Terms and Conditions" },
+  { href: "/terms-and-conditions", label: "Terms & Conditions" },
 ];
 
 export default function Footer() {
@@ -43,7 +44,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Legal information" className={styles.navigation}>
-            <span className={styles.navLabel}>Legal</span>
+            <span className={styles.navLabel}>Legal &amp; Policies</span>
             <div className={styles.footerLinks}>
               {legalLinks.map(({ href, label }) => (
                 <Link key={href} href={href}>{label}</Link>
@@ -61,6 +62,10 @@ export default function Footer() {
           </section>
 
         </div>
+
+        <p className={styles.legalNotice}>
+          Original Academic Content. Independently Developed. Legally Protected
+        </p>
 
         <div className={styles.bottomRow}>
           <p className={styles.copyright}>© 2027 SI Tutor. All Rights Reserved.</p>
