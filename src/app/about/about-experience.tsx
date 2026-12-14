@@ -2,16 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   MotionConfig,
   motion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "framer-motion";
 
-import { features, journey, reviews, tracks, values, type Track } from "./about-content";
+import { courses, subjects } from "@/lib/catalog";
+
+import { faqs, features, howItWorks, reviews, values } from "./about-content";
 import styles from "./about.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -36,19 +37,6 @@ function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
       <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   );
-}
-
-// Sticky stacking only makes sense when a whole card fits on screen (desktop).
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsDesktop(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return isDesktop;
 }
 
 /* ───────────────────────────── Hero ───────────────────────────── */
@@ -98,13 +86,13 @@ function Hero() {
 /* ─────────────────────── Mission & values bento ─────────────────────── */
 
 function ValueIcon({ name }: { name: (typeof values)[number]["icon"] }) {
-  const common = { fill: "none", stroke: "#0F172A", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const common = { fill: "none", stroke: "#E2E8F0", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
       {name === "spark" && (
         <>
           <path {...common} d="M16 4v6M16 22v6M4 16h6M22 16h6" />
-          <circle cx="16" cy="16" r="3.2" fill="#1D4ED8" />
+          <circle cx="16" cy="16" r="3.2" fill="#2DD4BF" />
           <path {...common} d="m8 8 3 3M21 21l3 3M24 8l-3 3M11 21l-3 3" opacity=".45" />
         </>
       )}
@@ -113,14 +101,14 @@ function ValueIcon({ name }: { name: (typeof values)[number]["icon"] }) {
           <path {...common} d="M16 5 4 11l12 6 12-6z" />
           <path {...common} d="m4 16 12 6 12-6" />
           <path {...common} d="m4 21 12 6 12-6" opacity=".45" />
-          <circle cx="16" cy="11" r="2" fill="#1D4ED8" />
+          <circle cx="16" cy="11" r="2" fill="#2DD4BF" />
         </>
       )}
       {name === "prism" && (
         <>
           <path {...common} d="M16 4 5 26h22z" />
           <path {...common} d="M16 4v22" opacity=".45" />
-          <circle cx="16" cy="19" r="2.4" fill="#1D4ED8" />
+          <circle cx="16" cy="19" r="2.4" fill="#2DD4BF" />
         </>
       )}
     </svg>
@@ -130,8 +118,8 @@ function ValueIcon({ name }: { name: (typeof values)[number]["icon"] }) {
 function ValueCard({ value, delay }: { value: (typeof values)[number]; delay: number }) {
   return (
     <motion.article
-      className="flex min-h-[220px] flex-col justify-between rounded-3xl p-6 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.35)] sm:aspect-square sm:min-h-0"
-      style={{ background: value.tone }}
+      className="flex min-h-[220px] flex-col justify-between rounded-3xl border p-6 transition-shadow hover:shadow-[0_24px_44px_-26px_rgba(45,212,191,0.45)] sm:aspect-square sm:min-h-0"
+      style={{ background: `linear-gradient(160deg, color-mix(in srgb, ${value.tone} 14%, #0f1d36), #0b1225 70%)`, borderColor: `color-mix(in srgb, ${value.tone} 26%, transparent)` }}
       initial={{ opacity: 0, y: 40, scale: 0.96 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -140,10 +128,10 @@ function ValueCard({ value, delay }: { value: (typeof values)[number]; delay: nu
     >
       <ValueIcon name={value.icon} />
       <div>
-        <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#0f172a] sm:text-2xl">
+        <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#2dd4bf] sm:text-2xl">
           {value.title}
         </h3>
-        <p className="mt-2 text-sm leading-snug !text-[#475569]">
+        <p className="mt-2 text-sm leading-snug !text-[#c3d3ea]">
           {value.text}
         </p>
       </div>
@@ -185,16 +173,22 @@ function Mission() {
 
         <Shape delay={0.15}>
           <svg viewBox="0 0 100 100" className="h-full w-full">
-            <path d="M88 2c6 0 10 4 10 10v76c0 6-4 10-10 10H14C5 98 1 91 7 84L80 6c2-3 5-4 8-4z" fill="var(--navy-light)" />
+            <defs>
+              <linearGradient id="shape-tri" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#2563eb" />
+                <stop offset="1" stopColor="#2dd4bf" />
+              </linearGradient>
+            </defs>
+            <path d="M88 2c6 0 10 4 10 10v76c0 6-4 10-10 10H14C5 98 1 91 7 84L80 6c2-3 5-4 8-4z" fill="url(#shape-tri)" opacity=".85" />
           </svg>
         </Shape>
 
         <Shape delay={0.1}>
           <div className="grid h-full w-full grid-cols-2 gap-3">
-            <span className="rounded-2xl bg-slate-100" />
-            <span className="rounded-2xl rounded-tr-[100%] bg-slate-100" />
-            <span className="rounded-2xl bg-slate-100" />
-            <span className="rounded-2xl bg-slate-100" />
+            <span className="rounded-2xl !bg-[#2dd4bf]" />
+            <span className="rounded-2xl rounded-tr-[100%] !bg-[linear-gradient(135deg,#8b5cf6,#6366f1)]" />
+            <span className="rounded-2xl !bg-[#38bdf8]" />
+            <span className="rounded-2xl !bg-[linear-gradient(135deg,#2563eb,#1e40af)]" />
           </div>
         </Shape>
 
@@ -202,116 +196,17 @@ function Mission() {
 
         <Shape delay={0.2}>
           <svg viewBox="0 0 100 100" className="h-full w-full">
-            <path d="M0 24C0 6 22-2 34 16c10 15 14 34 24 34s14-26 26-34C94 8 100 16 100 26v62c0 6-4 10-10 10H10C4 98 0 94 0 88z" fill="var(--navy-light)" />
+            <defs>
+              <linearGradient id="shape-wave" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#a78bfa" />
+                <stop offset="1" stopColor="#2563eb" />
+              </linearGradient>
+            </defs>
+            <path d="M0 24C0 6 22-2 34 16c10 15 14 34 24 34s14-26 26-34C94 8 100 16 100 26v62c0 6-4 10-10 10H10C4 98 0 94 0 88z" fill="url(#shape-wave)" opacity=".85" />
           </svg>
         </Shape>
 
         <ValueCard value={mint} delay={0.25} />
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────── Signature learning tracks ─────────────────────── */
-
-function TrackCard({ track, index, total, progress, stacked }: { track: Track; index: number; total: number; progress: MotionValue<number>; stacked: boolean }) {
-  const start = index / total;
-  const scale = useTransform(progress, [start, 1], [1, 1 - (total - 1 - index) * 0.045]);
-
-  return (
-    <div
-      className={stacked ? "sticky mb-[12vh] last:mb-0" : "mb-4 last:mb-0"}
-      style={stacked ? { top: `calc(var(--site-header-clearance) + ${index * 22}px)` } : undefined}
-    >
-      <motion.article
-        style={{ scale: stacked ? scale : 1, background: track.tone, transformOrigin: "50% 0%" }}
-        className="relative grid overflow-hidden rounded-[32px] p-6 shadow-[0_-10px_40px_-30px_rgba(15,23,42,0.35)] sm:p-10 lg:min-h-[600px] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:rounded-[40px] lg:p-12"
-        aria-labelledby={`track-${track.slug}`}
-      >
-        <div className="flex flex-col">
-          <h3
-            id={`track-${track.slug}`}
-            className="text-[clamp(38px,6.4vw,92px)] font-semibold leading-[0.9] tracking-[-0.05em] !text-[#0f172a]"
-          >
-            {track.title[0]}
-            <br />
-            {track.title[1]}
-          </h3>
-          <p className="mt-4 text-sm font-medium !text-[#475569]">
-            {track.categories.join("  /  ")}
-          </p>
-          <div className="relative mt-6 h-[220px] w-full max-w-[420px] sm:h-[280px] lg:mt-auto lg:h-[320px]">
-            <Image src={track.image} alt={track.imageAlt} fill sizes="(max-width: 1024px) 80vw, 420px" className="object-contain object-left-bottom mix-blend-multiply" />
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col justify-end lg:mt-0">
-          <div className="mb-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold tracking-[0.08em] !text-[#0f172a]">
-              SI TRACK 0{index + 1}
-            </span>
-            <span className="rounded-full bg-white/55 px-3 py-1.5 text-[11px] font-semibold !text-[#475569]">
-              AI-powered
-            </span>
-          </div>
-          <div className="rounded-3xl border border-[#28516b] bg-[var(--navy-main)] p-5 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.5)] sm:p-6">
-            <p className="text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">{track.product}</p>
-            <p className="mt-1 text-sm text-slate-500">{track.focus}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {track.levels.map((level) => (
-                <span key={level} className="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700">{level}</span>
-              ))}
-            </div>
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-[1.35fr_1fr]">
-              <div className="rounded-2xl bg-brand p-4 text-white">
-                <p className="text-xs font-medium text-blue-100">AI Features</p>
-                <p className="mt-1 text-[15px] font-semibold leading-snug">{track.aiFeatures.join("  ·  ")}</p>
-              </div>
-              <div className="rounded-2xl bg-slate-100 p-4">
-                <p className="text-xs font-medium text-slate-500">Estimated Mastery Time</p>
-                <p className="mt-1 text-[15px] font-semibold text-ink">{track.mastery}</p>
-              </div>
-              <div className="flex items-center justify-between gap-3 rounded-2xl bg-slate-100 p-4 sm:col-span-2">
-                <div>
-                  <p className="text-xs font-medium text-slate-500">Availability</p>
-                  <p className="mt-1 flex items-center gap-2 text-[15px] font-semibold text-ink">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-                    {track.availability}
-                  </p>
-                </div>
-                <Link
-                  href={`/subjects/${track.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-full bg-ink py-2 pl-4 pr-2 text-xs font-semibold text-white transition-colors hover:bg-brand"
-                  aria-label={`Explore the ${track.title.join(" ")} track`}
-                >
-                  Explore track
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-white/15"><ArrowIcon className="h-3 w-3" /></span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.article>
-    </div>
-  );
-}
-
-function Tracks() {
-  const container = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: container, offset: ["start start", "end end"] });
-  const stacked = useIsDesktop();
-
-  return (
-    <section className="mx-auto w-full max-w-[1280px] px-4 pb-24 sm:px-6" aria-labelledby="tracks-title">
-      <Reveal>
-        <h2 id="tracks-title" className="mx-auto max-w-2xl text-center text-[clamp(34px,4.4vw,58px)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
-          Our signature learning tracks
-        </h2>
-      </Reveal>
-      <div ref={container} className="relative mt-14">
-        {tracks.map((track, index) => (
-          <TrackCard key={track.slug} track={track} index={index} total={tracks.length} progress={scrollYProgress} stacked={stacked} />
-        ))}
       </div>
     </section>
   );
@@ -365,7 +260,7 @@ function DotIcon({ name }: { name: (typeof features)[number]["icon"] }) {
   return (
     <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
       {dots.map((dot, index) => (
-        <circle key={index} cx={dot.x.toFixed(2)} cy={dot.y.toFixed(2)} r={dot.r} fill={dot.accent ? "#1D4ED8" : "#0F172A"} />
+        <circle key={index} cx={dot.x.toFixed(2)} cy={dot.y.toFixed(2)} r={dot.r} fill={dot.accent ? "#2DD4BF" : "#CBD5E1"} />
       ))}
     </svg>
   );
@@ -383,8 +278,8 @@ function WhyChoose() {
         {features.map((feature, index) => (
           <motion.article
             key={feature.title}
-            className={`flex min-h-[300px] flex-col justify-between rounded-3xl p-6 lg:min-h-[360px] ${index % 2 ? "lg:mt-10" : ""}`}
-            style={{ background: feature.tone }}
+            className={`flex min-h-[300px] flex-col justify-between rounded-3xl border p-6 lg:min-h-[360px] ${index % 2 ? "lg:mt-10" : ""}`}
+            style={{ background: `linear-gradient(170deg, color-mix(in srgb, ${feature.tone} 14%, #0f1d36), #0b1225 75%)`, borderColor: `color-mix(in srgb, ${feature.tone} 24%, transparent)` }}
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -393,10 +288,10 @@ function WhyChoose() {
           >
             <DotIcon name={feature.icon} />
             <div>
-              <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#0f172a]">
+              <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#2dd4bf]">
                 {feature.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed !text-[#475569]">
+              <p className="mt-2 text-sm leading-relaxed !text-[#c3d3ea]">
                 {feature.text}
               </p>
             </div>
@@ -407,20 +302,132 @@ function WhyChoose() {
   );
 }
 
-/* ─────────────────────── Parallax banner ─────────────────────── */
 
-const topSteps = [3, 2, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 2, 1, 2, 3];
-const bottomSteps = [1, 0, 0, 1, 2, 1, 0, 0, 2, 3, 2, 1, 0, 1, 2, 2];
+/* ─────────────────────── How the AI tutor works ─────────────────────── */
 
-function StepBlock({ level, progress, edge }: { level: number; progress: MotionValue<number>; edge: "top" | "bottom" }) {
-  const unit = 34;
-  const height = useTransform(
-    progress,
-    edge === "top" ? [0.05, 0.42] : [0.58, 0.95],
-    edge === "top" ? [(level + 1) * unit, 0] : [0, (level + 1) * unit],
+function StepIcon({ name }: { name: (typeof howItWorks)[number]["icon"] }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+      {name === "ask" && <path {...common} d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm5 4a2 2 0 1 1 2.5 1.94c-.3.08-.5.35-.5.66V12m0 2.2v.1" />}
+      {name === "explain" && <path {...common} d="M4 18h4l2-5 3 7 2-4h5M6 6h12M6 10h7" />}
+      {name === "practise" && <path {...common} d="M4 12a8 8 0 0 1 13.66-5.66M20 12a8 8 0 0 1-13.66 5.66M18 3v4h-4M6 21v-4h4m-1-5 2 2 4-4" />}
+    </svg>
   );
-  return <motion.span className="block flex-1 bg-white" style={{ height }} />;
 }
+
+function HowItWorks() {
+  return (
+    <section className="mx-auto w-full max-w-[1280px] px-4 py-24 sm:px-6 lg:py-28" aria-labelledby="how-title">
+      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
+        <Reveal className="relative mx-auto aspect-square w-full max-w-[460px]">
+          <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.28),transparent_68%)]" aria-hidden="true" />
+          <Image src="/home/hero-robot-popout.png" alt="The SI Tutor robot, your AI tutor, holding a tablet" fill sizes="(max-width: 1024px) 80vw, 460px" className="object-contain drop-shadow-[0_28px_40px_rgba(2,8,23,0.55)]" />
+        </Reveal>
+        <div>
+          <Reveal>
+            <p className="text-xs font-semibold tracking-[0.2em] text-brand">HOW THE AI TUTOR WORKS</p>
+            <h2 id="how-title" className="mt-4 text-[clamp(32px,4vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
+              A tutor that explains every step
+            </h2>
+          </Reveal>
+          <ol className="mt-10 grid gap-4">
+            {howItWorks.map((step, index) => (
+              <motion.li
+                key={step.title}
+                className="flex gap-5 rounded-3xl border border-[#2dd4bf26] bg-[#0f1d36cc] p-5 sm:p-6"
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.8, ease, delay: index * 0.12 }}
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#2dd4bf1f] text-[#2dd4bf]">
+                  <StepIcon name={step.icon} />
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">
+                    <span className="mr-2 text-[#2dd4bf]">Step {index + 1}</span>{step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.text}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ─────────────────────── What you get (real catalogue facts) ─────────────────────── */
+
+function Facts() {
+  const lowestPrice = Math.min(...courses.map((course) => course.price));
+  const facts = [
+    { value: `${courses.length}`, label: "courses to choose from" },
+    { value: `${subjects.length}`, label: "subject areas, from HSC to Australian Citizenship" },
+    { value: `$${lowestPrice} AUD`, label: "starting price for a single course" },
+    { value: "3 months", label: "of access to every lesson and study file" },
+  ];
+  return (
+    <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-6" aria-label="SI Tutor at a glance">
+      <Reveal>
+        <dl className="grid overflow-hidden rounded-[32px] border border-[#2dd4bf2e] bg-[linear-gradient(120deg,#0b1225,#142746_60%,#173a5a)] sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map((fact, index) => (
+            <div key={fact.label} className={`p-7 sm:p-8 ${index ? "border-t border-[#ffffff14] sm:border-t-0 sm:border-l" : ""} ${index === 2 ? "sm:border-l-0 lg:border-l" : ""} ${index > 1 ? "sm:border-t lg:border-t-0" : ""}`}>
+              <dt className="sr-only">{fact.label}</dt>
+              <dd className="text-[clamp(30px,3.2vw,44px)] font-semibold leading-none tracking-[-0.04em] text-[#2dd4bf] [font-variant-numeric:tabular-nums]">{fact.value}</dd>
+              <dd className="mt-3 max-w-[22ch] text-sm leading-snug text-slate-600">{fact.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+      <Reveal delay={0.1} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600">
+        <span>Bundles such as the IELTS Complete Package save more.</span>
+        <Link href="/pricing" className="font-semibold text-[#2dd4bf] underline decoration-[#2dd4bf66] underline-offset-4 hover:decoration-[#2dd4bf]">See pricing and plans</Link>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ─────────────────────────── FAQ ─────────────────────────── */
+
+function Faq() {
+  return (
+    <section className="mx-auto w-full max-w-[900px] px-4 py-24 sm:px-6 lg:py-28" aria-labelledby="faq-title">
+      <Reveal>
+        <h2 id="faq-title" className="text-center text-[clamp(32px,4vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em] text-ink">
+          Questions learners ask
+        </h2>
+      </Reveal>
+      <div className="mt-12 grid gap-3">
+        {faqs.map((faq) => (
+          <details key={faq.question} className={`${styles.faqItem} group rounded-3xl border border-[#ffffff1a] bg-[#0f1d36cc] px-6 py-5 open:border-[#2dd4bf4d]`}>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold text-ink">
+              {faq.question}
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#2dd4bf1f] text-[#2dd4bf] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              </span>
+            </summary>
+            <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-slate-600">
+              {faq.answer}
+              {faq.link && <> <Link href={faq.link.href} className="font-semibold text-[#2dd4bf] underline underline-offset-4">{faq.link.label}</Link></>}
+            </p>
+          </details>
+        ))}
+      </div>
+      <Reveal delay={0.1} className="mt-10 flex flex-col items-center gap-3 text-center text-sm text-slate-600">
+        <p>Still have a question? We are based in Sydney and happy to help.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <a href="mailto:info@situtor.com.au" className="rounded-full border border-[#2dd4bf66] px-5 py-2.5 font-semibold text-[#2dd4bf] transition hover:bg-[#2dd4bf1a]">info@situtor.com.au</a>
+          <a href="tel:+61433798689" className="rounded-full border border-[#ffffff33] px-5 py-2.5 font-semibold text-ink transition hover:bg-[#ffffff12]">0433 798 689</a>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ─────────────────────── Parallax banner ─────────────────────── */
 
 function PotentialBanner() {
   const section = useRef<HTMLElement>(null);
@@ -429,7 +436,7 @@ function PotentialBanner() {
   const textY = useTransform(scrollYProgress, [0.2, 0.8], [60, -60]);
 
   return (
-    <section ref={section} className="relative isolate h-[clamp(540px,88vh,820px)] overflow-hidden" aria-labelledby="potential-title">
+    <section ref={section} className="relative isolate h-[clamp(540px,88vh,820px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent_0%,#000_22%,#000_78%,transparent_100%)]" aria-labelledby="potential-title">
       <motion.div className="absolute inset-[-14%_0] -z-10" style={{ y: imageY }}>
         <Image
           src="/catalog/hsc-classroom-background.png"
@@ -439,14 +446,8 @@ function PotentialBanner() {
           className="object-cover object-right"
         />
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,23,42,0.45),rgba(29,78,216,0.62)_55%,rgba(15,23,42,0.78))]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,23,42,0.7),rgba(15,38,78,0.78)_55%,rgba(15,23,42,0.84))]" />
 
-      <div className="absolute inset-x-0 top-0 flex items-start" aria-hidden="true">
-        {topSteps.map((level, index) => <StepBlock key={index} level={level} progress={scrollYProgress} edge="top" />)}
-      </div>
-      <div className="absolute inset-x-0 bottom-0 flex items-end" aria-hidden="true">
-        {bottomSteps.map((level, index) => <StepBlock key={index} level={level} progress={scrollYProgress} edge="bottom" />)}
-      </div>
 
       <motion.div style={{ y: textY }} className="mx-auto flex h-full max-w-[1100px] flex-col items-center justify-center px-6 text-center">
         <h2 id="potential-title" className="text-[clamp(40px,7.4vw,108px)] font-semibold uppercase leading-[0.92] tracking-[-0.045em] text-white">
@@ -455,7 +456,7 @@ function PotentialBanner() {
           learning potential
         </h2>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/signup" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-blue-50">
+          <Link href="/signup" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-blue-50">
             Try Free Demo
           </Link>
           <Link href="/subjects" className="rounded-full border border-white/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20">
@@ -463,75 +464,6 @@ function PotentialBanner() {
           </Link>
         </div>
       </motion.div>
-    </section>
-  );
-}
-
-/* ─────────────────────── Journey accordion ─────────────────────── */
-
-function Journey() {
-  const [active, setActive] = useState(0);
-
-  return (
-    <section className="mx-auto w-full max-w-[1280px] px-4 py-24 sm:px-6 lg:py-32" aria-labelledby="journey-title">
-      <Reveal>
-        <h2 id="journey-title" className="mx-auto max-w-xl text-center text-[clamp(34px,4.4vw,58px)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
-          The journey of smart learning
-        </h2>
-      </Reveal>
-
-      <Reveal delay={0.1} className="mt-14">
-        <div className="flex flex-col gap-3 md:h-[560px] md:flex-row">
-          {journey.map((step, index) => {
-            const isActive = index === active;
-            return (
-              <motion.div
-                key={step.title}
-                layout
-                transition={{ layout: { duration: 0.75, ease } }}
-                className={`relative overflow-hidden rounded-3xl bg-mist ${isActive ? "md:flex-1" : "md:w-[84px] md:flex-none"}`}
-              >
-                {isActive ? (
-                  <motion.div
-                    key="open"
-                    className="flex h-full flex-col items-center p-6 text-center sm:p-10"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5, delay: 0.25 }}
-                  >
-                    <p className="text-xs font-semibold tracking-[0.2em] text-brand">STEP 0{index + 1}</p>
-                    <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
-                      0{index + 1}. {step.title}
-                    </h3>
-                    <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">{step.text}</p>
-                    <div className="relative mt-6 h-[240px] w-full max-w-[460px] flex-1 md:h-auto">
-                    <Image
-                      src={step.image}
-                      alt={step.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 460px"
-                      className="object-contain"
-                    />
-                    </div>
-                  </motion.div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setActive(index)}
-                    className="group flex h-full w-full items-center justify-between gap-3 px-6 py-5 text-left transition-colors hover:bg-slate-100 md:flex-col md:justify-center md:px-0"
-                    aria-label={`Open step 0${index + 1}: ${step.title}`}
-                  >
-                    <span className="text-sm font-semibold text-ink md:hidden">0{index + 1}. {step.title}</span>
-                    <span className={`${styles.verticalOpen} text-xs font-semibold text-slate-500 group-hover:text-brand`} aria-hidden="true">
-                      {"OPEN".split("").map((letter) => <span key={letter}>{letter}</span>)}
-                    </span>
-                  </button>
-                )}
-              </motion.div>
-            );
-          })}
-        </div>
-      </Reveal>
     </section>
   );
 }
@@ -596,11 +528,12 @@ export function AboutExperience() {
       >
           <Hero />
           <Mission />
-          <Tracks />
+          <HowItWorks />
+          <Facts />
           <WhyChoose />
-          <PotentialBanner />
-          <Journey />
           <Testimonials />
+          <Faq />
+          <PotentialBanner />
       </main>
     </MotionConfig>
   );

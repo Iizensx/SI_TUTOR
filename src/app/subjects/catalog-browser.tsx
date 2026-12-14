@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
@@ -157,38 +157,8 @@ function Sidebar({ subjects, catalog, activeSlug }: { subjects: readonly Subject
     })),
   ];
 
-  const navRef = useRef<HTMLElement>(null);
-
-  // Match the sidebar's height to the first course card beside it, so both end on the same line
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    let observed: Element | null = null;
-    const resize = new ResizeObserver(() => sync());
-    function sync() {
-      const card = document.querySelector(`.${styles.courseGrid}:not(.${styles.courseList}) > article`);
-      if (card !== observed) {
-        if (observed) resize.unobserve(observed);
-        if (card) resize.observe(card);
-        observed = card;
-      }
-      const wide = window.matchMedia("(min-width: 921px)").matches;
-      if (nav && card && wide) nav.style.height = `${card.getBoundingClientRect().height}px`;
-      else if (nav) nav.style.height = "";
-    }
-    const mutations = new MutationObserver(sync);
-    mutations.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true });
-    window.addEventListener("resize", sync);
-    sync();
-    return () => {
-      resize.disconnect();
-      mutations.disconnect();
-      window.removeEventListener("resize", sync);
-    };
-  }, []);
-
   return (
-    <nav ref={navRef} className={styles.sidebar} aria-label="Course categories">
+    <nav className={styles.sidebar} aria-label="Course categories">
       <p className={styles.sidebarTitle}>Categories</p>
       <ul>
         {links.map(({ label, href, icon, active, count }) => (

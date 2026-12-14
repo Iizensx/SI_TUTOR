@@ -1,65 +1,5 @@
 // Copy and data for the About page. Edit text here without touching the layout.
 
-export type Track = {
-  slug: string;
-  title: [string, string];
-  categories: string[];
-  image: string;
-  imageAlt: string;
-  tone: string;
-  product: string;
-  focus: string;
-  levels: string[];
-  aiFeatures: string[];
-  mastery: string;
-  availability: string;
-};
-
-export const tracks: Track[] = [
-  {
-    slug: "ielts",
-    title: ["IELTS & ACADEMIC", "ENGLISH"],
-    categories: ["Exam prep", "Academic", "English"],
-    image: "/home/ielts.jpg",
-    imageAlt: "3D IELTS book with a microphone and speech bubbles",
-    tone: "#E0F2FE",
-    product: "SI IELTS COACH",
-    focus: "Listening / Reading / Writing / Speaking",
-    levels: ["Band 5.0 – 8.0", "All levels"],
-    aiFeatures: ["24/7 Q&A", "Auto-Grading", "Study Planner"],
-    mastery: "8 – 12 weeks",
-    availability: "Open now",
-  },
-  {
-    slug: "hsc",
-    title: ["HSC & STEM", "MASTERY"],
-    categories: ["Year 11 – 12", "Science", "Mathematics"],
-    image: "/home/hsc.jpg",
-    imageAlt: "Stack of colourful course textbooks topped with a graduation cap",
-    tone: "#EDE9FE",
-    product: "SI HSC STUDIO",
-    focus: "Mathematics / Physics / Chemistry / Biology",
-    levels: ["Year 11 – 12", "Band 6 focus"],
-    aiFeatures: ["24/7 Q&A", "Auto-Grading", "Study Planner"],
-    mastery: "12 – 20 weeks",
-    availability: "Open now",
-  },
-  {
-    slug: "robotics",
-    title: ["AI & ROBOTICS", "FOUNDATIONS"],
-    categories: ["AI", "Programming", "Robotics"],
-    image: "/home/robotics.jpg",
-    imageAlt: "3D robot arm working beside a friendly robot",
-    tone: "#CCFBF1",
-    product: "SI ROBOTICS LAB",
-    focus: "Machine learning / Python / Control systems",
-    levels: ["Beginner friendly", "Project-based"],
-    aiFeatures: ["24/7 Q&A", "Auto-Grading", "Study Planner"],
-    mastery: "10 – 14 weeks",
-    availability: "Open now",
-  },
-];
-
 export const values = [
   {
     title: "Adaptive AI tutoring",
@@ -128,6 +68,51 @@ export const journey = [
     imageAlt: "Isometric 3D AI learning hub with books, graduation caps and progress charts",
   },
 ] as const;
+
+// How the AI tutor works: three steps, shown beside the SI robot
+export const howItWorks = [
+  {
+    title: "Ask anything",
+    text: "Type a question about any lesson, any time. Stuck on a graph, a grammar rule or a wiring diagram, just ask.",
+    icon: "ask",
+  },
+  {
+    title: "Get it explained step by step",
+    text: "Your AI tutor breaks the answer into small, clear steps, so you understand why, not just what.",
+    icon: "explain",
+  },
+  {
+    title: "Practise and check",
+    text: "Try a similar question, check your answer and review the topics you find hardest until they click.",
+    icon: "practise",
+  },
+] as const;
+
+// Answers follow the Refund Policy and Terms and Conditions pages. Update both together.
+export const faqs: { question: string; answer: string; link?: { href: string; label: string } }[] = [
+  {
+    question: "How long can I access a course?",
+    answer: "Unless the offer says otherwise, access lasts three months from the date it is granted. You can study every lesson and study file as often as you like during that time.",
+  },
+  {
+    question: "What happens when my access ends?",
+    answer: "You can no longer open that course's lessons. You can buy it again, or choose a bundle if you need more time.",
+    link: { href: "/pricing", label: "See plans" },
+  },
+  {
+    question: "Can I get a refund?",
+    answer: "Refunds are not given for a simple change of mind, but your rights under the Australian Consumer Law always apply. If a course is faulty, unavailable or not as described, contact us and we will help.",
+    link: { href: "/refund-policy", label: "Read the Refund Policy" },
+  },
+  {
+    question: "Can I study on my phone?",
+    answer: "Yes. SI Tutor works in the browser on desktop, tablet and phone, and your progress is saved in the browser you study on.",
+  },
+  {
+    question: "Is the AI tutor always right?",
+    answer: "The AI tutor is there to support your learning and is usually very helpful, but like any tool it can make mistakes. Check important answers against your lesson materials, and ask us if something looks wrong.",
+  },
+];
 
 // Placeholder reviews for the design preview. Replace with real, consented learner reviews before launch.
 export const reviews = [

@@ -81,3 +81,10 @@ export const plans: Plan[] = [
 export function getPlan(id: string) {
   return plans.find((plan) => plan.id === id);
 }
+
+export const ieltsPackages = [
+  { name: "4IELTS Foundation Package", price: 199 },
+  { name: "4IELTS Premium Package", price: 299 },
+  { name: "4IELTS Excellence Package", price: 499 },
+  { name: "4IELTS High Achiever Package", price: 599 },
+] as const;

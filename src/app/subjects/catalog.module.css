@@ -405,7 +405,7 @@
 .sidebarTitle {
   padding: 6px 10px 10px;
   color: #2dd4bf;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -447,6 +447,9 @@
 
 .sidebar a { isolation: isolate; }
 
+.sidebar .engineering { --sidebar-icon-color: #7dd3fc; }
+.sidebar .robotics { --sidebar-icon-color: #c4b5fd; }
+
 .sidebarIcon {
   display: grid;
   flex: none;
@@ -455,7 +458,7 @@
   place-items: center;
   border-radius: 11px;
   background: var(--navy-light);
-  color: var(--accent, #38bdf8);
+  color: var(--sidebar-icon-color, var(--accent, #38bdf8));
   transition: transform .2s;
 }
 
@@ -939,6 +942,7 @@
   gap: 10px;
   margin-top: auto;
   padding-top: 14px;
+  border-top: 1px solid #ffffff1a;
   color: #f4f8ff;
   font-size: 14px;
   font-weight: 700;
@@ -1408,4 +1412,11 @@
 }
 @media (max-width: 920px) {
   .subjectContainer { width: 100%; }
+}
+
+/* Categories sidebar and course cards share one fixed height on every page
+   (All Courses and each subject), so they always line up */
+@media (min-width: 921px) {
+  .sidebar { height: 480px; }
+  .courseGrid:not(.courseList) > .courseCard { min-height: 480px; }
 }

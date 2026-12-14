@@ -7,6 +7,7 @@ import { MotionConfig, motion, useScroll, useTransform } from "framer-motion";
 
 import type { Course, Subject } from "@/lib/catalog";
 import { formatCoursePrice } from "@/lib/catalog";
+import { ieltsPackages } from "@/lib/plans";
 import styles from "./home.module.css";
 
 
@@ -342,14 +343,14 @@ function CtaBand() {
 
         <div className={styles.promoDeal}>
           <span className={styles.bestValue}><img className={styles.badgeArt} src="/home/ielts-tiles/best-value.webp" alt="" aria-hidden="true" width={520} height={146} loading="lazy" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Zm2 15h14" /></svg><strong>Best Value</strong></span>
-          <h3>4 IELTS Sections <span>(Complete Package)</span></h3>
-          <div className={styles.promoPrice}><del>$236</del><strong>$199</strong><span>AUD</span></div>
+          <h3>{ieltsPackages[0].name}</h3>
+          <div className={styles.promoPrice}><strong>${ieltsPackages[0].price}</strong><span>AUD</span></div>
           <span className={styles.packageDeal}><img className={styles.badgeArt} src="/home/ielts-tiles/package-deal.webp" alt="" aria-hidden="true" width={520} height={252} loading="lazy" /><span className={styles.badgeText}>Package Deal</span></span>
         </div>
 
         <div className={styles.ctaButtons}>
-          <Link href="/pricing" className={styles.primary}>
-            Promotion Package <span className={styles.ctaArrow}><Arrow /></span>
+          <Link href="/pricing#ielts-packages" className={styles.primary}>
+            View IELTS Packages <span className={styles.ctaArrow}><Arrow /></span>
           </Link>
           <Link href="/signup" className={styles.ghostLight}>Create Free Account</Link>
         </div>

@@ -550,6 +550,21 @@
   color: #0f172a;
 }
 
+.packagePrice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  color: #bdcede;
+  font-size: 14px;
+}
+
+.packagePrice strong {
+  flex: none;
+  color: #7dd3fc;
+}
+
 @media (max-width: 1023px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);

@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 
 import { subjects } from "@/lib/catalog";
+import { ieltsPackages } from "@/lib/plans";
 import { getPublicCourses } from "@/lib/server/catalog-store";
 
 import { HomeExperience } from "./home-experience";
@@ -26,12 +27,12 @@ export default async function Home() {
             // further down the page), so it links to Pricing. No rating: the package has none.
             {
               ...course,
-              title: "IELTS Complete Package",
-              price: 199,
+              title: ieltsPackages[0].name,
+              price: ieltsPackages[0].price,
               rating: 0,
               reviews: "0",
               cover: "/catalog/ielts-preparation-cover.png",
-              href: "/pricing",
+              href: "/pricing#ielts-packages",
             }
           : course,
     );
