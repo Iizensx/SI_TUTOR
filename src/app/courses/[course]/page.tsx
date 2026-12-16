@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { CitizenshipDetail } from "@/components/citizenship-detail";
 import { CourseAccess } from "@/components/course-access";
 import { Breadcrumbs } from "@/components/catalog-shell";
 import { CourseHero, CourseIcon, Curriculum } from "@/components/course-shared";
@@ -31,6 +32,9 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
           { label: subject.name, href: `/subjects/${subject.slug}` },
           { label: course.title },
         ]} />
+        {course.slug === "citizenship-preparation" ? (
+          <CitizenshipDetail course={course} subjectName={subject.name} />
+        ) : (
         <div className={styles.detailGrid}>
           <CourseHero course={course} subject={subject} showDescription>
             <Link className={styles.previewButton} href={`${learnHref}?preview=1`}>
@@ -104,6 +108,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
             )}
           </div>
         </div>
+        )}
       </main>
     </div>
   );

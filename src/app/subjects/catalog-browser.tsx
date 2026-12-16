@@ -10,6 +10,7 @@ import { formatCoursePrice, type Course, type Subject } from "@/lib/catalog";
 
 import { IeltsPackages } from "@/components/ielts-packages";
 
+import { BannerGlobe, BannerWaves } from "./banner-art";
 import { ContinueCourses } from "./continue-courses";
 import styles from "./catalog.module.css";
 
@@ -231,23 +232,29 @@ function CatalogFrame({
               transition={{ duration: 0.8, ease, delay: 0.1 }}
             >
               <span className={styles.bannerGlow} aria-hidden="true" />
+              <BannerWaves />
               <div className={styles.bannerCopy}>
-                <span className={styles.bannerTag}>90 days access · every course</span>
-                <h2 id="catalog-banner-title">Learn at your own pace</h2>
+                <span className={styles.bannerTag}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16V20H4zM4 10.5h16M8 3.5v5M16 3.5v5M8 14h1M11.5 14h1M15 14h1M8 17h1M11.5 17h1" /></svg>
+                  90-Day Access · Every Course
+                </span>
+                <h2 id="catalog-banner-title">Learn Smarter. <em>Achieve More.</em></h2>
                 <p>
                   Buy once and keep every lesson and study file for 90 days.{" "}<br className={styles.bannerDescriptionBreak} />
-                  Choose a bundle to save more while you learn at your pace.
+                  Choose a bundle to save more while you learn at your own pace.
                 </p>
                 <Link href="/pricing" className={styles.bannerCta}>
-                  View plans <CatalogIcon name="arrow" size={15} />
+                  View Course Packages <CatalogIcon name="arrow" size={15} />
                 </Link>
               </div>
-              <motion.div
-                className={styles.bannerArt}
-                aria-hidden="true"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              />
+              <div className={styles.bannerScene} aria-hidden="true">
+                <BannerGlobe />
+                <motion.div
+                  className={styles.bannerArt}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
             </motion.section>
           )}
           <div className={styles.browserLayout}>

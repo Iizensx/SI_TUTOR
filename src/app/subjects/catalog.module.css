@@ -274,24 +274,28 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 190px;
+  min-height: 290px;
   overflow: hidden;
-  padding: clamp(22px, 3vw, 34px) clamp(22px, 3.4vw, 40px);
-  border-radius: 30px;
-  background: var(--test-banner, linear-gradient(120deg, #0b1324 0%, #172554 55%, #1d4ed8 120%));
+  padding: 24px clamp(22px, 4vw, 54px);
+  border: 2px solid transparent;
+  border-radius: 28px;
+  background:
+    radial-gradient(60% 90% at 62% 100%, #0b6bff80, transparent 70%) padding-box,
+    linear-gradient(105deg, #041238 0%, #06205c 45%, #0a3796 75%, #2b1c86 100%) padding-box,
+    linear-gradient(100deg, #45e5f5, #2f8cff 45%, #45e5f5 72%, #a78bfa) border-box;
   color: #fff;
-  box-shadow: -10px 14px 28px -14px #ffffff18, 10px 14px 28px -14px #ffffff18, 0 24px 40px -22px #ffffff24, 0 30px 60px -40px #1e3a8a;
+  box-shadow: 0 0 22px -4px #2f9dff99, 0 24px 50px -28px #1d6bff;
 }
 
 .bannerGlow {
   position: absolute;
   right: 8%;
   top: -40%;
-  z-index: -1;
-  width: 360px;
-  height: 360px;
+  z-index: -2;
+  width: 420px;
+  height: 420px;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--test-accent-soft, #7dd3fc) 33%, transparent), transparent 65%);
+  background: radial-gradient(circle, #38bdf866, transparent 65%);
   animation: banner-glow 8s ease-in-out infinite alternate;
 }
 
@@ -299,35 +303,62 @@
   to { transform: translate(-40px, 30px) scale(1.15); }
 }
 
+.bannerWaves {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  width: 100%;
+  height: 74%; /* the ribbons crest below the description */
+}
+
 .bannerCopy {
-  max-width: 720px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
 }
 
 .bannerTag {
-  display: inline-block;
-  padding: 5px 12px;
-  border: 1px solid #ffffff2e;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border: 1px solid #45a6f5b3;
   border-radius: 999px;
-  background: #ffffff14;
-  color: var(--test-soft-text, #bae6fd);
-  font-size: 12px;
+  background: #0a2a6bb3;
+  color: #fff;
+  font-size: 14px;
   font-weight: 600;
+}
+
+.bannerTag svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #45e5f5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .bannerCopy h2 {
   margin-top: 12px;
-  font-size: clamp(26px, 3vw, 38px);
-  font-weight: 600;
+  font-size: clamp(30px, 3.5vw, 54px);
+  font-style: italic;
+  font-weight: 700;
   letter-spacing: -.035em;
-  line-height: 1.05;
+  line-height: 1.12;
+}
+
+.bannerCopy h2 em {
+  display: inline-block;
+  color: #45e5f5;
 }
 
 .bannerCopy p {
-  max-width: 720px;
   margin-top: 8px;
-  color: #cbd5e1;
-  font-size: clamp(15px, 1.25vw, 17px);
-  line-height: 1.55;
+  color: #eaf3ff;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
 }
 
 .bannerDescriptionBreak {
@@ -338,24 +369,44 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 16px;
-  padding: 10px 18px;
+  margin-top: 18px;
+  padding: 13px 26px;
   border-radius: 999px;
-  background: linear-gradient(100deg, var(--test-soft-text, #bae6fd), var(--test-accent-soft, #7dd3fc));
-  color: var(--test-cta-ink, #0c4a6e);
-  font-size: 13.5px;
+  background: linear-gradient(180deg, #8ff6ff, #2fdcf2);
+  color: #04143a;
+  font-size: 16px;
   font-weight: 700;
-  transition: transform .2s;
+  box-shadow: 0 0 20px #45e5f580, inset 0 1px 0 #ffffffb3;
+  transition: transform .2s, box-shadow .2s;
 }
 
 .bannerCta:hover {
   transform: translateY(-1px);
+  box-shadow: 0 0 28px #45e5f5b3, inset 0 1px 0 #ffffffb3;
+}
+
+.bannerScene {
+  position: relative;
+  flex: none;
+  width: clamp(210px, 26vw, 370px);
+  align-self: stretch;
+}
+
+.bannerGlobe {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 92%;
+  transform: translateY(-54%);
+  filter: drop-shadow(0 0 12px #38bdf880);
 }
 
 .bannerArt {
-  flex: none;
-  width: clamp(120px, 16vw, 190px);
-  margin-right: clamp(32px, 4vw, 60px);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 78%;
+  margin-top: -38%;
   aspect-ratio: 1;
   background: url("/catalog/mascot-poses-courses.png") no-repeat 0 0 / 400% 300%;
   animation: mascot-pose-cycle 14.4s steps(1, end) infinite;
@@ -1040,8 +1091,9 @@
   }
 
   .bannerDescriptionBreak { display: none; }
+  .bannerWaves { height: 42%; }
 
-  .bannerArt {
+  .bannerScene {
     display: none;
   }
 

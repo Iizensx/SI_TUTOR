@@ -82,15 +82,20 @@ async function recordOrder(body: { plan: "single" | "bundle" | "all-access"; slu
 }
 
 
-export function CourseAccess({ slug }: { slug: string }) {
+export function CourseAccess({ slug, cart = false }: { slug: string; cart?: boolean }) {
   const access = useDemoAccess(slug);
   const base = `/courses/${slug}`;
   const checkout = base + "/checkout";
   const href = access.active ? base + "/learn" : access.signedIn ? checkout : `/login?next=${encodeURIComponent(checkout)}`;
-  const label = access.active ? "Continue Learning" : !access.signedIn ? "Log in to buy" : access.expired ? "Buy Again" : "Buy this course";
+  const label = access.active ? "Continue Learning" : cart ? (access.expired ? "Buy Again" : "Buy Course") : !access.signedIn ? "Log in to buy" : access.expired ? "Buy Again" : "Buy this course";
+  const showCart = cart && !access.active;
   return (
     <div className="my-3">
-      <Link className={styles.primaryButton} href={href}>{label}</Link>
+      <Link className={styles.primaryButton} href={href}>
+        {showCart && <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2.5l2.2 10.5h10.3L20.5 7H6.3M9.5 19.5h.01M17 19.5h.01" /></svg>}
+        {label}
+        {showCart && <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>}
+      </Link>
       {access.active && access.expiry && <p className="mt-2 text-sm">Access until {new Date(access.expiry).toLocaleDateString("en-AU")}</p>}
       {access.expired && <p className="mt-2 text-sm">Access expired</p>}
     </div>
