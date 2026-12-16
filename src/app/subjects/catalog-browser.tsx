@@ -8,6 +8,8 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { CatalogIcon } from "@/components/catalog-shell";
 import { formatCoursePrice, type Course, type Subject } from "@/lib/catalog";
 
+import { IeltsPackages } from "@/components/ielts-packages";
+
 import { ContinueCourses } from "./continue-courses";
 import styles from "./catalog.module.css";
 
@@ -230,10 +232,10 @@ function CatalogFrame({
             >
               <span className={styles.bannerGlow} aria-hidden="true" />
               <div className={styles.bannerCopy}>
-                <span className={styles.bannerTag}>3 months access · every course</span>
+                <span className={styles.bannerTag}>90 days access · every course</span>
                 <h2 id="catalog-banner-title">Learn at your own pace</h2>
                 <p>
-                  Buy once and keep every lesson and study file for 3 months.{" "}<br className={styles.bannerDescriptionBreak} />
+                  Buy once and keep every lesson and study file for 90 days.{" "}<br className={styles.bannerDescriptionBreak} />
                   Choose a bundle to save more while you learn at your pace.
                 </p>
                 <Link href="/pricing" className={styles.bannerCta}>
@@ -317,18 +319,6 @@ export function SubjectBrowser({ subjects, catalog }: { subjects: readonly Subje
   );
 }
 
-function Stars({ rating }: { rating: number }) {
-  return (
-    <span className={styles.stars} aria-hidden="true">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <svg key={star} viewBox="0 0 24 24" data-on={rating >= star - 0.25 || undefined}>
-          <path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 function CourseCard({ course, subject, index }: { course: Course; subject: Subject; index: number }) {
   function updateCardEdgeGlow(event: ReactPointerEvent<HTMLElement>) {
     const card = event.currentTarget;
@@ -371,24 +361,12 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
             sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw"
           />
           <span className={styles.courseCategory}>{subject.name}</span>
-          <span className={styles.coursePrice}>{formatCoursePrice(course.price).replace(" AUD", "")}</span>
         </div>
         <div className={styles.courseBody}>
-          {course.rating > 0 ? (
-            <p className={styles.rating}>
-              <Stars rating={course.rating} />
-              <strong>{course.rating.toFixed(1)}</strong>
-              <span>({course.reviews} reviews)</span>
-              <span className="sr-only">Rated {course.rating} out of 5</span>
-            </p>
-          ) : (
-            <p className={styles.rating}><span className={styles.newBadge}>New course</span></p>
-          )}
           <h2>{course.title}</h2>
           <p className={styles.courseDescription}>{course.description}</p>
           <ul className={styles.courseMeta} aria-label="Course information">
-            <li><CatalogIcon name="book" size={14} />{course.lessonCount} lesson{course.lessonCount === 1 ? "" : "s"}</li>
-            <li><CatalogIcon name="check" size={14} />3 months access</li>
+            <li><CatalogIcon name="check" size={14} />90 days access</li>
           </ul>
           <p className={styles.courseFooter}>
             <span className={styles.footerPrice}>{formatCoursePrice(course.price)}</span>
@@ -414,6 +392,7 @@ export function CourseBrowser({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("newest");
   const [view, setView] = useState("grid");
+  const isIelts = subject.slug === "ielts";
   const normalized = query.trim().toLowerCase();
 
   const filtered = courses.filter((course) =>
@@ -427,8 +406,8 @@ export function CourseBrowser({
       subjects={subjects}
       catalog={catalog}
       activeSlug={subject.slug}
-      title={subject.name}
-      subtitle={subject.description}
+      title={isIelts ? "IELTS Preparation" : subject.name}
+      subtitle={isIelts ? "Master all four skills. Prepare with targeted practice, exam strategies and skill development to work towards your desired IELTS band score." : subject.description}
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
       <section className={styles.courses} aria-labelledby="courses-heading">
@@ -468,6 +447,7 @@ export function CourseBrowser({
             onReset={courses.length ? () => setQuery("") : undefined}
           />
         )}
+        {isIelts && <IeltsPackages />}
       </section>
     </CatalogFrame>
   );

@@ -27,12 +27,12 @@
 }
 
 .breadcrumbs a:hover {
-  color: #72cfff;
+  color: #45e5f5;
   text-decoration: underline;
 }
 
 .breadcrumbs [aria-current="page"] {
-  color: #72cfff;
+  color: #45e5f5;
   font-weight: 700;
 }
 

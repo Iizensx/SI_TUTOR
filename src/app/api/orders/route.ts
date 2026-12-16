@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     }
 
     const expires = new Date();
-    expires.setMonth(expires.getMonth() + 3);
+    expires.setDate(expires.getDate() + 90);
     for (const item of items) {
       const current = user.enrollments.find((entry) => entry.courseSlug === item.slug)?.expiresAt;
       const keep = current && Date.parse(current) > expires.getTime() ? current : expires.toISOString();

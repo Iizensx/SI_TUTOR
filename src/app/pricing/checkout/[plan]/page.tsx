@@ -26,7 +26,7 @@ export default async function PlanCheckoutPage({ params }: { params: Promise<{ p
           <p className="text-right">
             {plan.originalPrice && <span className="mr-2 text-xl text-slate-400 line-through">${plan.originalPrice}</span>}
             <span className="text-4xl font-semibold tracking-[-0.04em] text-slate-900">${plan.price}</span>
-            <span className="block text-xs text-slate-500">AUD {plan.unit} · 3 months access</span>
+            <span className="block text-xs text-slate-500">AUD {plan.unit} · 90 days access</span>
           </p>
         </div>
         <PlanCheckout plan={plan.id} price={plan.price} />

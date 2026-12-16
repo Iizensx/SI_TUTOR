@@ -25,7 +25,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "Course access period",
-    paragraphs: ["Course and plan pages state the access included with a purchase. Unless the offer says otherwise, access lasts three months from the date it is granted. An access expiry does not reduce any remedy available under the Australian Consumer Law."],
+    paragraphs: ["Course and plan pages state the access included with a purchase. Unless the offer says otherwise, access lasts 90 days from the date it is granted. An access expiry does not reduce any remedy available under the Australian Consumer Law."],
   },
   {
     title: "Policy updates",

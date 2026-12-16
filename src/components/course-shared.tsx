@@ -41,9 +41,6 @@ export function CourseHero({
         </div>
         <h1 id="course-title">{course.title}</h1>
         {showDescription && <p className={styles.heroDescription}>{course.description}</p>}
-        <ul className={styles.heroMeta}>
-          <li><CourseIcon name="book" /> {course.lessonCount} lesson{course.lessonCount === 1 ? "" : "s"}</li>
-        </ul>
         {children}
       </div>
     </section>
@@ -70,7 +67,6 @@ export function Curriculum({
           <summary>
             <CourseIcon name="chevron" />
             <span>Section {index + 1}: {section.title}</span>
-            <small>{section.lessons.length} {section.lessons.length === 1 ? "lesson" : "lessons"}</small>
           </summary>
           <ol>
             {section.lessons.map((lesson) => {

@@ -87,7 +87,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         </span>
         <span className={styles.unit}>
           {plan.unit}
-          <small>AUD · 3 months access</small>
+          <small>AUD · 90 days access</small>
         </span>
       </div>
 
@@ -144,7 +144,7 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
           <p className={styles.eyebrow}>PLANS & PRICING</p>
           <h1 className={styles.title}>Pricing</h1>
-          <p className={styles.lead}>Pick one course, bundle three, or unlock everything. Every plan includes 3 months of access.</p>
+          <p className={styles.lead}>Pick one course, bundle three, or unlock everything. Every plan includes 90 days of access.</p>
         </motion.div>
         <motion.div
           className={styles.accessPill}
@@ -152,7 +152,7 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease, delay: 0.2 }}
         >
-          <span className={styles.pillActive}>3 months access</span>
+          <span className={styles.pillActive}>90 days access</span>
           <span>Every plan</span>
         </motion.div>
       </div>

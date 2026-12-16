@@ -179,36 +179,10 @@
 }
 
 .rating,
-.heroMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px 10px;
-  margin: 0;
-  color: #eef6ff;
-  font-size: 0.84rem;
-}
-
 .stars {
   color: #ffcd38;
   font-size: 1.07rem;
   letter-spacing: 0.04em;
-}
-
-.heroMeta {
-  gap: 10px 20px;
-  margin-top: 14px;
-  list-style: none;
-}
-
-.heroMeta li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.heroMeta svg {
-  color: #6ed7ff;
 }
 
 .previewButton,
@@ -428,7 +402,7 @@
 }
 
 .shell :global(nav[aria-label="Breadcrumb"] [aria-current="page"]) {
-  color: #72cfff;
+  color: #45e5f5;
 }
 
 .sectionNav,
@@ -732,7 +706,7 @@
 }
 
 .backLink:hover {
-  color: #72cfff;
+  color: #45e5f5;
   text-decoration: underline;
 }
 

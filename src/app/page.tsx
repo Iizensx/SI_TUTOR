@@ -20,17 +20,13 @@ export default async function Home() {
     .map((slug) => courses.find((course) => course.slug === slug))
     .filter((course): course is (typeof courses)[number] => course !== undefined)
     .map((course) =>
-      course.slug === "cctv-security-camera"
-        ? { ...course, rating: 4.9, reviews: "18" }
-        : course.slug === "ielts-speaking"
+      course.slug === "ielts-speaking"
           ? // The IELTS card promotes the 4-section package (same offer as the IELTS box
-            // further down the page), so it links to Pricing. No rating: the package has none.
+            // further down the page), so it links to Pricing.
             {
               ...course,
               title: ieltsPackages[0].name,
               price: ieltsPackages[0].price,
-              rating: 0,
-              reviews: "0",
               cover: "/catalog/ielts-preparation-cover.png",
               href: "/pricing#ielts-packages",
             }

@@ -5,7 +5,8 @@ import { connection } from "next/server";
 
 import { formatCoursePrice, subjects } from "@/lib/catalog";
 import { getPublicCourses } from "@/lib/server/catalog-store";
-import { ieltsPackages, plans } from "@/lib/plans";
+import { IeltsPackages } from "@/components/ielts-packages";
+import { plans } from "@/lib/plans";
 import { PricingPlans } from "./pricing-plans";
 import styles from "./pricing.module.css";
 
@@ -21,18 +22,7 @@ export default async function PricingPage() {
         <PricingPlans plans={plans} />
         <p className={styles.demoNote}>Example prices · Demo checkout — no money is charged.</p>
 
-        <section id="ielts-packages" className={styles.courses} aria-labelledby="ielts-package-prices">
-          <h2 id="ielts-package-prices">IELTS Preparation</h2>
-          <p>4 levels, 4 skills: Listening, Reading, Writing and Speaking.</p>
-          <ul className={styles.courseGrid}>
-            {ieltsPackages.map(({ name, price }) => (
-              <li key={name} className={`${styles.subject} ${styles.packagePrice}`}>
-                <span>{name}</span>
-                <strong>{formatCoursePrice(price)}</strong>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <IeltsPackages />
 
         <section className={styles.courses} aria-labelledby="course-prices">
           <h2 id="course-prices">Single course prices</h2>

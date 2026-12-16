@@ -122,7 +122,7 @@ export function DemoCheckout({ course }: { course: Course }) {
         setBusy(false);
       }
     }}>
-      <p className="text-lg font-bold">{formatCoursePrice(course.price)} · 3 months of access</p>
+      <p className="text-lg font-bold">{formatCoursePrice(course.price)} · 90 days of access</p>
       <p className="mt-2 text-sm text-slate-600">Example checkout. No money will be charged.</p>
       <fieldset className="my-5 grid gap-2">
         <legend className="mb-2 font-semibold">Payment method</legend>
@@ -217,7 +217,7 @@ export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">;
       <button type="submit" className="w-full rounded-full bg-gradient-to-r from-sky-200 to-sky-300 px-6 py-3.5 text-sm font-bold text-sky-950 shadow-[0_14px_28px_-14px_rgba(14,165,233,0.7)] transition hover:-translate-y-0.5 disabled:opacity-60" disabled={bundle && selected.length !== 3}>
         Simulate purchase · ${price}
       </button>
-      <p className="mt-3 text-center text-xs text-slate-500">Example checkout. No money will be charged. Access lasts 3 months.</p>
+      <p className="mt-3 text-center text-xs text-slate-500">Example checkout. No money will be charged. Access lasts 90 days.</p>
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </form>
   );

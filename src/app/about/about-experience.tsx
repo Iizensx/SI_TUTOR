@@ -92,7 +92,7 @@ function ValueIcon({ name }: { name: (typeof values)[number]["icon"] }) {
       {name === "spark" && (
         <>
           <path {...common} d="M16 4v6M16 22v6M4 16h6M22 16h6" />
-          <circle cx="16" cy="16" r="3.2" fill="#2DD4BF" />
+          <circle cx="16" cy="16" r="3.2" fill="#45e5f5" />
           <path {...common} d="m8 8 3 3M21 21l3 3M24 8l-3 3M11 21l-3 3" opacity=".45" />
         </>
       )}
@@ -101,14 +101,14 @@ function ValueIcon({ name }: { name: (typeof values)[number]["icon"] }) {
           <path {...common} d="M16 5 4 11l12 6 12-6z" />
           <path {...common} d="m4 16 12 6 12-6" />
           <path {...common} d="m4 21 12 6 12-6" opacity=".45" />
-          <circle cx="16" cy="11" r="2" fill="#2DD4BF" />
+          <circle cx="16" cy="11" r="2" fill="#45e5f5" />
         </>
       )}
       {name === "prism" && (
         <>
           <path {...common} d="M16 4 5 26h22z" />
           <path {...common} d="M16 4v22" opacity=".45" />
-          <circle cx="16" cy="19" r="2.4" fill="#2DD4BF" />
+          <circle cx="16" cy="19" r="2.4" fill="#45e5f5" />
         </>
       )}
     </svg>
@@ -128,7 +128,7 @@ function ValueCard({ value, delay }: { value: (typeof values)[number]; delay: nu
     >
       <ValueIcon name={value.icon} />
       <div>
-        <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#2dd4bf] sm:text-2xl">
+        <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#45e5f5] sm:text-2xl">
           {value.title}
         </h3>
         <p className="mt-2 text-sm leading-snug !text-[#c3d3ea]">
@@ -176,7 +176,7 @@ function Mission() {
             <defs>
               <linearGradient id="shape-tri" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0" stopColor="#2563eb" />
-                <stop offset="1" stopColor="#2dd4bf" />
+                <stop offset="1" stopColor="#45e5f5" />
               </linearGradient>
             </defs>
             <path d="M88 2c6 0 10 4 10 10v76c0 6-4 10-10 10H14C5 98 1 91 7 84L80 6c2-3 5-4 8-4z" fill="url(#shape-tri)" opacity=".85" />
@@ -185,7 +185,7 @@ function Mission() {
 
         <Shape delay={0.1}>
           <div className="grid h-full w-full grid-cols-2 gap-3">
-            <span className="rounded-2xl !bg-[#2dd4bf]" />
+            <span className="rounded-2xl !bg-[#45e5f5]" />
             <span className="rounded-2xl rounded-tr-[100%] !bg-[linear-gradient(135deg,#8b5cf6,#6366f1)]" />
             <span className="rounded-2xl !bg-[#38bdf8]" />
             <span className="rounded-2xl !bg-[linear-gradient(135deg,#2563eb,#1e40af)]" />
@@ -260,7 +260,7 @@ function DotIcon({ name }: { name: (typeof features)[number]["icon"] }) {
   return (
     <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
       {dots.map((dot, index) => (
-        <circle key={index} cx={dot.x.toFixed(2)} cy={dot.y.toFixed(2)} r={dot.r} fill={dot.accent ? "#2DD4BF" : "#CBD5E1"} />
+        <circle key={index} cx={dot.x.toFixed(2)} cy={dot.y.toFixed(2)} r={dot.r} fill={dot.accent ? "#45e5f5" : "#CBD5E1"} />
       ))}
     </svg>
   );
@@ -288,7 +288,7 @@ function WhyChoose() {
           >
             <DotIcon name={feature.icon} />
             <div>
-              <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#2dd4bf]">
+              <h3 className="text-xl font-semibold tracking-[-0.03em] !text-[#45e5f5]">
                 {feature.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed !text-[#c3d3ea]">
@@ -335,18 +335,18 @@ function HowItWorks() {
             {howItWorks.map((step, index) => (
               <motion.li
                 key={step.title}
-                className="flex gap-5 rounded-3xl border border-[#2dd4bf26] bg-[#0f1d36cc] p-5 sm:p-6"
+                className="flex gap-5 rounded-3xl border border-[#45e5f526] bg-[#0f1d36cc] p-5 sm:p-6"
                 initial={{ opacity: 0, x: 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.8, ease, delay: index * 0.12 }}
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#2dd4bf1f] text-[#2dd4bf]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#45e5f51f] text-[#45e5f5]">
                   <StepIcon name={step.icon} />
                 </span>
                 <div>
                   <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">
-                    <span className="mr-2 text-[#2dd4bf]">Step {index + 1}</span>{step.title}
+                    <span className="mr-2 text-[#45e5f5]">Step {index + 1}</span>{step.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{step.text}</p>
                 </div>
@@ -367,16 +367,16 @@ function Facts() {
     { value: `${courses.length}`, label: "courses to choose from" },
     { value: `${subjects.length}`, label: "subject areas, from HSC to Australian Citizenship" },
     { value: `$${lowestPrice} AUD`, label: "starting price for a single course" },
-    { value: "3 months", label: "of access to every lesson and study file" },
+    { value: "90 days", label: "of access to every lesson and study file" },
   ];
   return (
     <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-6" aria-label="SI Tutor at a glance">
       <Reveal>
-        <dl className="grid overflow-hidden rounded-[32px] border border-[#2dd4bf2e] bg-[linear-gradient(120deg,#0b1225,#142746_60%,#173a5a)] sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid overflow-hidden rounded-[32px] border border-[#45e5f52e] bg-[linear-gradient(120deg,#0b1225,#142746_60%,#173a5a)] sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact, index) => (
             <div key={fact.label} className={`p-7 sm:p-8 ${index ? "border-t border-[#ffffff14] sm:border-t-0 sm:border-l" : ""} ${index === 2 ? "sm:border-l-0 lg:border-l" : ""} ${index > 1 ? "sm:border-t lg:border-t-0" : ""}`}>
               <dt className="sr-only">{fact.label}</dt>
-              <dd className="text-[clamp(30px,3.2vw,44px)] font-semibold leading-none tracking-[-0.04em] text-[#2dd4bf] [font-variant-numeric:tabular-nums]">{fact.value}</dd>
+              <dd className="text-[clamp(30px,3.2vw,44px)] font-semibold leading-none tracking-[-0.04em] text-[#45e5f5] [font-variant-numeric:tabular-nums]">{fact.value}</dd>
               <dd className="mt-3 max-w-[22ch] text-sm leading-snug text-slate-600">{fact.label}</dd>
             </div>
           ))}
@@ -384,7 +384,7 @@ function Facts() {
       </Reveal>
       <Reveal delay={0.1} className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600">
         <span>Bundles such as the IELTS Complete Package save more.</span>
-        <Link href="/pricing" className="font-semibold text-[#2dd4bf] underline decoration-[#2dd4bf66] underline-offset-4 hover:decoration-[#2dd4bf]">See pricing and plans</Link>
+        <Link href="/pricing" className="font-semibold text-[#45e5f5] underline decoration-[#45e5f566] underline-offset-4 hover:decoration-[#45e5f5]">See pricing and plans</Link>
       </Reveal>
     </section>
   );
@@ -402,16 +402,16 @@ function Faq() {
       </Reveal>
       <div className="mt-12 grid gap-3">
         {faqs.map((faq) => (
-          <details key={faq.question} className={`${styles.faqItem} group rounded-3xl border border-[#ffffff1a] bg-[#0f1d36cc] px-6 py-5 open:border-[#2dd4bf4d]`}>
+          <details key={faq.question} className={`${styles.faqItem} group rounded-3xl border border-[#ffffff1a] bg-[#0f1d36cc] px-6 py-5 open:border-[#45e5f54d]`}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold text-ink">
               {faq.question}
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#2dd4bf1f] text-[#2dd4bf] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#45e5f51f] text-[#45e5f5] transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
               </span>
             </summary>
             <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-slate-600">
               {faq.answer}
-              {faq.link && <> <Link href={faq.link.href} className="font-semibold text-[#2dd4bf] underline underline-offset-4">{faq.link.label}</Link></>}
+              {faq.link && <> <Link href={faq.link.href} className="font-semibold text-[#45e5f5] underline underline-offset-4">{faq.link.label}</Link></>}
             </p>
           </details>
         ))}
@@ -419,7 +419,7 @@ function Faq() {
       <Reveal delay={0.1} className="mt-10 flex flex-col items-center gap-3 text-center text-sm text-slate-600">
         <p>Still have a question? We are based in Sydney and happy to help.</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a href="mailto:info@situtor.com.au" className="rounded-full border border-[#2dd4bf66] px-5 py-2.5 font-semibold text-[#2dd4bf] transition hover:bg-[#2dd4bf1a]">info@situtor.com.au</a>
+          <a href="mailto:info@situtor.com.au" className="rounded-full border border-[#45e5f566] px-5 py-2.5 font-semibold text-[#45e5f5] transition hover:bg-[#45e5f51a]">info@situtor.com.au</a>
           <a href="tel:+61433798689" className="rounded-full border border-[#ffffff33] px-5 py-2.5 font-semibold text-ink transition hover:bg-[#ffffff12]">0433 798 689</a>
         </div>
       </Reveal>

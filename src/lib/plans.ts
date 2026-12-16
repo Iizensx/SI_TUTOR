@@ -1,4 +1,4 @@
-// Pricing plans. Every plan includes 3 months of access.
+// Pricing plans. Every plan includes 90 days of access.
 export type PlanId = "single" | "bundle" | "all-access";
 
 export type Plan = {
@@ -26,7 +26,7 @@ export const plans: Plan[] = [
     description: "For learners who want to go deep into one course they care about.",
     features: [
       { text: "Access to 1 course of your choice", included: true },
-      { text: "3 months of access", included: true },
+      { text: "90 days of access", included: true },
       { text: "Every video lesson included", included: true },
       { text: "Downloadable study files", included: true },
       { text: "Learning progress tracking", included: true },
@@ -47,7 +47,7 @@ export const plans: Plan[] = [
     description: "Choose any 3 courses at a lower price — just $23 per course.",
     features: [
       { text: "Choose any 3 courses (mix categories)", included: true },
-      { text: "3 months of access for every course you pick", included: true },
+      { text: "90 days of access for every course you pick", included: true },
       { text: "Every video lesson included", included: true },
       { text: "Downloadable study files", included: true },
       { text: "Learning progress tracking", included: true },
@@ -67,10 +67,10 @@ export const plans: Plan[] = [
     description: "Unlock every course on SI Tutor, with no limits on categories.",
     features: [
       { text: "Every course: HSC, IELTS, Robotics, Uni Maths & more", included: true },
-      { text: "3 months of access from the day you join", included: true },
+      { text: "90 days of access from the day you join", included: true },
       { text: "All video lessons and study files", included: true },
       { text: "Progress tracking across every course", included: true },
-      { text: "New courses added during your 3 months", included: true },
+      { text: "New courses added during your 90 days", included: true },
       { text: "Best value if you take 6 or more courses", included: true },
     ],
     cta: "Unlock All Courses",
@@ -82,9 +82,10 @@ export function getPlan(id: string) {
   return plans.find((plan) => plan.id === id);
 }
 
+// Each package covers all four skills and includes 90 days of access.
 export const ieltsPackages = [
-  { name: "4IELTS Foundation Package", price: 199 },
-  { name: "4IELTS Premium Package", price: 299 },
-  { name: "4IELTS Excellence Package", price: 499 },
-  { name: "4IELTS High Achiever Package", price: 599 },
+  { name: "4IELTS Foundation", band: "4.5–5.0", price: 199, focus: "Work & religious visa preparation", cover: "/catalog/ielts-preparation-cover.png" },
+  { name: "4IELTS Premium", band: "6.0–6.5", price: 299, focus: "Student & skilled visa preparation", cover: "/catalog/ielts-reading-cover.png" },
+  { name: "4IELTS Excellence", band: "7.0–7.5", price: 599, focus: "Skilled migration & professional careers", cover: "/catalog/ielts-listening-cover.png" },
+  { name: "4IELTS High Achiever", band: "8.0–9.0", price: 999, focus: "High-level English for migration & academic excellence", cover: "/catalog/ielts-high-achiever-cover.webp" },
 ] as const;

@@ -2443,7 +2443,7 @@
   text-shadow: 0 0 24px color-mix(in srgb, var(--glow) 70%, transparent);
 }
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .promoCopy h2 span {
-  background: linear-gradient(90deg, #5eead4, #38bdf8 40%, #a78bfa);
+  background: linear-gradient(90deg, #8ff0fa, #38bdf8 40%, #a78bfa);
   background-clip: text;
   -webkit-background-clip: text;
   font-size: .62em;
@@ -3065,10 +3065,10 @@
 }
 
 
-/* Categories: the "CATEGORIES" label and the big counter number (01-06) in teal-green;
+/* Categories: the "CATEGORIES" label and the big counter number (01-06) in the cyan accent;
    " / 06" and the category name keep their own colours (both layouts). */
-:global(html[data-pattern="paper"]) .page .categorySection .sectionHead .eyebrow { color: #2dd4bf !important; }
-:global(html[data-pattern="paper"]) .page .categorySection .categoryNowCount { color: #2dd4bf !important; }
+:global(html[data-pattern="paper"]) .page .categorySection .sectionHead .eyebrow { color: #45e5f5 !important; }
+:global(html[data-pattern="paper"]) .page .categorySection .categoryNowCount { color: #45e5f5 !important; }
 :global(html[data-pattern="paper"]) .page .categorySection .categoryNowCount small { color: color-mix(in srgb, #fff 60%, transparent) !important; }
 
 /* Featured cards: on hover the round arrow tilts up (like the original) and its colour
@@ -3089,10 +3089,10 @@
 :global(html[data-pattern="paper"]:not([data-test-layout="before"])) .page .courseCard > a:is(:hover, :focus-visible) .courseGo svg {
   transform: rotate(-45deg);
 }
-/* "FEATURED" label in the same teal-green as "CATEGORIES" (both layouts) */
-:global(html[data-pattern="paper"]) .page .featuredSection .sectionHead .eyebrow { color: #2dd4bf !important; }
-:global(html[data-pattern="paper"]) .page .featuredSection .textLink { color: #2dd4bf !important; }
-:global(html[data-pattern="paper"]) .page .featuredSection .textLink:hover { color: #5eead4 !important; }
+/* "FEATURED" label in the same cyan as "CATEGORIES" (both layouts) */
+:global(html[data-pattern="paper"]) .page .featuredSection .sectionHead .eyebrow { color: #45e5f5 !important; }
+:global(html[data-pattern="paper"]) .page .featuredSection .textLink { color: #45e5f5 !important; }
+:global(html[data-pattern="paper"]) .page .featuredSection .textLink:hover { color: #8ff0fa !important; }
 
 /* IELTS offer (After Edit): drop the "Learn Anytime" tagline, lighter body copy, and the
    two buttons move up into the left column, in the tagline's place (desktop). */
@@ -3154,14 +3154,14 @@
   line-height: 1.15;
 }
 
-/* Hero: "Smarter" in the teal-green accent (both layouts) */
+/* Hero: "Smarter" in the cyan accent (both layouts) */
 .heroAccent {
-  color: #2dd4bf;
+  color: #45e5f5;
   padding-right: .04em;
 }
 
 /* Featured: the IELTS package card shows a sparkle "Best Value" line in place of a rating */
 .page .courseCard .courseHighlight > span { color: #f5b400; }
 .page .courseCard .courseHighlight { letter-spacing: .01em; }
-/* "HOW IT WORKS" label text in the teal-green accent, like CATEGORIES and FEATURED */
-:global(html[data-pattern="paper"]) .page .howSection .sectionHead .eyebrow { color: #2dd4bf !important; -webkit-text-fill-color: #2dd4bf; }
+/* "HOW IT WORKS" label text in the cyan accent, like CATEGORIES and FEATURED */
+:global(html[data-pattern="paper"]) .page .howSection .sectionHead .eyebrow { color: #45e5f5 !important; -webkit-text-fill-color: #45e5f5; }

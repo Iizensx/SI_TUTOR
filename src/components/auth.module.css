@@ -182,14 +182,14 @@
 .switch a {
   margin-left: 4px;
   padding-bottom: 2px;
-  border-bottom: 1.5px solid #2dd4bf80;
-  color: #2dd4bf;
+  border-bottom: 1.5px solid #45e5f580;
+  color: #45e5f5;
   font-weight: 650;
   transition: border-color .2s;
 }
 
 .switch a:hover {
-  border-color: #5eead4;
+  border-color: #8ff0fa;
 }
 
 .formSide .backMobile {

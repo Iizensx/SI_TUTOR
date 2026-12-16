@@ -17,7 +17,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "Courses, access and purchases",
-    paragraphs: ["Course descriptions, included materials, price and access period are shown on the relevant course or plan page. Unless a page states otherwise, course access lasts three months from the date access is granted. Access ends when that period expires." , "You must review the order details and total amount before confirming a purchase. Payment is made using a method offered at checkout. Any applicable recurring charge will be clearly disclosed and require your authorisation before it begins."],
+    paragraphs: ["Course descriptions, included materials, price and access period are shown on the relevant course or plan page. Unless a page states otherwise, course access lasts 90 days from the date access is granted. Access ends when that period expires." , "You must review the order details and total amount before confirming a purchase. Payment is made using a method offered at checkout. Any applicable recurring charge will be clearly disclosed and require your authorisation before it begins."],
   },
   {
     title: "Permitted use and course materials",

@@ -92,7 +92,7 @@ export const howItWorks = [
 export const faqs: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: "How long can I access a course?",
-    answer: "Unless the offer says otherwise, access lasts three months from the date it is granted. You can study every lesson and study file as often as you like during that time.",
+    answer: "Unless the offer says otherwise, access lasts 90 days from the date it is granted. You can study every lesson and study file as often as you like during that time.",
   },
   {
     question: "What happens when my access ends?",

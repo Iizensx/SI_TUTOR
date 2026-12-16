@@ -47,7 +47,7 @@ export function LearningRoom(props: { course: Course; subject: Subject; preview:
   return (
     <section className={styles.enrollCard}>
       <h1>{props.course.title}</h1>
-      <p>{access.expired ? "Your 3-month access has ended." : "Purchase this course to open its lessons and study files."}</p>
+      <p>{access.expired ? "Your 90-day access has ended." : "Purchase this course to open its lessons and study files."}</p>
       <CourseAccess slug={props.course.slug} />
     </section>
   );

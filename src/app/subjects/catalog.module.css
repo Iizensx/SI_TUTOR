@@ -404,7 +404,7 @@
 
 .sidebarTitle {
   padding: 6px 10px 10px;
-  color: #2dd4bf;
+  color: #45e5f5;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -823,8 +823,7 @@
   transform: scale(1.07);
 }
 
-.courseCategory,
-.coursePrice {
+.courseCategory {
   position: absolute;
   top: 10px;
   padding: 5px 10px;
@@ -836,14 +835,16 @@
 
 .courseCategory {
   left: 10px;
-  background: color-mix(in srgb, var(--test-band-deep, #071f30) 91%, transparent);
-  color: var(--test-soft-text, #bae6fd);
-}
-
-.coursePrice {
-  right: 10px;
-  background: var(--test-raised, #164765ef);
-  color: #ffffff;
+  /* same textured gradient pill as the featured cards on the home page */
+  border: 1px solid #ffffff59;
+  background:
+    repeating-linear-gradient(135deg, #ffffff1f 0 2px, transparent 2px 7px),
+    linear-gradient(90deg in oklab, #1e3a8a 0%, #2563eb 55%, #22c55e 100%);
+  box-shadow: 0 4px 12px #0b1b3d59, inset 0 1px 0 #ffffff40;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  backdrop-filter: none;
 }
 
 .courseBody {
@@ -851,43 +852,6 @@
   flex: 1;
   flex-direction: column;
   padding: 14px 16px 16px;
-}
-
-.rating {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 20px;
-  color: #bdcede;
-  font-size: 12px;
-}
-
-.rating strong {
-  color: #f4f8ff;
-}
-
-.stars {
-  display: inline-flex;
-  gap: 1px;
-}
-
-.stars svg {
-  width: 14px;
-  height: 14px;
-  fill: #36536b;
-}
-
-.stars svg[data-on] {
-  fill: #fbbf24;
-}
-
-.newBadge {
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: #164b50;
-  color: #99f6e4;
-  font-size: 11px;
-  font-weight: 650;
 }
 
 .courseBody h2 {
@@ -1149,10 +1113,6 @@
 /* ============ Course cards line up across a row ============
    Every block gets a fixed slot, so a card with a rating, a 1-line title or a short
    description keeps the same layout as its neighbours; the price row sits at the bottom. */
-.courseBody .rating {
-  height: 26px;
-  min-height: 26px;
-}
 .courseBody h2 {
   display: -webkit-box;
   min-height: 2.6em;            /* 2 lines at line-height 1.3 */
@@ -1277,9 +1237,8 @@
   -webkit-text-fill-color: #fff;
 }
 
-/* Course card price: large and bright white so it stands out */
 .courseFooter .footerPrice {
-  color: #ffffff;
+  color: #45e5f5;
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -.01em;
@@ -1319,16 +1278,14 @@
 }
 
 /* Course cards: colour accents so the card is not all white text */
-.courseBody .rating strong { color: #fbbf24; }
-.courseBody .rating > span:not(.sr-only) { color: #8fa6c4; }
 .courseDescription { color: #93abc9; }
 .courseMeta li {
-  border: 1px solid #2dd4bf40;
-  background: #2dd4bf14;
-  color: #5eead4;
+  border: 1px solid #45e5f540;
+  background: #45e5f514;
+  color: #8ff0fa;
 }
-.courseMeta li svg { color: #2dd4bf; }
-.courseFooter .details { color: #2dd4bf; }
+.courseMeta li svg { color: #45e5f5; }
+.courseFooter .details { color: #fff; }
 
 /* Lesson count and access chips stay on one line */
 .courseMeta {
@@ -1377,17 +1334,13 @@
   border-top-color: #ffffff12;
 }
 
-/* Swap: course title in teal, lesson/access chips in white */
-.courseBody h2 {
-  color: #2dd4bf;
-  -webkit-text-fill-color: #2dd4bf;
-}
+/* White text for lesson and access chips */
 .courseMeta li {
   border-color: #ffffff2e;
   background: #ffffff12;
   color: #f4f8ff;
 }
-.courseMeta li svg { color: #f4f8ff; }
+.courseMeta li svg { color: #45e5f5; }
 
 /* More space between the sort bar and the cards */
 .courseToolbar {
@@ -1419,4 +1372,61 @@
 @media (min-width: 921px) {
   .sidebar { height: 480px; }
   .courseGrid:not(.courseList) > .courseCard { min-height: 480px; }
+}
+
+
+/* Keep the access chip clear of the divider when a card has no spare height (phones) */
+.courseMeta { margin-bottom: 18px; }
+
+/* Cyan frame on the categories box and every course / package card */
+.sidebar,
+.courseCard {
+  /* already one screen pixel wide: the transparency is what makes it look finer */
+  border: 1px solid #45e5f573;
+}
+
+/* Divider lines inside the box and the cards, tinted with the same cyan */
+.sidebar li + li,
+.courseFooter {
+  border-top-color: #45e5f547;
+}
+
+/* Text flows straight down to the access chip, so it never floats below an empty line;
+   the price row still lines up at the bottom of every card */
+.courseBody h2,
+.courseDescription {
+  min-height: 0;
+}
+.courseMeta { margin-top: 12px; }
+
+/* Card type weights. Poppins is loaded in 400 / 500 / 600 / 700 / 800 only, so use those:
+   price 700, title 600, small labels 500, description 400 (the category pill stays 800). */
+.courseFooter .footerPrice { font-weight: 700; }
+.courseBody h2 {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.courseBody .courseDescription { font-weight: 400; }
+.courseMeta li { font-weight: 500; }
+.courseFooter .details { font-weight: 500; }
+
+/* Taller cover, so the picture fills the space the rating row used to take */
+.courseGrid:not(.courseList) .courseMedia,
+li.courseCard > .courseMedia {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 921px) {
+  /* fixed height keeps every card at 480px, level with the categories box */
+  .courseGrid:not(.courseList) .courseMedia,
+  li.courseCard > .courseMedia {
+    height: 220px;
+    aspect-ratio: auto;
+  }
+}
+.courseBody { padding-top: 16px; }
+
+/* Small laptops: no room beside the subject text, so the sort row stays below it */
+@media (min-width: 921px) and (max-width: 1100px) {
+  .browserLayout:has(> .courses) { margin-top: 8px; }
 }

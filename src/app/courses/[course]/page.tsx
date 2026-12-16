@@ -50,9 +50,8 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
               <CourseAccess slug={course.slug} />
               <h3>This course includes</h3>
               <ul className={styles.includes}>
-                <li><CourseIcon name="book" /> {course.lessonCount} lesson{course.lessonCount === 1 ? "" : "s"}</li>
                 <li><CourseIcon name="check" /> {course.lessonCount} study {course.lessonCount === 1 ? "file" : "files"}</li>
-                <li><CourseIcon name="clock" /> 3 months of access from purchase</li>
+                <li><CourseIcon name="clock" /> 90 days of access from purchase</li>
               </ul>
               <p className={styles.enrollNote}>Example price · One-time purchase per course.</p>
             </section>
@@ -97,7 +96,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
                   {related.map((item) => (
                     <Link key={item.slug} className={styles.relatedCard} href={`/courses/${item.slug}`}>
                       <Image src={item.cover} alt="" width={360} height={180} sizes="(max-width: 500px) 45vw, 230px" />
-                      <div><h3>{item.title}</h3><p>{item.lessonCount} lesson{item.lessonCount === 1 ? "" : "s"}</p></div>
+                      <div><h3>{item.title}</h3></div>
                     </Link>
                   ))}
                 </div>
