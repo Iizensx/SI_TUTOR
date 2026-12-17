@@ -31,7 +31,6 @@ export function SiteHeader() {
         </span>
         <span className={styles.brandCopy}>
           <span className={styles.brandName}>Si <span className={styles.brandTutor}>TUTOR</span></span>
-          <span className={styles.brandTagline}>SUPER INTELLIGENCE TUTOR</span>
         </span>
       </Link>
 

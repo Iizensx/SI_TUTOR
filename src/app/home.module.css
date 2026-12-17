@@ -172,14 +172,14 @@
 
 .secondary {
   padding: 0 24px;
-  border: 1px solid #ffffff33;
-  background: #ffffffcc;
-  color: #0b1d31;
+  border: 1px solid #45e5f559;
+  background: var(--navy-main);
+  color: #fff;
 }
 
 .secondary:hover {
-  border-color: var(--cyan);
-  background: #ffffff;
+  border-color: #45e5f5;
+  background: var(--navy-light, #1d3a63);
 }
 
 .ghostLight {

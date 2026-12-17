@@ -220,12 +220,12 @@ function PotentialBanner() {
 
 
       <motion.div style={{ y: textY }} className="mx-auto flex h-full max-w-[1100px] flex-col items-center justify-center px-6 text-center">
-        <h2 id="potential-title" className="text-[clamp(30px,4.2vw,54px)] font-bold uppercase leading-[1.05] tracking-[-0.035em] !text-[#45e5f5]">
+        <h2 id="potential-title" className="text-[clamp(30px,4.2vw,54px)] font-bold uppercase leading-[1.05] tracking-[-0.035em] !text-white">
           Empower your
           <br />
-          future with AI
+          <span className="text-[1.3em] leading-none !text-[#45e5f5]">future</span> with <span className="text-[1.3em] leading-none !text-[#45e5f5]">AI</span>
         </h2>
-        <p className="mt-4 max-w-2xl text-[clamp(15px,1.3vw,18px)] leading-relaxed !text-white">
+        <p className="mt-4 max-w-none text-[clamp(14px,1.3vw,18px)] leading-relaxed !text-white sm:whitespace-nowrap">
           Learn smarter. Build confidence. Achieve your goals with AI-powered education.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

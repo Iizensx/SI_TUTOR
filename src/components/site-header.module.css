@@ -28,7 +28,7 @@
 .brandMark {
   display: block;
   flex: none;
-  width: clamp(36px, 4vw, 46px);
+  width: clamp(44px, 4.4vw, 56px);
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 8px;
@@ -48,7 +48,7 @@
 
 .brandName {
   color: #fff;
-  font-size: clamp(17px, 1.61vw, 20px);
+  font-size: clamp(21px, 2vw, 27px);
   font-weight: 800;
   letter-spacing: -.015em;
   word-spacing: .1em;
@@ -171,8 +171,8 @@
     margin-bottom: 10px;
   }
 
-  .brandMark { width: 34px; }
-  .brandName { font-size: clamp(14px, 3.92vw, 16px); }
+  .brandMark { width: 40px; }
+  .brandName { font-size: clamp(18px, 4.8vw, 21px); }
   .brandTagline { font-size: 7px; }
 
   .mobileToggle {

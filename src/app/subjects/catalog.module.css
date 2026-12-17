@@ -1514,3 +1514,7 @@ li.courseCard > .courseMedia {
   background: #45e5f514;
   box-shadow: 0 0 14px #45e5f544;
 }
+
+/* Price and "View details" stay on one line, even in the narrow 4-up cards */
+.courseFooter .footerPrice { white-space: nowrap; font-size: clamp(18px, 1.55vw, 22px); }
+.courseFooter .details { white-space: nowrap; flex: none; }
