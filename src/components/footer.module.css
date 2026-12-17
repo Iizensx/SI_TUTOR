@@ -16,7 +16,7 @@
 
 .mainRow {
   display: grid;
-  grid-template-columns: minmax(210px, 1.3fr) repeat(3, minmax(115px, .8fr));
+  grid-template-columns: minmax(210px, 1.2fr) minmax(115px, .7fr) minmax(250px, 1.1fr) minmax(190px, .9fr);
   gap: 0;
   padding: 48px 0 40px;
 }
@@ -90,6 +90,7 @@
 
 .footerLinks a {
   width: fit-content;
+  white-space: nowrap; /* e.g. "Copyright & Intellectual Property" stays on one line */
   border-radius: 3px;
   color: #e3edf5;
   font-size: 15px;
@@ -176,7 +177,7 @@
 }
 
 .bottomLeft { display: grid; gap: 8px; padding-right: 32px; }
-.paymentRow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+.paymentRow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
 .paymentLabel { color: #aebfcf; font-size: 11px; white-space: nowrap; }
 .paymentMarks { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 

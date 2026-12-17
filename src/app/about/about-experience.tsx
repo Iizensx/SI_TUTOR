@@ -32,7 +32,7 @@ const accent = "text-[#45e5f5]";
 
 function CtaButton({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <Link href="/subjects" className={`inline-flex items-center rounded-full bg-[#45e5f5] px-8 py-4 text-base font-bold text-[#06202e] shadow-[0_6px_24px_-6px_#45e5f5aa] transition hover:bg-[#7aeffa] ${className}`}>
+    <Link href="/subjects" className={`inline-flex items-center rounded-full bg-[#45e5f5] px-6 py-3 text-[15px] font-bold text-[#06202e] shadow-[0_6px_24px_-6px_#45e5f5aa] transition hover:bg-[#7aeffa] ${className}`}>
       {children}
     </Link>
   );
@@ -45,17 +45,17 @@ function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   return (
     <section ref={section} className={band} aria-labelledby="about-title">
-      <div className="mx-auto grid w-full max-w-[1760px] items-center gap-6 px-[5vw] py-10 md:min-h-[calc(100vh-84px)] md:grid-cols-2 md:py-12">
+      <div className="mx-auto grid w-full max-w-[1760px] items-center gap-6 px-[5vw] py-8 md:min-h-[clamp(420px,62vh,560px)] md:grid-cols-2 md:py-8">
         <motion.div className="md:justify-self-center md:pl-[4vw]" style={{ y: textY }}><motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
-          <h1 id="about-title" className="text-[clamp(48px,7vw,96px)] font-bold leading-[1.02] tracking-[-0.03em] !text-white">
+          <h1 id="about-title" className="text-[clamp(44px,6.2vw,84px)] min-[1280px]:text-[clamp(44px,4.5vw,84px)] font-bold leading-[1.02] tracking-[-0.05em] !text-white">
             <span className="whitespace-nowrap">AI-Powered</span> <span className={`block ${accent}`}>Education</span>
           </h1>
-          <p className="mt-6 max-w-xl text-xl leading-snug sm:text-2xl !text-[#c3d3ea]">
+          <p className="mt-5 max-w-xl text-[clamp(15px,1.3vw,18px)] leading-relaxed !text-[#c3d3ea]">
             Personalised learning, intelligent tutoring and practical skills for your future.
           </p>
-          <CtaButton className="mt-7">Explore Courses</CtaButton>
+          <CtaButton className="mt-6">Explore Courses</CtaButton>
         </motion.div></motion.div>
-        <motion.div className="relative mx-auto aspect-[7/6] w-full max-w-[640px] md:ml-auto" style={{ y: robotY }}><motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }} transition={{ opacity: { duration: 0.9, ease, delay: 0.1 }, scale: { duration: 0.9, ease, delay: 0.1 }, y: { duration: 6, ease: "easeInOut", repeat: Infinity, delay: 1 } }}>
+        <motion.div className="relative mx-auto aspect-[7/6] w-full max-w-[500px] md:ml-auto" style={{ y: robotY }}><motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }} transition={{ opacity: { duration: 0.9, ease, delay: 0.1 }, scale: { duration: 0.9, ease, delay: 0.1 }, y: { duration: 6, ease: "easeInOut", repeat: Infinity, delay: 1 } }}>
           <Image src="/about/robot-hero.png" alt="The SI Tutor robot giving a thumbs up" fill priority sizes="(max-width: 768px) 90vw, 640px" className="object-contain drop-shadow-[0_24px_40px_rgba(2,8,23,0.5)]" />
         </motion.div></motion.div>
       </div>
@@ -67,14 +67,14 @@ function Mission() {
   return (
     <section className={`${band}`} aria-labelledby="mission-title">
       <div className="grid md:grid-cols-2">
-        <motion.div className="relative min-h-[300px] md:min-h-[460px]" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease }}>
+        <motion.div className="relative min-h-[260px] md:min-h-[380px]" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease }}>
           <Image src="/about/student-learning.webp" alt="A student smiling while studying on a laptop" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover object-[35%_30%] [mask-image:linear-gradient(90deg,#000_45%,transparent_98%),linear-gradient(180deg,transparent,#000_18%,#000_82%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in]" />
           </motion.div>
-        <Reveal className="flex flex-col justify-center px-6 py-10 sm:px-12">
-          <h2 id="mission-title" className="text-[clamp(40px,5vw,68px)] font-bold tracking-[-0.02em] !text-white">
+        <Reveal className="flex flex-col justify-center px-6 py-8 sm:px-12">
+          <h2 id="mission-title" className="text-[clamp(30px,3.6vw,46px)] font-bold leading-[1.1] tracking-[-0.02em] !text-white">
             Our <span className={accent}>Mission</span>
           </h2>
-          <p className="mt-4 max-w-lg text-xl leading-snug sm:text-2xl !text-[#c3d3ea]">
+          <p className="mt-3 max-w-lg text-[clamp(15px,1.3vw,18px)] leading-relaxed !text-[#c3d3ea]">
             Making quality education accessible through intelligent technology and structured learning.
           </p>
         </Reveal>
@@ -107,18 +107,18 @@ const strip = [
 function FeatureStrip() {
   return (
     <section className="border-y border-[#45e5f526] bg-[#0b1d3acc]" aria-label="Learning features">
-      <ul className="mx-auto grid w-full max-w-[1180px] grid-cols-2 px-5 py-10 sm:px-8 md:grid-cols-4">
+      <ul className="mx-auto grid w-full max-w-[1180px] grid-cols-2 px-5 py-6 sm:px-8 md:grid-cols-4">
         {strip.map((item, index) => (
           <motion.li
             key={item.label}
-            className={`flex flex-col items-center gap-4 px-3 py-4 text-center ${index ? "md:border-l md:border-[#45e5f533]" : ""}`}
+            className={`flex flex-col items-center gap-3 px-3 py-3 text-center ${index ? "md:border-l md:border-[#45e5f533]" : ""}`}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.7, ease, delay: index * 0.12 }}
           >
-            <motion.span className={accent} whileHover={{ scale: 1.12, y: -3 }}><LineIcon path={item.path} size={44} /></motion.span>
-            <span className="text-base font-semibold !text-white sm:text-lg">{item.label}</span>
+            <motion.span className={accent} whileHover={{ scale: 1.12, y: -3 }}><LineIcon path={item.path} size={34} /></motion.span>
+            <span className="text-sm font-semibold !text-white sm:text-base">{item.label}</span>
           </motion.li>
         ))}
       </ul>
@@ -129,19 +129,19 @@ function FeatureStrip() {
 function AiTutor() {
   return (
     <section className={band} aria-labelledby="tutor-title">
-      <div className={`${inner} grid items-center gap-6 py-14 md:grid-cols-2`}>
-        <Reveal className="relative mx-auto aspect-[5/4] w-full max-w-[480px]">
+      <div className={`${inner} grid items-center gap-6 py-10 md:grid-cols-2`}>
+        <Reveal className="relative mx-auto aspect-[5/4] w-full max-w-[400px]">
           <Image src="/home/hero-robot-popout.png" alt="The SI Tutor robot, your AI tutor, holding a tablet" fill sizes="(max-width: 768px) 80vw, 480px" className="object-contain drop-shadow-[0_24px_36px_rgba(2,8,23,0.5)]" />
         </Reveal>
         <Reveal>
-          <h2 id="tutor-title" className="text-[clamp(40px,5vw,68px)] font-bold tracking-[-0.02em] !text-white">
+          <h2 id="tutor-title" className="text-[clamp(30px,3.6vw,46px)] font-bold leading-[1.1] tracking-[-0.02em] !text-white">
             Your <span className={accent}>AI Tutor</span>
           </h2>
-          <ul className="mt-6 max-w-lg">
+          <ul className="mt-4 max-w-lg">
             {tutorSteps.map((step) => (
-              <li key={step.label} className="flex items-center gap-6 border-b border-[#45e5f533] py-6 last:border-b-0">
-                <span className={accent}><LineIcon path={step.path} size={38} /></span>
-                <span className="text-xl font-semibold !text-white sm:text-2xl">{step.label}</span>
+              <li key={step.label} className="flex items-center gap-5 border-b border-[#45e5f533] py-4 last:border-b-0">
+                <span className={accent}><LineIcon path={step.path} size={30} /></span>
+                <span className="text-base font-semibold !text-white sm:text-lg">{step.label}</span>
               </li>
             ))}
           </ul>
@@ -158,22 +158,22 @@ const featureIcons = { clock: Clock, bars: ChartNoAxesColumnIncreasing, book: Bo
 
 function DotIcon({ name }: { name: (typeof features)[number]["icon"] }) {
   const Icon = featureIcons[name];
-  return <Icon className="h-10 w-10 text-[#45e5f5]" strokeWidth={1.6} aria-hidden="true" />;
+  return <Icon className="h-8 w-8 text-[#45e5f5]" strokeWidth={1.6} aria-hidden="true" />;
 }
 
 function WhyChoose() {
   return (
-    <section className="mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6 lg:py-20" aria-labelledby="why-title">
+    <section className="mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-6 lg:py-14" aria-labelledby="why-title">
       <Reveal>
-        <h2 id="why-title" className="mx-auto max-w-xl text-center text-[clamp(34px,4.4vw,58px)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
+        <h2 id="why-title" className="mx-auto max-w-xl text-center text-[clamp(30px,3.6vw,46px)] font-semibold leading-[1.1] tracking-[-0.04em] text-ink">
           AI-Powered Learning
         </h2>
       </Reveal>
-      <div className="mx-auto mt-10 grid max-w-[980px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto mt-8 grid max-w-[980px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((feature, index) => (
           <motion.article
             key={feature.title}
-            className="flex min-h-[210px] flex-col items-center justify-center gap-4 rounded-3xl border p-6 text-center"
+            className="flex min-h-[180px] flex-col items-center justify-center gap-4 rounded-3xl border p-6 text-center"
             style={{ background: `linear-gradient(170deg, color-mix(in srgb, ${feature.tone} 14%, #0f1d36), #0b1225 75%)`, borderColor: `color-mix(in srgb, ${feature.tone} 24%, transparent)` }}
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -183,7 +183,7 @@ function WhyChoose() {
           >
             <DotIcon name={feature.icon} />
             <div>
-              <h3 className="text-lg font-semibold tracking-[-0.03em] !text-[#45e5f5]">
+              <h3 className="text-base font-semibold tracking-[-0.02em] !text-[#45e5f5]">
                 {feature.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed !text-[#c3d3ea]">
@@ -206,7 +206,7 @@ function PotentialBanner() {
   const textY = useTransform(scrollYProgress, [0.2, 0.8], [60, -60]);
 
   return (
-    <section ref={section} className="relative isolate h-[clamp(540px,88vh,820px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent_0%,#000_22%)]" aria-labelledby="potential-title">
+    <section ref={section} className="relative isolate h-[clamp(380px,56vh,520px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent_0%,#000_22%)]" aria-labelledby="potential-title">
       <motion.div className="absolute inset-[-14%_0] -z-10" style={{ y: imageY }}>
         <Image
           src="/catalog/hsc-classroom-background.png"
@@ -220,15 +220,15 @@ function PotentialBanner() {
 
 
       <motion.div style={{ y: textY }} className="mx-auto flex h-full max-w-[1100px] flex-col items-center justify-center px-6 text-center">
-        <h2 id="potential-title" className="text-[clamp(36px,6vw,84px)] font-semibold uppercase leading-[0.98] tracking-[-0.035em] !text-[#45e5f5]">
+        <h2 id="potential-title" className="text-[clamp(30px,4.2vw,54px)] font-bold uppercase leading-[1.05] tracking-[-0.035em] !text-[#45e5f5]">
           Empower your
           <br />
           future with AI
         </h2>
-        <p className="mt-6 max-w-2xl text-[clamp(18px,2vw,26px)] leading-snug !text-white">
+        <p className="mt-4 max-w-2xl text-[clamp(15px,1.3vw,18px)] leading-relaxed !text-white">
           Learn smarter. Build confidence. Achieve your goals with AI-powered education.
         </p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <CtaButton>Explore Our Courses</CtaButton>
         </div>
       </motion.div>

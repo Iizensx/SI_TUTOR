@@ -1664,20 +1664,18 @@
   :is(.categoryItem, .courseCard):nth-child(n + 6) { --reveal-delay: 1.2s; }
 }
 
-/* ============ Set 3: hero "Explore Courses" button in dark navy ============ */
+/* ============ Hero "Explore Courses" button: brand cyan, same as Sign up ============ */
 :global(html[data-pattern="paper"]) .ctas .primary {
-  background:
-    repeating-linear-gradient(45deg, #ffffff08 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(-45deg, #ffffff06 0 1px, transparent 1px 4px),
-    linear-gradient(100deg, var(--navy-light), var(--navy-main));
-  color: #fff;
-  box-shadow: 0 10px 30px -12px #0b1730aa, inset 0 0 0 1px #ffffff14;
+  background: #45e5f5;
+  color: #06202e;
+  box-shadow: 0 10px 30px -12px #45e5f599;
 }
 :global(html[data-pattern="paper"]) .ctas .primary:hover {
-  box-shadow: 0 12px 35px -10px #0b1730cc, inset 0 0 0 1px #ffffff22;
+  background: #7aeffa;
+  box-shadow: 0 12px 35px -10px #45e5f5bb;
 }
 :global(html[data-pattern="paper"]) .ctas .primary .ctaArrow {
-  color: var(--navy-main);
+  color: #06202e;
 }
 
 /* ============ Set 3: Categories split layout (staggered cards left, title right) ============ */

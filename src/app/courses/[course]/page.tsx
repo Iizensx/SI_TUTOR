@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CitizenshipDetail } from "@/components/citizenship-detail";
+import { AddToCartButton } from "@/components/add-to-cart";
 import { CourseAccess } from "@/components/course-access";
 import { Breadcrumbs } from "@/components/catalog-shell";
 import { CourseHero, CourseIcon, Curriculum } from "@/components/course-shared";
@@ -52,6 +53,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
                 <span>Demo</span>
               </div>
               <CourseAccess slug={course.slug} />
+              <AddToCartButton slug={course.slug} />
               <h3>This course includes</h3>
               <ul className={styles.includes}>
                 <li><CourseIcon name="check" /> {course.lessonCount} study {course.lessonCount === 1 ? "file" : "files"}</li>

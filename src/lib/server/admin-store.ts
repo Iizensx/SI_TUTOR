@@ -88,12 +88,12 @@ function seedOrders(): Order[] {
       while (chosen.size < 3) chosen.add(pick(baseCourses).slug);
       items = [...chosen].map((slug) => {
         const course = baseCourses.find((item) => item.slug === slug)!;
-        return { slug, title: course.title, price: 23 };
+        return { slug, title: course.title, price: Math.round(course.price * 0.9 * 100) / 100 };
       });
-      total = 69;
+      total = Math.round(items.reduce((sum, item) => sum + item.price, 0) * 100) / 100;
     } else {
-      items = [{ slug: "plan:all-access", title: "All-Access Pass", price: 149 }];
-      total = 149;
+      items = [{ slug: "plan:all-access", title: "All-Access Pass", price: 499 }];
+      total = 499;
     }
     const method = pick(methods);
     const statusRoll = random();

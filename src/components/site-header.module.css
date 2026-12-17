@@ -115,17 +115,27 @@
   gap: 8px;
 }
 
+.actions {
+  gap: 14px;
+}
+
 .actions .login {
-  padding-inline: 4px;
-  border-radius: 0;
+  min-width: 88px;
+  padding-inline: 22px;
+  border: 1.5px solid #ffffff59;
+  border-radius: 999px;
   color: #ffffff;
   background: transparent;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: .02em;
   text-decoration: none;
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
 }
 
 .actions .login:hover {
-  color: var(--cyan);
+  border-color: #45e5f5;
+  color: #45e5f5;
+  background: #45e5f514;
   text-decoration: none;
 }
 

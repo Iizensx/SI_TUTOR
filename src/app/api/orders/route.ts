@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json() as { plan?: string; slugs?: unknown; method?: string };
-    const plan = (["single", "bundle", "all-access"].includes(body.plan ?? "") ? body.plan : "single") as PlanKind;
+    const plan = (["single", "bundle", "all-access", "cart"].includes(body.plan ?? "") ? body.plan : "single") as PlanKind;
     const method = methods[body.method ?? ""] ?? "Stripe";
     const catalog = await getPublicCourses();
     const slugs = Array.isArray(body.slugs) ? [...new Set(body.slugs.filter((slug): slug is string => typeof slug === "string"))] : [];
@@ -39,6 +39,10 @@ export async function POST(request: NextRequest) {
       // Keep the line items adding up to the total after rounding.
       const gap = Math.round((total - items.reduce((sum, item) => sum + item.price, 0)) * 100) / 100;
       items[items.length - 1].price = Math.round((items[items.length - 1].price + gap) * 100) / 100;
+    } else if (plan === "cart") {
+      if (chosen.length < 1 || chosen.length > 20) return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
+      items = chosen.map((course) => ({ slug: course.slug, title: course.title, price: course.price }));
+      total = Math.round(items.reduce((sum, item) => sum + item.price, 0) * 100) / 100;
     } else {
       total = getPlan("all-access")!.price;
       items = [{ slug: allAccessSlug, title: "All-Access Pass", price: total }];

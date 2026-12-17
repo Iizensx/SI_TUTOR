@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AccountMenu } from "./account-menu";
 import { useAuth } from "./auth-provider";
+import { CartButton } from "./cart-drawer";
 
 import styles from "./site-header.module.css";
 
@@ -66,6 +67,7 @@ export function SiteHeader() {
               <Link className={styles.signup} href="/signup" onClick={closeMenu}>Sign up</Link>
             </>
           )}
+          <CartButton />
         </div>
       </div>
     </header>

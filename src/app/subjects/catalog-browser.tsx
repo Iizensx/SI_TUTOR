@@ -377,6 +377,7 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
           <h2>{course.title}</h2>
           <p className={styles.courseDescription}>{course.description}</p>
           <ul className={styles.courseMeta} aria-label="Course information">
+            <li><CatalogIcon name="book" size={14} />{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>
             <li><CatalogIcon name="check" size={14} />90 days access</li>
           </ul>
           <p className={styles.courseFooter}>
@@ -404,6 +405,7 @@ export function CourseBrowser({
   const [sort, setSort] = useState("newest");
   const [view, setView] = useState("grid");
   const isIelts = subject.slug === "ielts";
+  const isPte = subject.slug === "pte";
   const normalized = query.trim().toLowerCase();
 
   const filtered = courses.filter((course) =>
@@ -417,8 +419,8 @@ export function CourseBrowser({
       subjects={subjects}
       catalog={catalog}
       activeSlug={subject.slug}
-      title={isIelts ? "IELTS Preparation" : subject.name}
-      subtitle={isIelts ? "Master all four skills. Prepare with targeted practice, exam strategies and skill development to work towards your desired IELTS band score." : subject.description}
+      title={isIelts ? "IELTS Preparation" : isPte ? "PTE Preparation" : subject.name}
+      subtitle={isIelts ? "Master all four skills. Prepare with targeted practice, exam strategies and skill development to work towards your desired IELTS band score." : isPte ? "Master all four skills. Prepare with targeted practice, exam strategies and task-type training to work towards your desired PTE Academic score." : subject.description}
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
       <section className={styles.courses} aria-labelledby="courses-heading">
@@ -459,6 +461,7 @@ export function CourseBrowser({
           />
         )}
         {isIelts && <IeltsPackages />}
+        {isPte && <IeltsPackages exam="pte" />}
       </section>
     </CatalogFrame>
   );

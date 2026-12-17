@@ -401,3 +401,6 @@
 
 /* Sits on the footer: end flat on the footer colour so no lighter strip shows between them. */
 .aboutPage { padding-bottom: 0; }
+
+/* The closing banner runs straight into the footer (the footer's 56px top margin is cancelled here). */
+.aboutPage { margin-bottom: -56px; }

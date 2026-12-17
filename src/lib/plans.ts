@@ -24,8 +24,8 @@ export const plans: Plan[] = [
     tagline: "One course",
     badge: "Standard",
     price: 29,
-    unit: "/ 1 course",
-    description: "For learners who want to go deep into one course they care about.",
+    unit: "/ course",
+    description: "For learners who want to go deep into one course they care about. Prices start at $29 and vary by course.",
     features: [
       { text: "Access to 1 course of your choice", included: true },
       { text: "90 days of access", included: true },
@@ -64,16 +64,16 @@ export const plans: Plan[] = [
     name: "All-Access Pass",
     tagline: "Learn everything",
     badge: "Best Value",
-    price: 149,
+    price: 499,
     unit: "/ all courses",
     description: "Unlock every course on SI Tutor, with no limits on categories.",
     features: [
-      { text: "Every course: IELTS, PTE, HSC, University STEM, AI & Robotics, AI for Business & more", included: true },
+      { text: "Every course: IELTS, PTE, HSC, University STEM, AI & Robotics, AI for Business, Engineering & Technology & more", included: true },
       { text: "90 days of access from the day you join", included: true },
       { text: "All video lessons and study files", included: true },
       { text: "Progress tracking across every course", included: true },
       { text: "New courses added during your 90 days", included: true },
-      { text: "Best value if you take 6 or more courses", included: true },
+      { text: "Best value if you take 5 or more courses", included: true },
     ],
     cta: "Unlock All Courses",
     href: "/pricing/checkout/all-access",
@@ -98,8 +98,16 @@ export function getPlan(id: string) {
 
 // Each package covers all four skills and includes 90 days of access.
 export const ieltsPackages = [
-  { name: "4IELTS Foundation", band: "4.5–5.0", price: 199, focus: "Work & religious visa preparation", cover: "/catalog/ielts-preparation-cover.png", perks: ["Listening, Reading, Writing & Speaking", "AI tutor feedback on every answer", "Grammar & vocabulary builder", "Full practice tests for band 4.5–5.0"] },
-  { name: "4IELTS Premium", band: "6.0–6.5", price: 299, focus: "Student & skilled visa preparation", cover: "/catalog/ielts-reading-cover.png", perks: ["Listening, Reading, Writing & Speaking", "Writing Task 1 & 2 model answers", "Speaking mock interviews with feedback", "Full practice tests for band 6.0–6.5"] },
-  { name: "4IELTS Excellence", band: "7.0–7.5", price: 599, focus: "Skilled migration & professional careers", cover: "/catalog/ielts-listening-cover.png", perks: ["Listening, Reading, Writing & Speaking", "Advanced essay structure & timing drills", "Personal weak-spot study planner", "Full practice tests for band 7.0–7.5"] },
-  { name: "4IELTS High Achiever", band: "8.0–9.0", price: 999, focus: "High-level English for migration & academic excellence", cover: "/catalog/ielts-high-achiever-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "Band 8+ writing & speaking strategies", "Priority AI tutor support, 24/7", "Full practice tests for band 8.0–9.0"] },
+  { name: "IELTS Foundation Package", band: "4.5–5.0", price: 199, focus: "Work & religious visa preparation", cover: "/catalog/ielts-preparation-cover.png", perks: ["Listening, Reading, Writing & Speaking", "AI tutor feedback on every answer", "Grammar & vocabulary builder", "Full practice tests for band 4.5–5.0"] },
+  { name: "IELTS Premium Package", band: "6.0–6.5", price: 299, focus: "Student & skilled visa preparation", cover: "/catalog/ielts-reading-cover.png", perks: ["Listening, Reading, Writing & Speaking", "Writing Task 1 & 2 model answers", "Speaking mock interviews with feedback", "Full practice tests for band 6.0–6.5"] },
+  { name: "IELTS Excellence Package", band: "7.0–7.5", price: 599, focus: "Skilled migration & professional careers", cover: "/catalog/ielts-listening-cover.png", perks: ["Listening, Reading, Writing & Speaking", "Advanced essay structure & timing drills", "Personal weak-spot study planner", "Full practice tests for band 7.0–7.5"] },
+  { name: "IELTS High Achiever Package", band: "8.0–9.0", price: 999, focus: "High-level English for migration & academic excellence", cover: "/catalog/ielts-high-achiever-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "Band 8+ writing & speaking strategies", "Priority AI tutor support, 24/7", "Full practice tests for band 8.0–9.0"] },
+] as const;
+
+// PTE packages: the same four tiers as IELTS, measured in PTE scores (10–90).
+export const ptePackages = [
+  { name: "PTE Foundation Package", band: "30–42", price: 199, focus: "Work & visa English preparation", cover: "/catalog/pte-foundation-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "AI tutor feedback on every answer", "Core task-type training for every section", "Full practice tests for scores 30–42"] },
+  { name: "PTE Premium Package", band: "50–64", price: 299, focus: "Student & skilled visa preparation", cover: "/catalog/pte-premium-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "Essay and summary model answers", "Speaking mock tests with feedback", "Full practice tests for scores 50–64"] },
+  { name: "PTE Excellence Package", band: "65–78", price: 599, focus: "Skilled migration & professional careers", cover: "/catalog/pte-excellence-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "Advanced scoring strategies & timing drills", "Personal weak-spot study planner", "Full practice tests for scores 65–78"] },
+  { name: "PTE High Achiever Package", band: "79–90", price: 999, focus: "High-level English for migration & academic excellence", cover: "/catalog/pte-high-achiever-cover.webp", perks: ["Listening, Reading, Writing & Speaking", "Top-score speaking & writing strategies", "Priority AI tutor support, 24/7", "Full practice tests for scores 79–90"] },
 ] as const;

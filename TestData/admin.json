@@ -21,6 +21,29 @@
   },
   "orders": [
     {
+      "id": "SI-10390",
+      "createdAt": "2026-12-17T06:39:41.335Z",
+      "studentId": "0ba6b7db-b286-4ccd-b9f2-69dfe6597bf4",
+      "studentName": "Cart Tester",
+      "studentEmail": "cart.tester@example.com",
+      "plan": "cart",
+      "items": [
+        {
+          "slug": "python-for-beginners",
+          "title": "Python for Beginners: From Scripting to Apps",
+          "price": 99
+        },
+        {
+          "slug": "internet-of-things",
+          "title": "Internet of Things (IoT) Masterclass",
+          "price": 149
+        }
+      ],
+      "total": 248,
+      "method": "Stripe",
+      "status": "paid"
+    },
+    {
       "id": "SI-10389",
       "createdAt": "2026-11-19T13:36:46.693Z",
       "studentName": "Jade Hill",

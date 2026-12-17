@@ -219,7 +219,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-size: clamp(38px, 5vw, 64px);
+  font-size: clamp(32px, 4.2vw, 54px);
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1.2;
@@ -1481,4 +1481,36 @@ li.courseCard > .courseMedia {
 /* Small laptops: no room beside the subject text, so the sort row stays below it */
 @media (min-width: 921px) and (max-width: 1100px) {
   .browserLayout:has(> .courses) { margin-top: 8px; }
+}
+
+/* Active category: solid cyan pill with dark text */
+.sidebarActive {
+  background: #45e5f5;
+  box-shadow: 0 0 18px #45e5f55c;
+}
+.sidebar a[aria-current="page"],
+.sidebar a[aria-current="page"]:hover {
+  color: #04143a;
+  font-weight: 600;
+}
+.sidebar a[aria-current="page"] .sidebarIcon {
+  background: #04143a1f;
+  color: #04143a;
+}
+.sidebar a[aria-current="page"] .sidebarCount {
+  background: #04143a;
+  color: #45e5f5;
+}
+
+/* "View details" sits in an outlined pill */
+.courseFooter .details {
+  padding: 6px 14px;
+  border: 1.5px solid #45e5f5b3;
+  border-radius: 999px;
+  transition: gap .2s, border-color .2s, box-shadow .2s, background .2s;
+}
+.courseCard:hover .details {
+  border-color: #45e5f5;
+  background: #45e5f514;
+  box-shadow: 0 0 14px #45e5f544;
 }

@@ -6,6 +6,7 @@ import "@/components/test-color-theme.css";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { CartDrawer } from "@/components/cart-drawer";
 
 export const metadata: Metadata = {
   title: "SI Tutor | Super Intelligence Tutor",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <AuthProvider>
           <SiteHeader />
+          <CartDrawer />
           {children} <Footer />
           <ScrollReveal />
         </AuthProvider>

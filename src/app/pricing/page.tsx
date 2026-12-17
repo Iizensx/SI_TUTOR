@@ -23,6 +23,7 @@ export default async function PricingPage() {
         <p className={styles.demoNote}>Example prices · Demo checkout — no money is charged.</p>
 
         <IeltsPackages variant="plans" />
+        <IeltsPackages variant="plans" exam="pte" />
 
         <section className={styles.courses} aria-labelledby="course-prices">
           <h2 id="course-prices">Single course prices</h2>

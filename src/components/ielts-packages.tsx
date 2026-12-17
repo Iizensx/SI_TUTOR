@@ -4,28 +4,35 @@ import Link from "next/link";
 import card from "@/app/subjects/catalog.module.css";
 import { CatalogIcon } from "@/components/catalog-shell";
 import { formatCoursePrice } from "@/lib/catalog";
-import { ieltsPackages } from "@/lib/plans";
+import { ieltsPackages, ptePackages } from "@/lib/plans";
 
 import styles from "./ielts-packages.module.css";
 import plan from "./ielts-plan-cards.module.css";
 
-/** The four IELTS packages. They use the course card styles, so both kinds of card stay the same. */
-export function IeltsPackages({ variant = "cards" }: { variant?: "cards" | "plans" }) {
-  if (variant === "plans") return <IeltsPlanCards />;
+type Exam = "ielts" | "pte";
+const exams = {
+  ielts: { label: "IELTS", Unit: "Band", packages: ieltsPackages, href: "/subjects/ielts" },
+  pte: { label: "PTE", Unit: "Score", packages: ptePackages, href: "/subjects/pte" },
+} as const;
+
+/** The four packages for an exam. They use the course card styles, so both kinds of card stay the same. */
+export function IeltsPackages({ variant = "cards", exam = "ielts" }: { variant?: "cards" | "plans"; exam?: Exam }) {
+  if (variant === "plans") return <PlanCards exam={exam} />;
+  const { label, Unit, packages } = exams[exam];
   return (
-    <section id="ielts-packages" className={styles.packages} aria-label="IELTS packages">
+    <section id={`${exam}-packages`} className={styles.packages} aria-label={`${label} packages`}>
       <ul className={styles.grid}>
-        {ieltsPackages.map((item) => (
+        {packages.map((item) => (
           <li key={item.name} className={`${card.courseCard} ${styles.package}`}>
             <div className={card.courseMedia}>
               <Image src={item.cover} alt="" fill sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw" />
-              <span className={card.courseCategory}>IELTS</span>
+              <span className={card.courseCategory}>{label}</span>
               <Image className={styles.badge} src="/home/ielts-tiles/best-value.webp" alt="Best value" width={520} height={146} sizes="120px" />
             </div>
             <div className={card.courseBody}>
               <h2>{item.name}</h2>
               <p className={card.courseDescription}>{item.focus}</p>
-              <p className={styles.band}>Target band <strong>{item.band}</strong></p>
+              <p className={styles.band}>Target {Unit.toLowerCase()} <strong>{item.band}</strong></p>
               <ul className={card.courseMeta} aria-label="Package information">
                 <li><CatalogIcon name="check" size={14} />90 days access</li>
               </ul>
@@ -43,13 +50,14 @@ export function IeltsPackages({ variant = "cards" }: { variant?: "cards" | "plan
 }
 
 /** Pricing page version: the same look as the plan cards above it, with the band as the headline instead of a cover image. */
-function IeltsPlanCards() {
+function PlanCards({ exam }: { exam: Exam }) {
+  const { label, Unit, packages, href } = exams[exam];
   return (
-    <section id="ielts-packages" className={plan.packages} aria-label="IELTS packages">
+    <section id={`${exam}-packages`} className={plan.packages} aria-label={`${label} packages`}>
       <ul className={plan.grid}>
-        {ieltsPackages.map((item) => (
+        {packages.map((item) => (
           <li key={item.name} className={plan.card}>
-            <span className={plan.tag}>IELTS</span>
+            <span className={plan.tag}>{label}</span>
             <h3 className={plan.name}>{item.name}</h3>
             <p className={plan.priceRow}>
               <span className={plan.price}>${item.price}</span>
@@ -64,10 +72,10 @@ function IeltsPlanCards() {
             </ul>
             <div className={plan.foot}>
               <p className={plan.bandText}>
-                <small>Target band</small>
+                <small>Target {Unit.toLowerCase()}</small>
                 <strong>{item.band}</strong>
               </p>
-              <Link href="/subjects/ielts" className={plan.cta}>
+              <Link href={href} className={plan.cta}>
                 View details <span aria-hidden="true">→</span>
               </Link>
             </div>

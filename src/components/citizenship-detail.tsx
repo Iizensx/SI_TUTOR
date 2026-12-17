@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AddToCartButton } from "@/components/add-to-cart";
 import { CourseAccess } from "@/components/course-access";
 import type { Course } from "@/lib/catalog";
 import { formatCoursePrice } from "@/lib/catalog";
@@ -61,7 +62,7 @@ export function CitizenshipDetail({ course, subjectName }: { course: Course; sub
             <Image src={course.cover} alt={`${course.title} cover`} fill sizes="(max-width: 900px) 90vw, 420px" />
           </div>
           <p className={styles.price}>{formatCoursePrice(course.price)}</p>
-          <div className={styles.buy}><CourseAccess slug={course.slug} cart /></div>
+          <div className={styles.buy}><CourseAccess slug={course.slug} cart /><AddToCartButton slug={course.slug} /></div>
           <h2>This course includes</h2>
           <ul className={styles.includes}>
             <li><Icon><circle cx="12" cy="12" r="9" /><path d="m10 8.5 6 3.5-6 3.5V8.5Z" /></Icon>{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>

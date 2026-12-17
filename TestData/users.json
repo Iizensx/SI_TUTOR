@@ -158,6 +158,29 @@
       "interests": [],
       "createdAt": "2026-09-01T09:00:00.000Z",
       "enrollments": []
+    },
+    {
+      "id": "0ba6b7db-b286-4ccd-b9f2-69dfe6597bf4",
+      "firstName": "Cart",
+      "lastName": "Tester",
+      "email": "cart.tester@example.com",
+      "passwordHash": "c7e3cfd2ebcc9855dac55285a8b6aab4:54f9a5bf4afb133e65fc653105f278dc038280ff16b50588432a2dba6ad14cbbe5fa7e940fd33850f5e35a0c267655f5759dad5d6998aa0e8e91fefbc4184299",
+      "role": "student",
+      "level": "University",
+      "country": "",
+      "learningGoal": "",
+      "interests": [],
+      "createdAt": "2026-12-17T06:39:19.499Z",
+      "enrollments": [
+        {
+          "courseSlug": "python-for-beginners",
+          "expiresAt": "2027-03-17T06:39:41.290Z"
+        },
+        {
+          "courseSlug": "internet-of-things",
+          "expiresAt": "2027-03-17T06:39:41.290Z"
+        }
+      ]
     }
   ]
 }
