@@ -1518,3 +1518,54 @@ li.courseCard > .courseMedia {
 /* Price and "View details" stay on one line, even in the narrow 4-up cards */
 .courseFooter .footerPrice { white-space: nowrap; font-size: clamp(18px, 1.55vw, 22px); }
 .courseFooter .details { white-space: nowrap; flex: none; }
+
+/* Australian Citizenship card only (the card background stays as on every other card): dark blue category pill, yellow "own pace" line,
+   cyan title, white description */
+.courseCard[data-style="citizenship"] .courseCategory {
+  border: 1px solid #ffffff40;
+  background: #0a1f4d;
+  box-shadow: 0 4px 12px #0007;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.pace {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 8px;
+  color: #ffd23f;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.paceIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border-radius: 7px;
+  color: #ffd23f;
+  background: #ffd23f26;
+  box-shadow: inset 0 0 0 1px #ffd23f40;
+}
+.courseCard[data-style="citizenship"] .courseBody h2 {
+  background: none;
+  color: #2fd6f5;
+  -webkit-text-fill-color: #2fd6f5;
+  font-weight: 700;
+}
+.courseCard[data-style="citizenship"] .courseBody .courseDescription { color: #fff; }
+.courseCard[data-style="citizenship"] .courseFooter .footerPrice { color: #fff; }
+.courseCard[data-style="citizenship"] .courseFooter .details { color: #fff; border-color: #3fc9f8; }
+
+/* The extra "own pace" line takes room, so this card's cover is shorter to keep it 480px tall */
+@media (min-width: 921px) {
+  .courseGrid:not(.courseList) .courseCard[data-style="citizenship"] .courseMedia { height: 185px; }
+}
+
+/* Citizenship card price: "$29" cyan, "AUD" white */
+.courseCard[data-style="citizenship"] .courseFooter .footerPrice { color: #45e5f5; }
+.courseCard[data-style="citizenship"] .courseFooter .footerPrice .aud { color: #fff; }
