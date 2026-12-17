@@ -52,6 +52,18 @@ export const subjects: Subject[] = [
   { slug: "citizenship", name: "Australian Citizenship", description: "Test practice, key topics, Australian values, laws and more.", image: "/home/citizenship.jpg", color: "#fdf8e7", icon: "citizenship" },
 ];
 
+/** Short line shown under each course cover, so cards in different categories do not all say the same thing. */
+export const subjectTaglines: Record<string, string> = {
+  ielts: "Practise Every Skill",
+  pte: "Practise Every Task Type",
+  hsc: "Built for Your HSC Goals",
+  mathematics: "Build Strong Foundations",
+  robotics: "Learn by Building",
+  business: "Put AI to Work",
+  engineering: "Practical, Real-World Skills",
+  citizenship: "Complete at Your Own Pace",
+};
+
 function lesson(id: string, title: string, duration: string, description: string, takeaways: string[]): Lesson {
   return { id, title, duration, description, takeaways };
 }

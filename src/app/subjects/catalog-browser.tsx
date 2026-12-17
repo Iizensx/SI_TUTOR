@@ -6,7 +6,7 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNod
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { CatalogIcon } from "@/components/catalog-shell";
-import { formatCoursePrice, type Course, type Subject } from "@/lib/catalog";
+import { formatCoursePrice, subjectTaglines, type Course, type Subject } from "@/lib/catalog";
 
 import { IeltsPackages } from "@/components/ielts-packages";
 
@@ -375,7 +375,7 @@ function CourseCard({ course, subject, index }: { course: Course; subject: Subje
           <span className={styles.courseCategory}>{subject.name}</span>
         </div>
         <div className={styles.courseBody}>
-          {course.slug === "citizenship-preparation" && <p className={styles.pace}><span className={styles.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>Complete at Your Own Pace</p>}
+          <p className={styles.pace}><span className={styles.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>{subjectTaglines[subject.slug] ?? "Complete at Your Own Pace"}</p>
           <h2>{course.title}</h2>
           <p className={styles.courseDescription}>{course.description}</p>
           <ul className={styles.courseMeta} aria-label="Course information">

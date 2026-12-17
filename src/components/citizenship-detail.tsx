@@ -74,7 +74,7 @@ export function CitizenshipDetail({ course, subjectName }: { course: Course; sub
         </aside>
 
         <section className={styles.overview} aria-labelledby="test-overview">
-          <h2 id="test-overview" className={styles.tab}>Test Overview</h2>
+          <h2 id="test-overview" className={styles.tab}>Overview</h2>
           <ul>
             {overview.map(({ icon, text }, index) => (
               <li key={index}><span className={styles.rowIcon}>{icon}</span><span>{text}</span></li>
