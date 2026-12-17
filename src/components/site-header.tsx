@@ -62,7 +62,7 @@ export function SiteHeader() {
             <AccountMenu key={user.id} user={user} />
           ) : (
             <>
-              <Link className={styles.login} href="/login" onClick={closeMenu}>Log in</Link>
+              <Link className={styles.login} href="/login" onClick={closeMenu}>Login</Link>
               <Link className={styles.signup} href="/signup" onClick={closeMenu}>Sign up</Link>
             </>
           )}

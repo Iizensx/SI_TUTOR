@@ -7,11 +7,11 @@ const copy = {
     title: "Sign Up",
     subtitle: "Create your free account and start learning smarter with SI Tutor.",
     switchText: "Already a member?",
-    switchLabel: "Log in",
+    switchLabel: "Login",
     switchHref: "/login",
   },
   login: {
-    title: "Log In",
+    title: "Login",
     subtitle: "Welcome back. Pick up right where you left off.",
     switchText: "New to SI Tutor?",
     switchLabel: "Sign up",
