@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { MotionConfig, animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import type { Course, Subject } from "@/lib/catalog";
 import type { Plan } from "@/lib/plans";
+import { CoursePicker } from "./course-picker";
 import styles from "./pricing.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function CountUp({ to, delay = 0 }: { to: number; delay?: number }) {
+function CountUp({ to, delay = 0, prefix = "$", suffix = "" }: { to: number; delay?: number; prefix?: string; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const value = useMotionValue(Math.round(to * 0.6));
@@ -19,8 +21,8 @@ function CountUp({ to, delay = 0 }: { to: number; delay?: number }) {
     return () => controls.stop();
   }, [inView, to, delay, value]);
   return (
-    <span ref={ref} aria-label={`$${to}`}>
-      $<motion.span aria-hidden="true">{rounded}</motion.span>
+    <span ref={ref} aria-label={`${prefix}${to}${suffix}`}>
+      {prefix}<motion.span aria-hidden="true">{rounded}</motion.span>{suffix}
     </span>
   );
 }
@@ -37,7 +39,7 @@ function Icon({ included }: { included: boolean }) {
   );
 }
 
-function PlanCard({ plan, index }: { plan: Plan; index: number }) {
+function PlanCard({ plan, index, onPick }: { plan: Plan; index: number; onPick: (plan: Plan) => void }) {
   const featured = plan.id === "bundle";
   function updateCardEdgeGlow(event: ReactPointerEvent<HTMLDivElement>) {
     const card = event.currentTarget;
@@ -83,11 +85,13 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         )}
         <span className={styles.price}>
           {plan.originalPrice && <span className="sr-only">now </span>}
-          <CountUp to={plan.price} delay={0.3 + index * 0.12} />
+          {plan.discountPercent
+            ? <CountUp to={plan.discountPercent} delay={0.3 + index * 0.12} prefix="" suffix="%" />
+            : <CountUp to={Math.round(plan.price)} delay={0.3 + index * 0.12} />}
         </span>
         <span className={styles.unit}>
           {plan.unit}
-          <small>AUD · 90 days access</small>
+          <small>{plan.id === "single" ? "Starting price · AUD · 90 days" : "AUD · 90 days access"}</small>
         </span>
       </div>
 
@@ -113,10 +117,17 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         ))}
       </ul>
 
-      <Link href={plan.href} className={styles.cta}>
-        {plan.cta}
-        <span aria-hidden="true">→</span>
-      </Link>
+      {plan.id === "all-access" ? (
+        <Link href={plan.href} className={styles.cta}>
+          {plan.cta}
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : (
+        <button type="button" className={styles.cta} onClick={() => onPick(plan)} aria-haspopup="dialog">
+          {plan.cta}
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
     </article>
   );
 
@@ -137,7 +148,9 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   );
 }
 
-export function PricingPlans({ plans }: { plans: Plan[] }) {
+export function PricingPlans({ plans, subjects, courses }: { plans: Plan[]; subjects: readonly Subject[]; courses: readonly Course[] }) {
+  const [picking, setPicking] = useState<Plan | null>(null);
+  const close = useCallback(() => setPicking(null), []);
   return (
     <MotionConfig reducedMotion="user">
       <div className={styles.header}>
@@ -158,8 +171,10 @@ export function PricingPlans({ plans }: { plans: Plan[] }) {
       </div>
 
       <div className={styles.grid}>
-        {plans.map((plan, index) => <PlanCard key={plan.id} plan={plan} index={index} />)}
+        {plans.map((plan, index) => <PlanCard key={plan.id} plan={plan} index={index} onPick={setPicking} />)}
       </div>
+
+      {picking && <CoursePicker key={picking.id} plan={picking} subjects={subjects} courses={courses} open onClose={close} />}
     </MotionConfig>
   );
 }

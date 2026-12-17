@@ -4,7 +4,7 @@ import { nextOrderId, updateAdminData } from "@/lib/server/admin-store";
 import { getPublicCourses } from "@/lib/server/catalog-store";
 import { readSession } from "@/lib/server/session";
 import { findUser, setEnrollment } from "@/lib/server/user-repository";
-import { getPlan } from "@/lib/plans";
+import { bundleDiscount, bundleTotal, getPlan } from "@/lib/plans";
 
 export const runtime = "nodejs";
 
@@ -34,8 +34,11 @@ export async function POST(request: NextRequest) {
       total = chosen[0].price;
     } else if (plan === "bundle") {
       if (chosen.length !== 3) return NextResponse.json({ error: "Choose exactly 3 courses." }, { status: 400 });
-      total = getPlan("bundle")!.price;
-      items = chosen.map((course) => ({ slug: course.slug, title: course.title, price: Math.round((total / 3) * 100) / 100 }));
+      total = bundleTotal(chosen.map((course) => course.price));
+      items = chosen.map((course) => ({ slug: course.slug, title: course.title, price: Math.round(course.price * (1 - bundleDiscount) * 100) / 100 }));
+      // Keep the line items adding up to the total after rounding.
+      const gap = Math.round((total - items.reduce((sum, item) => sum + item.price, 0)) * 100) / 100;
+      items[items.length - 1].price = Math.round((items[items.length - 1].price + gap) * 100) / 100;
     } else {
       total = getPlan("all-access")!.price;
       items = [{ slug: allAccessSlug, title: "All-Access Pass", price: total }];

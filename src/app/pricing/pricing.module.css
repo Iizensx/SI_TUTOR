@@ -885,3 +885,91 @@
 /* TestColorButton draws its own page light. */
 :global(html[data-test-color]) .page .glow { display: none; }
 :global(html[data-test-color]) .page .card.card { background: linear-gradient(165deg, var(--navy-main), var(--navy-light)); }
+
+/* Single course prices, split by category */
+.categoryTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.categoryTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid #28516b;
+  border-radius: 999px;
+  background: transparent;
+  color: #bdcede;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.categoryTab span {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #ffffff14;
+  font-size: 11.5px;
+}
+
+.categoryTab:hover { border-color: #45e5f5; color: #fff; }
+
+.categoryTab[aria-selected="true"] {
+  border-color: #45e5f5;
+  background: #45e5f5;
+  color: #06202e;
+}
+
+.categoryTab[aria-selected="true"] span { background: #06202e1f; }
+.categoryTab:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+
+.categoryGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.categoryGroup {
+  overflow: hidden;
+  border: 1px solid #28516b;
+  border-radius: 22px;
+  background: var(--navy-main);
+}
+
+.categoryGroup header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #24465f;
+  background: #ffffff08;
+}
+
+.categoryGroup h3 { margin: 0; color: #45e5f5; font-size: 17px; font-weight: 700; }
+.categoryGroup header span { color: #91a9bf; font-size: 12px; }
+.categoryGroup ul { margin: 0; padding: 0; list-style: none; }
+.categoryGroup li + li { border-top: 1px solid #24465f; }
+
+.categoryGroup li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  color: #d7e4ee;
+  font-size: 14px;
+}
+
+.categoryGroup li a:hover { color: #45e5f5; }
+.categoryGroup li strong { flex: none; color: #7dd3fc; }
+.categoryGroup li a:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
+
+@media (max-width: 760px) {
+  .categoryGroups { grid-template-columns: minmax(0, 1fr); }
+}

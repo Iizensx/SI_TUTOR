@@ -39,10 +39,14 @@ function CtaButton({ children, className = "" }: { children: ReactNode; classNam
 }
 
 function Hero() {
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
+  const robotY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   return (
-    <section className={band} aria-labelledby="about-title">
+    <section ref={section} className={band} aria-labelledby="about-title">
       <div className="mx-auto grid w-full max-w-[1760px] items-center gap-6 px-[5vw] py-10 md:min-h-[calc(100vh-84px)] md:grid-cols-2 md:py-12">
-        <motion.div className="md:justify-self-center md:pl-[4vw]" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
+        <motion.div className="md:justify-self-center md:pl-[4vw]" style={{ y: textY }}><motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
           <h1 id="about-title" className="text-[clamp(48px,7vw,96px)] font-bold leading-[1.02] tracking-[-0.03em] !text-white">
             <span className="whitespace-nowrap">AI-Powered</span> <span className={`block ${accent}`}>Education</span>
           </h1>
@@ -50,10 +54,10 @@ function Hero() {
             Personalised learning, intelligent tutoring and practical skills for your future.
           </p>
           <CtaButton className="mt-7">Explore Courses</CtaButton>
-        </motion.div>
-        <motion.div className="relative mx-auto aspect-[7/6] w-full max-w-[640px] md:ml-auto" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease, delay: 0.1 }}>
+        </motion.div></motion.div>
+        <motion.div className="relative mx-auto aspect-[7/6] w-full max-w-[640px] md:ml-auto" style={{ y: robotY }}><motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }} transition={{ opacity: { duration: 0.9, ease, delay: 0.1 }, scale: { duration: 0.9, ease, delay: 0.1 }, y: { duration: 6, ease: "easeInOut", repeat: Infinity, delay: 1 } }}>
           <Image src="/about/robot-hero.png" alt="The SI Tutor robot giving a thumbs up" fill priority sizes="(max-width: 768px) 90vw, 640px" className="object-contain drop-shadow-[0_24px_40px_rgba(2,8,23,0.5)]" />
-        </motion.div>
+        </motion.div></motion.div>
       </div>
     </section>
   );
@@ -63,9 +67,9 @@ function Mission() {
   return (
     <section className={`${band}`} aria-labelledby="mission-title">
       <div className="grid md:grid-cols-2">
-        <div className="relative min-h-[300px] md:min-h-[460px]">
+        <motion.div className="relative min-h-[300px] md:min-h-[460px]" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease }}>
           <Image src="/about/student-learning.webp" alt="A student smiling while studying on a laptop" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover object-[35%_30%] [mask-image:linear-gradient(90deg,#000_45%,transparent_98%),linear-gradient(180deg,transparent,#000_18%,#000_82%,transparent)] [mask-composite:intersect] [-webkit-mask-composite:source-in]" />
-          </div>
+          </motion.div>
         <Reveal className="flex flex-col justify-center px-6 py-10 sm:px-12">
           <h2 id="mission-title" className="text-[clamp(40px,5vw,68px)] font-bold tracking-[-0.02em] !text-white">
             Our <span className={accent}>Mission</span>
@@ -105,10 +109,17 @@ function FeatureStrip() {
     <section className="border-y border-[#45e5f526] bg-[#0b1d3acc]" aria-label="Learning features">
       <ul className="mx-auto grid w-full max-w-[1180px] grid-cols-2 px-5 py-10 sm:px-8 md:grid-cols-4">
         {strip.map((item, index) => (
-          <li key={item.label} className={`flex flex-col items-center gap-4 px-3 py-4 text-center ${index ? "md:border-l md:border-[#45e5f533]" : ""}`}>
-            <span className={accent}><LineIcon path={item.path} size={44} /></span>
+          <motion.li
+            key={item.label}
+            className={`flex flex-col items-center gap-4 px-3 py-4 text-center ${index ? "md:border-l md:border-[#45e5f533]" : ""}`}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.7, ease, delay: index * 0.12 }}
+          >
+            <motion.span className={accent} whileHover={{ scale: 1.12, y: -3 }}><LineIcon path={item.path} size={44} /></motion.span>
             <span className="text-base font-semibold !text-white sm:text-lg">{item.label}</span>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </section>
@@ -195,7 +206,7 @@ function PotentialBanner() {
   const textY = useTransform(scrollYProgress, [0.2, 0.8], [60, -60]);
 
   return (
-    <section ref={section} className="relative isolate h-[clamp(540px,88vh,820px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent_0%,#000_22%,#000_78%,transparent_100%)]" aria-labelledby="potential-title">
+    <section ref={section} className="relative isolate h-[clamp(540px,88vh,820px)] overflow-hidden [mask-image:linear-gradient(180deg,transparent_0%,#000_22%)]" aria-labelledby="potential-title">
       <motion.div className="absolute inset-[-14%_0] -z-10" style={{ y: imageY }}>
         <Image
           src="/catalog/hsc-classroom-background.png"

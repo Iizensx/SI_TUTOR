@@ -8,6 +8,8 @@ export type Plan = {
   badge: string;
   price: number;
   originalPrice?: number;
+  /** Percentage taken off the combined price of the chosen courses (bundle only). */
+  discountPercent?: number;
   unit: string;
   description: string;
   features: { text: string; included: boolean }[];
@@ -40,18 +42,18 @@ export const plans: Plan[] = [
     id: "bundle",
     name: "3-Course Bundle",
     tagline: "Best for focused learners",
-    badge: "Save 20% • Popular",
-    price: 69,
-    originalPrice: 87,
-    unit: "/ 3 courses",
-    description: "Choose any 3 courses at a lower price — just $23 per course.",
+    badge: "Save 10% • Popular",
+    price: 69.6,
+    discountPercent: 10,
+    unit: "off any 3 courses",
+    description: "Choose any 3 courses and take 10% off their combined price.",
     features: [
       { text: "Choose any 3 courses (mix categories)", included: true },
       { text: "90 days of access for every course you pick", included: true },
       { text: "Every video lesson included", included: true },
       { text: "Downloadable study files", included: true },
       { text: "Learning progress tracking", included: true },
-      { text: "Save $18 instantly", included: true },
+      { text: "10% off the combined price, applied automatically", included: true },
       { text: "Courses beyond your 3 picks not included", included: false },
     ],
     cta: "Get 3-Course Bundle",
@@ -66,7 +68,7 @@ export const plans: Plan[] = [
     unit: "/ all courses",
     description: "Unlock every course on SI Tutor, with no limits on categories.",
     features: [
-      { text: "Every course: HSC, IELTS, Robotics, Uni Maths & more", included: true },
+      { text: "Every course: IELTS, PTE, HSC, University STEM, AI & Robotics, AI for Business & more", included: true },
       { text: "90 days of access from the day you join", included: true },
       { text: "All video lessons and study files", included: true },
       { text: "Progress tracking across every course", included: true },
@@ -77,6 +79,18 @@ export const plans: Plan[] = [
     href: "/pricing/checkout/all-access",
   },
 ];
+
+export const bundleDiscount = 0.1;
+
+/** Combined price of a 3-course bundle after the discount, to the cent. */
+export function bundleTotal(prices: readonly number[]) {
+  const sum = prices.reduce((total, price) => total + price, 0);
+  return Math.round(sum * (1 - bundleDiscount) * 100) / 100;
+}
+
+export function formatAud(amount: number) {
+  return `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+}
 
 export function getPlan(id: string) {
   return plans.find((plan) => plan.id === id);

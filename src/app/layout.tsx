@@ -5,6 +5,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import "@/components/test-color-theme.css";
 import "./globals.css";
 import Footer from "@/components/Footer";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "SI Tutor | Super Intelligence Tutor",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AuthProvider>
           <SiteHeader />
           {children} <Footer />
+          <ScrollReveal />
         </AuthProvider>
       </body>
     </html>

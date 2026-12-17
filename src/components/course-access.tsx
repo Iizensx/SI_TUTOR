@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { courses as allCourses, formatCoursePrice, type Course } from "@/lib/catalog";
-import type { PlanId } from "@/lib/plans";
+import { bundleTotal, formatAud, type PlanId } from "@/lib/plans";
 import { useAuth } from "./auth-provider";
 import styles from "./course-experience.module.css";
 
@@ -144,13 +144,25 @@ export function DemoCheckout({ course }: { course: Course }) {
   );
 }
 
+// Courses picked in the pricing pop-up carry over to checkout (kept in this tab only).
+function readSavedBundle(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem("si-tutor:bundle-selection") ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((slug): slug is string => allCourses.some((course) => course.slug === slug)).slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+
 /** Demo checkout for the 3-Course Bundle and the All-Access Pass. No money is charged. */
 export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">; price: number }) {
   const { user, reload } = useAuth();
   const access = useDemoAccess();
   const router = useRouter();
   const [method, setMethod] = useState<(typeof methods)[number]>("Stripe (card)");
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(readSavedBundle);
   const [error, setError] = useState("");
   const bundle = plan === "bundle";
   const next = `/pricing/checkout/${plan}`;
@@ -166,6 +178,8 @@ export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">;
     );
   }
 
+  const total = bundle ? bundleTotal(selected.map((slug) => allCourses.find((course) => course.slug === slug)?.price ?? 0)) : price;
+  const retail = selected.reduce((sum, slug) => sum + (allCourses.find((course) => course.slug === slug)?.price ?? 0), 0);
   const allActive = access.allAccessExpiry !== null && access.allAccessExpiry > access.now;
   const toggle = (slug: string) => setSelected((current) =>
     current.includes(slug) ? current.filter((item) => item !== slug) : current.length >= 3 ? current : [...current, slug]);
@@ -220,8 +234,9 @@ export function PlanCheckout({ plan, price }: { plan: Exclude<PlanId, "single">;
         ))}
       </fieldset>
       <button type="submit" className="w-full rounded-full bg-gradient-to-r from-sky-200 to-sky-300 px-6 py-3.5 text-sm font-bold text-sky-950 shadow-[0_14px_28px_-14px_rgba(14,165,233,0.7)] transition hover:-translate-y-0.5 disabled:opacity-60" disabled={bundle && selected.length !== 3}>
-        Simulate purchase · ${price}
+        Simulate purchase · {bundle && selected.length !== 3 ? "choose 3 courses" : formatAud(total)}
       </button>
+      {bundle && selected.length === 3 && <p className="mt-2 text-center text-xs text-emerald-700">Worth {formatAud(retail)} · you save {formatAud(Math.round((retail - total) * 100) / 100)} (10% off)</p>}
       <p className="mt-3 text-center text-xs text-slate-500">Example checkout. No money will be charged. Access lasts 90 days.</p>
       {error && <p role="alert" className="mt-3 text-sm text-red-700">{error}</p>}
     </form>
