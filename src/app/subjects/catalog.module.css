@@ -1563,9 +1563,19 @@ li.courseCard > .courseMedia {
 
 /* The extra "own pace" line takes room, so this card's cover is shorter to keep it 480px tall */
 @media (min-width: 921px) {
-  .courseGrid:not(.courseList) .courseCard[data-style="citizenship"] .courseMedia { height: 185px; }
+  .courseGrid:not(.courseList) .courseCard[data-style="citizenship"] .courseMedia { height: 165px; }
 }
 
 /* Citizenship card price: "$29" cyan, "AUD" white */
 .courseCard[data-style="citizenship"] .courseFooter .footerPrice { color: #45e5f5; }
 .courseCard[data-style="citizenship"] .courseFooter .footerPrice .aud { color: #fff; }
+
+/* Citizenship card: show the whole description instead of cutting it with "…" */
+.courseCard[data-style="citizenship"] .courseBody .courseDescription {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+/* Fill each line of the description to the edge instead of balancing the lines */
+.courseCard[data-style="citizenship"] .courseBody .courseDescription { text-wrap: wrap; }

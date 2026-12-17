@@ -62,9 +62,9 @@
   max-width: 14ch;
   margin-top: 16px;
   padding-bottom: 14px;
-  font-size: clamp(32px, 4.2vw, 56px);
-  font-style: italic;
-  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-style: normal;
+  font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.05;
   position: relative;
@@ -85,7 +85,7 @@
   max-width: 44ch;
   margin-top: 12px;
   color: #eaf3ff;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.5;
 }
 
@@ -112,9 +112,9 @@
   background: linear-gradient(180deg, #2a7bff, #1450d8);
   color: #fff;
   text-shadow: 0 1px 2px #0a1e5a80;
-  font-size: clamp(20px, 2vw, 26px);
-  font-style: italic;
-  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-style: normal;
+  font-weight: 600;
   letter-spacing: -.01em;
 }
 
@@ -129,7 +129,7 @@
   gap: 14px;
   min-height: 52px;
   padding: 7px 0;
-  font-size: clamp(15px, 1.3vw, 18px);
+  font-size: clamp(14px, 1.15vw, 16px);
   font-weight: 500;
   line-height: 1.3;
 }
@@ -140,9 +140,9 @@
 
 .overview b {
   color: #ffee1f;
-  font-size: 1.3em;
-  font-style: italic;
-  font-weight: 800;
+  font-size: 1.15em;
+  font-style: normal;
+  font-weight: 700;
 }
 
 .rowIcon {
@@ -186,9 +186,9 @@
 
 .price {
   margin-top: 14px;
-  font-size: clamp(30px, 3vw, 40px);
-  font-style: italic;
-  font-weight: 800;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-style: normal;
+  font-weight: 700;
   letter-spacing: -.03em;
   line-height: 1.1;
 }
@@ -203,9 +203,9 @@
   border-radius: 999px;
   background: linear-gradient(180deg, #8ff6ff, #2fdcf2);
   color: #04143a;
-  font-size: 20px;
-  font-style: italic;
-  font-weight: 700;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
   box-shadow: 0 0 22px #45e5f580, inset 0 1px 0 #ffffffb3;
   transition: transform .2s, box-shadow .2s;
 }
@@ -227,8 +227,8 @@
   margin-top: 14px;
   padding-top: 16px;
   border-top: 1px solid #45e5f54d;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: .01em;
   text-transform: uppercase;
 }
@@ -244,7 +244,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -283,9 +283,9 @@
   border-radius: 16px;
   background: linear-gradient(180deg, #ffe566, #ffc400 60%, #ffb000);
   color: #0a1840;
-  font-size: clamp(22px, 2.6vw, 34px);
-  font-style: italic;
-  font-weight: 700;
+  font-size: clamp(18px, 1.9vw, 24px);
+  font-style: normal;
+  font-weight: 600;
   letter-spacing: -.01em;
   transform: skewX(-10deg);
   box-shadow: 0 0 26px #ffc40059, inset 0 1px 0 #fff8, inset 0 -3px 0 #d98e0033;
@@ -327,8 +327,8 @@
   place-items: center;
   min-height: 3.3em;
   margin-top: 8px;
-  font-size: clamp(18px, 1.7vw, 23px);
-  font-weight: 700;
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 600;
   line-height: 1.15;
   text-align: center;
 }
@@ -344,7 +344,7 @@
   position: relative;
   padding-left: 22px;
   color: #eaf3ff;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.3;
 }
 
