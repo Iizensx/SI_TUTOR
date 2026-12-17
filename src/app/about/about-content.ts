@@ -23,28 +23,28 @@ export const values = [
 
 export const features = [
   {
-    title: "Self-paced mastery",
-    text: "Learn when curiosity strikes. Pause, rewind and return to any lesson whenever you are ready.",
+    title: "Flexible Learning",
+    text: "Learn at your own pace.",
     tone: "#E0F2FE",
     icon: "clock",
   },
   {
-    title: "Smart progress tracking",
-    text: "See completed lessons, weak spots and your next best step at a glance.",
+    title: "Progress Tracking",
+    text: "Track your achievements.",
     tone: "#EDE9FE",
     icon: "bars",
   },
   {
-    title: "Interactive study files",
-    text: "Worked examples, summaries and practice sheets sit right beside every lesson.",
+    title: "Interactive Practice",
+    text: "Learn, practise and improve.",
     tone: "#E0E7FF",
-    icon: "file",
+    icon: "book",
   },
   {
-    title: "24/7 AI mentorship",
-    text: "Ask a question at midnight and get a clear, patient explanation in seconds.",
+    title: "24/7 AI Tutor",
+    text: "Personalised learning support.",
     tone: "#CCFBF1",
-    icon: "burst",
+    icon: "brain",
   },
 ] as const;
 

@@ -1139,7 +1139,7 @@
 .promoCopy p {
   max-width: 500px;
   color: #f2efff;
-  font-size: clamp(14px, 1.25vw, 18px);
+  font-size: clamp(13px, 1.1vw, 16px);
   font-weight: 550;
   line-height: 1.5;
 }

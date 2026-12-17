@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "How to request help or a refund",
-    paragraphs: ["If you paid for a course and believe it is faulty, unavailable or not as described, contact us as soon as you can at info@situtor.com.au or 0433 798 689. Include your name, account email, order reference, course name and a description of the problem. We may ask for reasonable information to assess the request." , "We will review the issue and explain the available remedy. If a refund is approved, we will arrange it to the original payment method where possible and confirm the next steps. Processing times may depend on your bank or payment provider."],
+    paragraphs: ["If you paid for a course and believe it is faulty, unavailable or not as described, contact us as soon as you can at info@situtor.com.au. Include your name, account email, order reference, course name and a description of the problem. We may ask for reasonable information to assess the request." , "We will review the issue and explain the available remedy. If a refund is approved, we will arrange it to the original payment method where possible and confirm the next steps. Processing times may depend on your bank or payment provider."],
   },
   {
     title: "Course access period",
@@ -34,5 +34,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function RefundPolicyPage() {
-  return <LegalPage title="Refund Policy" updated="4 December 2026" introduction="This policy describes how refund requests are handled by SI Tutor. Your rights under Australian Consumer Law are not excluded or reduced." sections={sections} />;
+  return <LegalPage title="Refund Policy" updated="1 January 2027" introduction="This policy describes how refund requests are handled by SI Tutor. Your rights under Australian Consumer Law are not excluded or reduced." sections={sections} />;
 }

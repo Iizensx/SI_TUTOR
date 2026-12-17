@@ -47,5 +47,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function TermsAndConditionsPage() {
-  return <LegalPage title="Terms and Conditions" updated="4 December 2026" introduction="These terms explain the rules for SI Tutor accounts, course access and use of the website. Please read them before using the service." sections={sections} />;
+  return <LegalPage title="Terms and Conditions" updated="1 January 2027" introduction="These terms explain the rules for SI Tutor accounts, course access and use of the website. Please read them before using the service." sections={sections} />;
 }

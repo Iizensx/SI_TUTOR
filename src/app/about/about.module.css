@@ -225,12 +225,8 @@
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  background: linear-gradient(
-    180deg,
-    var(--page-background) 0%,
-    #09283d 48%,
-    var(--page-background) 100%
-  );
+  /* Deep navy like the Courses page, kept dark all the way down so no band glows too bright. */
+  background: linear-gradient(180deg, #0b1225 0, #0f1a33 640px, #0b1225 100%);
   color: #f4f8ff;
 }
 
@@ -367,3 +363,26 @@
 /* FAQ: hide the default disclosure marker */
 .faqItem summary::-webkit-details-marker { display: none; }
 .faqItem summary:focus-visible { outline: 2px solid #45e5f5; outline-offset: 6px; border-radius: 12px; }
+
+/* Patterned backdrop for the Mission and AI Tutor bands: a scattered square grid, gathered around the text (no colour wash, the page background shows through).
+   The whole backdrop fades in and out at the top and bottom so it blends with the sections around it. */
+.patternBand {
+  position: relative;
+  isolation: isolate;
+}
+
+.patternBand::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.patternBand::before {
+  background: url("/about/grid-pattern.svg") 0 0 / 784px 784px repeat;
+  /* Squares only gather around the Mission text and the AI Tutor block, then fade out. */
+  mask-image:
+    radial-gradient(ellipse 36% 26% at 70% 25%, #000 25%, transparent 100%),
+    radial-gradient(ellipse 46% 27% at 56% 75%, #000 25%, transparent 100%);
+}

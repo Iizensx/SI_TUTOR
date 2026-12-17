@@ -50,7 +50,6 @@ export function LegalPage({
           <p>Contact SI Tutor and include the page or account you are asking about.</p>
           <div>
             <a href="mailto:info@situtor.com.au">info@situtor.com.au</a>
-            <a href="tel:+61433798689">0433 798 689</a>
           </div>
         </aside>
       </article>

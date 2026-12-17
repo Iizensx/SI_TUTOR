@@ -23,6 +23,8 @@ const subjectBackgrounds: Record<string, string> = {
   mathematics: "/catalog/mathematics-category-background.png",
   citizenship: "/catalog/citizenship-category-background.png",
   engineering: "/catalog/engineering-short-courses-neon.png",
+  business: "/catalog/robotics-category-background.png",
+  pte: "/catalog/ielts-category-background.png",
 };
 const countIn = (catalog: readonly Course[], slug: string) => catalog.filter((course) => course.subjectSlug === slug).length;
 
@@ -33,6 +35,8 @@ const subjectStyles: Record<string, string> = {
   mathematics: styles.mathematics,
   citizenship: styles.citizenship,
   engineering: styles.engineering,
+  business: styles.robotics,
+  pte: styles.ielts,
 };
 
 function getDissolveGlow(input: HTMLInputElement) {

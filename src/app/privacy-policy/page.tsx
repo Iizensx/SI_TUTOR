@@ -45,5 +45,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage title="Privacy Policy" updated="4 December 2026" introduction="This policy explains how SI Tutor handles personal information when you visit the website, create an account, use learning features or contact us." sections={sections} />;
+  return <LegalPage title="Privacy Policy" updated="1 January 2027" introduction="This policy explains how SI Tutor handles personal information when you visit the website, create an account, use learning features or contact us." sections={sections} />;
 }

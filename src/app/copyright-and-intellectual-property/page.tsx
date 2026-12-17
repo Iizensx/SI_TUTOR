@@ -50,5 +50,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function CopyrightPage() {
-  return <LegalPage title="Copyright & Intellectual Property" updated="14 December 2026" introduction="This page explains who owns the content on SI Tutor and how you may use it." sections={sections} />;
+  return <LegalPage title="Copyright & Intellectual Property" updated="1 January 2027" introduction="This page explains who owns the content on SI Tutor and how you may use it." sections={sections} />;
 }

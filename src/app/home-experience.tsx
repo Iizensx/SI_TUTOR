@@ -45,7 +45,7 @@ function Hero() {
           ))}
         </h1>
         <motion.p className={styles.lead} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.4 }}>
-          Prepare for the HSC, IELTS, AI and Robotics, university STEM, Australian Citizenship, and engineering short courses with personalised lessons, interactive practice, and progress tracking, all in one place.
+          Explore IELTS, PTE, HSC, University STEM, AI &amp; Robotics, AI for Business, Engineering &amp; Technology, and Australian Citizenship courses with personalised AI-powered lessons, interactive practice and progress tracking, all in one place.
         </motion.p>
         <motion.div className={styles.ctas} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease, delay: 0.5 }}>
           <Link href="/subjects" className={styles.primary}>
@@ -85,6 +85,8 @@ const categoryPosters: Record<string, string> = {
   mathematics: "/home/category-posters/cards/university-stem.jpg",
   engineering: "/home/category-posters/cards/engineering.jpg",
   citizenship: "/home/category-posters/cards/citizenship.jpg",
+  business: "/home/category-posters/cards/robotics.jpg",
+  pte: "/home/category-posters/cards/ielts.jpg",
 };
 // Tilts a category card toward the pointer (--rx / --ry), flat again on leave.
 function tiltCard(event: PointerEvent<HTMLElement>) {

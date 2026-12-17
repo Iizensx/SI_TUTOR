@@ -42,11 +42,13 @@ export type Course = {
 };
 
 export const subjects: Subject[] = [
-  { slug: "hsc", name: "HSC", description: "Mathematics, Physics, Chemistry, Biology, English and more.", image: "/home/hsc.jpg", color: "#e1f5fc", icon: "hsc" },
   { slug: "ielts", name: "IELTS", description: "Listening, Reading, Writing, Speaking.", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "ielts" },
-  { slug: "robotics", name: "SI & Robotics", description: "AI, Programming, Robotics, Computer Science.", image: "/home/robotics.jpg", color: "#f0ebfd", icon: "robotics" },
+  { slug: "pte", name: "PTE", description: "Speaking, Writing, Reading and Listening practice for the PTE Academic test.", image: "/home/ielts.jpg", color: "#fdf0f5", icon: "pte" },
+  { slug: "hsc", name: "HSC", description: "Mathematics, Physics, Chemistry, Biology, English and more.", image: "/home/hsc.jpg", color: "#e1f5fc", icon: "hsc" },
   { slug: "mathematics", name: "University STEM", description: "Calculus, Algebra, Statistics, Discrete Maths, Linear Algebra and more.", image: "/home/mathematics.jpg", color: "#e5f8f3", icon: "mathematics" },
-  { slug: "engineering", name: "Engineering Short Courses", description: "CCTV security cameras, alarm systems, intercom systems and smart home automation.", image: "/catalog/engineering-short-courses-neon.png", color: "#1887ec", icon: "engineering" },
+  { slug: "robotics", name: "AI & Robotics", description: "AI, Programming, Robotics, Computer Science.", image: "/home/robotics.jpg", color: "#f0ebfd", icon: "robotics" },
+  { slug: "business", name: "AI for Business", description: "AI tools, automation and data-driven decisions for modern business.", image: "/home/robotics.jpg", color: "#e8f0fe", icon: "business" },
+  { slug: "engineering", name: "Engineering & Technology", description: "CCTV security cameras, alarm systems, intercom systems and smart home automation.", image: "/catalog/engineering-short-courses-neon.png", color: "#1887ec", icon: "engineering" },
   { slug: "citizenship", name: "Australian Citizenship", description: "Test practice, key topics, Australian values, laws and more.", image: "/home/citizenship.jpg", color: "#fdf8e7", icon: "citizenship" },
 ];
 
@@ -149,6 +151,8 @@ export const courses: Course[] = [
   sampleCourse({ slug: "ielts-reading", subjectSlug: "ielts", title: "IELTS Reading", description: "Practise skimming, scanning and locating evidence in passages.", cover: "/catalog/ielts-reading-cover-v2.webp", rating: 0, reviews: "0", price: 59, topic: "Identify evidence for an answer in a passage" }),
   sampleCourse({ slug: "ielts-writing", subjectSlug: "ielts", title: "IELTS Writing", description: "Learn to structure a response with clear points and examples.", cover: "/catalog/ielts-writing-cover-v3.webp", rating: 0, reviews: "0", price: 59, topic: "Plan a coherent response to a writing prompt" }),
   sampleCourse({ slug: "ielts-speaking", subjectSlug: "ielts", title: "IELTS Speaking", description: "Practise answering a question with a clear point, a reason and a short example.", cover: "/catalog/ielts-speaking-cover.png", rating: 4.8, reviews: "36", price: 59, topic: "Develop an answer using a specific example" }),
+  sampleCourse({ slug: "ai-for-business", subjectSlug: "business", title: "AI for Business", description: "Apply AI tools to marketing, operations and decision-making in a small business.", cover: "/catalog/ai-ethics.jpg", rating: 0, reviews: "0", price: 39, topic: "Identify a business task that AI can improve" }),
+  sampleCourse({ slug: "pte-academic", subjectSlug: "pte", title: "PTE Academic Preparation", description: "Practise the PTE speaking, writing, reading and listening task types.", cover: "/catalog/virtual-reality.jpg", rating: 0, reviews: "0", price: 59, topic: "Recognise each PTE task type and its scoring focus" }),
   sampleCourse({ slug: "linear-algebra", subjectSlug: "mathematics", title: "Linear Algebra Essentials", description: "Explore vectors, matrices and systems of equations.", cover: "/home/mathematics.jpg", rating: 0, reviews: "0", price: 29, topic: "Represent a linear system using a matrix" }),
   sampleCourse({ slug: "statistics", subjectSlug: "mathematics", title: "Statistics Essentials", description: "Learn to summarise data and interpret variability.", cover: "/home/mathematics.jpg", rating: 0, reviews: "0", price: 29, topic: "Compare distributions using centre and spread" }),
   sampleCourse({ slug: "discrete-mathematics", subjectSlug: "mathematics", title: "Discrete Mathematics", description: "Study sets, logic and basic graph theory.", cover: "/home/mathematics.jpg", rating: 0, reviews: "0", price: 29, topic: "Represent a relationship as a graph" }),
