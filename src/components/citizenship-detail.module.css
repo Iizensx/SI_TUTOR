@@ -156,7 +156,7 @@
   color: var(--cyan);
 }
 
-.rowIcon svg {
+.page .rowIcon svg {
   width: 28px;
   height: 28px;
 }
@@ -248,7 +248,7 @@
   font-weight: 500;
 }
 
-.includes svg {
+.page .includes svg {
   flex: none;
   width: 32px;
   height: 32px;
@@ -317,7 +317,7 @@
   color: var(--cyan);
 }
 
-.topicIcon svg {
+.page .topicIcon svg {
   display: block;
   height: 64px;
   width: auto;
