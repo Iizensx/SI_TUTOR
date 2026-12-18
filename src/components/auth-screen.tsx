@@ -5,7 +5,6 @@ import styles from "./auth.module.css";
 const copy = {
   signup: {
     title: "Sign Up",
-    subtitle: "Create your free account and start learning smarter with SI Tutor.",
     switchText: "Already a member?",
     switchLabel: "Login",
     switchHref: "/login",
@@ -38,7 +37,7 @@ export function AuthScreen({ mode, next, oauthError }: { mode: "login" | "signup
         <div className={styles.heading}>
           <h1 id="auth-title">{text.title}</h1>
         </div>
-        <p className={styles.subtitle}>{text.subtitle}</p>
+        {mode === "login" && <p className={styles.subtitle}>{copy.login.subtitle}</p>}
         <AuthForm key={mode} mode={mode} next={next} oauthError={oauthError} />
       </div>
     </div>
