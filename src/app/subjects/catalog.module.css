@@ -1580,10 +1580,6 @@ li.courseCard > .courseMedia {
 /* Fill each line of the description to the edge instead of balancing the lines */
 .courseCard[data-style="citizenship"] .courseBody .courseDescription { text-wrap: wrap; }
 
-/* Package cards have an extra "target" line, so their cover is a little shorter to keep every card 480px */
-@media (min-width: 921px) {
-  li.courseCard > .courseMedia { height: 160px; }
-}
 
 /* Wide screens: always four cards per row (grid view), never five */
 @media (min-width: 1500px) {

@@ -52,7 +52,7 @@ p.skillsDescription {
 .skills {
   display: inline-grid;
   grid-template-columns: repeat(2, max-content);
-  gap: 7px clamp(12px, 1.5vw, 24px);
+  gap: 3px clamp(12px, 1.5vw, 24px);
   text-align: left;
 }
 
@@ -85,20 +85,8 @@ li.package:hover img.badge {
   transform: none;
 }
 
-/* Every package keeps the same room for its description (two lines, or the 2x2 skills list), so the
-   "Target band", the access chip and the price line up across all four cards */
-@media (min-width: 921px) {
-  .package p.focus { min-height: 54px; }
-}
 
-/* Long package names ("IELTS High Achiever Package") fit on one line, so all four cards stay level */
-.package h2 { font-size: clamp(16px, 1.05vw, 18px); }
 
-/* Titles reserve two lines (narrow cards wrap "IELTS Premium Package"), so every card lines up */
-@media (min-width: 921px) {
-  .package h2 { min-height: 46px; }
-  li.package > div[class*="courseMedia"] { height: 150px; }
-}
 
 /* Same four-per-row lock as the course cards above */
 @media (min-width: 1500px) {
