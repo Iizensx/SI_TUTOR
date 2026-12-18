@@ -56,6 +56,7 @@ export default async function CourseDetail({ params }: { params: Promise<{ cours
               <AddToCartButton slug={course.slug} />
               <h3>This course includes</h3>
               <ul className={styles.includes}>
+                <li><CourseIcon name="play" /> {course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}</li>
                 <li><CourseIcon name="check" /> {course.lessonCount} study {course.lessonCount === 1 ? "file" : "files"}</li>
                 <li><CourseIcon name="clock" /> 90 days of access from purchase</li>
               </ul>

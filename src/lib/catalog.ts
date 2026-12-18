@@ -55,7 +55,7 @@ export const subjects: Subject[] = [
 /** Short line shown under each course cover, so cards in different categories do not all say the same thing. */
 export const subjectTaglines: Record<string, string> = {
   ielts: "Individual Course",
-  pte: "Practise Every Task Type",
+  pte: "Individual Course",
   hsc: "Built for Your HSC Goals",
   mathematics: "Build Strong Foundations",
   robotics: "Learn by Building",

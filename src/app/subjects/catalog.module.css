@@ -1472,7 +1472,7 @@ li.courseCard > .courseMedia {
   /* fixed height keeps every card at 480px, level with the categories box */
   .courseGrid:not(.courseList) .courseMedia,
   li.courseCard > .courseMedia {
-    height: 184px;
+    height: 172px;
     aspect-ratio: auto;
   }
 }
@@ -1585,3 +1585,9 @@ li.courseCard > .courseMedia {
 @media (min-width: 1500px) {
   .courseGrid:not(.courseList) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Footer must fit the 4-up cards at any zoom: three-digit prices ($299, $999) plus the button share one line */
+.courseFooter { gap: 8px; }
+.courseFooter .footerPrice { min-width: 0; font-size: clamp(20px, 1.4vw, 28px); }
+.courseCard .courseFooter .footerPrice .aud { font-size: .8em; }
+.courseFooter .details { padding: 6px clamp(10px, .8vw, 14px); font-size: clamp(11.5px, .8vw, 12.5px); }

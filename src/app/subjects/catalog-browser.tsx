@@ -9,6 +9,7 @@ import { CatalogIcon } from "@/components/catalog-shell";
 import { formatCoursePrice, subjectTaglines, type Course, type Subject } from "@/lib/catalog";
 
 import { IeltsPackages } from "@/components/ielts-packages";
+import { ieltsPackages, ptePackages } from "@/lib/plans";
 
 import { BannerGlobe, BannerWaves } from "./banner-art";
 import { ContinueCourses } from "./continue-courses";
@@ -413,6 +414,8 @@ export function CourseBrowser({
   const filtered = courses.filter((course) =>
     `${course.title} ${course.description}`.toLowerCase().includes(normalized),
   );
+  // IELTS and PTE also list their four packages under the courses, so they count too
+  const shown = filtered.length + (isIelts ? ieltsPackages.length : isPte ? ptePackages.length : 0);
   if (sort === "price") filtered.sort((first, second) => first.price - second.price);
   if (sort === "title") filtered.sort((first, second) => first.title.localeCompare(second.title));
 
@@ -422,14 +425,14 @@ export function CourseBrowser({
       catalog={catalog}
       activeSlug={subject.slug}
       title={isIelts ? "IELTS Preparation" : isPte ? "PTE Preparation" : subject.name}
-      subtitle={isIelts ? "Master all four skills. Prepare with targeted practice, exam strategies and skill development to work towards your desired IELTS band score." : isPte ? "Master all four skills. Prepare with targeted practice, exam strategies and task-type training to work towards your desired PTE Academic score." : subject.description}
+      subtitle={isIelts ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target IELTS band score." : isPte ? "Develop your Listening, Reading, Writing and Speaking skills with AI-\u2060powered learning, targeted practice and exam strategies to reach your target PTE Academic score." : subject.description}
       search={<SearchField value={query} onChange={setQuery} label="Search courses" placeholder="Search courses..." />}
     >
       <section className={styles.courses} aria-labelledby="courses-heading">
         <h2 id="courses-heading" className="sr-only">{subject.name} Courses</h2>
         <div className={styles.courseToolbar}>
           <div className={styles.filterGroup}>
-            <p className={styles.results} role="status"><strong>{filtered.length}</strong> {filtered.length === 1 ? "course" : "courses"} found</p>
+            <p className={styles.results} role="status"><strong>{shown}</strong> {shown === 1 ? "course" : "courses"} found</p>
           </div>
           <div className={styles.filterGroup}>
             <label className={styles.selectField}>

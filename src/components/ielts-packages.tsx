@@ -15,12 +15,12 @@ const exams = {
   pte: { label: "PTE", tag: "PTE", Unit: "Score", packages: ptePackages, href: "/subjects/pte" },
 } as const;
 
-function PackageFocus({ focus, className }: { focus: string; className: string }) {
-  const skills = focus.split(" • ");
-  if (skills.length === 1) return <p className={`${className} ${styles.focus}`}>{focus}</p>;
+const skills = ["Listening", "Reading", "Writing", "Speaking"];
 
+/** The four skills every package covers, always shown first */
+function PackageSkills({ className }: { className: string }) {
   return (
-    <p className={`${className} ${styles.focus} ${styles.skillsDescription}`}>
+    <p className={`${className} ${styles.skillsDescription}`}>
       <span className={styles.skills}>
         {skills.map((skill) => <span key={skill}>{skill}</span>)}
       </span>
@@ -45,9 +45,11 @@ export function IeltsPackages({ variant = "cards", exam = "ielts" }: { variant?:
             <div className={card.courseBody}>
               <p className={card.pace}><span className={card.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>All 4 Skills in One Package</p>
               <h2>{item.name}</h2>
-              <PackageFocus className={card.courseDescription} focus={item.focus} />
+              <PackageSkills className={card.courseDescription} />
               <p className={styles.band}>Target {Unit.toLowerCase()} <strong>{item.band}</strong></p>
+              <p className={`${card.courseDescription} ${styles.focus}`}>{item.focus}</p>
               <ul className={card.courseMeta} aria-label="Package information">
+                <li><CatalogIcon name="book" size={14} />4 lessons</li>
                 <li><CatalogIcon name="check" size={14} />90 days access</li>
               </ul>
               <p className={card.courseFooter}>
@@ -77,7 +79,7 @@ function PlanCards({ exam }: { exam: Exam }) {
               <span className={plan.price}>${item.price}</span>
               <span className={plan.unit}>AUD<small>/ package · 90 days</small></span>
             </p>
-            <PackageFocus className={plan.description} focus={item.focus} />
+            <p className={plan.description}>{item.focus}</p>
             <hr className={plan.divider} />
             <ul className={plan.features}>
               {item.perks.map((perk) => (
