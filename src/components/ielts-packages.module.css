@@ -9,25 +9,14 @@
   margin-top: clamp(32px, 4vw, 48px);
 }
 
+/* Same grid as the course cards above, so both rows share one card width */
 .grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-@container (min-width: 520px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container (min-width: 860px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-/* Pricing page: wide enough for all four in one row */
-@container (min-width: 1100px) {
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .package {
@@ -56,6 +45,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+p.skillsDescription {
+  display: block;
+}
+
+.skills {
+  display: inline-grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 7px clamp(12px, 1.5vw, 24px);
+  text-align: left;
+}
+
+.skills > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.skills > span::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #45e5f5;
+  content: "";
+}
+
 /* "Best value" artwork (same as the home page): tells a package apart from a single course */
 .package .badge {
   position: absolute;
@@ -69,4 +83,24 @@
 /* the card zooms its cover on hover; the badge stays still */
 li.package:hover img.badge {
   transform: none;
+}
+
+/* Every package keeps the same room for its description (two lines, or the 2x2 skills list), so the
+   "Target band", the access chip and the price line up across all four cards */
+@media (min-width: 921px) {
+  .package p.focus { min-height: 54px; }
+}
+
+/* Long package names ("IELTS High Achiever Package") fit on one line, so all four cards stay level */
+.package h2 { font-size: clamp(16px, 1.05vw, 18px); }
+
+/* Titles reserve two lines (narrow cards wrap "IELTS Premium Package"), so every card lines up */
+@media (min-width: 921px) {
+  .package h2 { min-height: 46px; }
+  li.package > div[class*="courseMedia"] { height: 150px; }
+}
+
+/* Same four-per-row lock as the course cards above */
+@media (min-width: 1500px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

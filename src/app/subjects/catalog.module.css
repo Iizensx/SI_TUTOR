@@ -1584,3 +1584,8 @@ li.courseCard > .courseMedia {
 @media (min-width: 921px) {
   li.courseCard > .courseMedia { height: 160px; }
 }
+
+/* Wide screens: always four cards per row (grid view), never five */
+@media (min-width: 1500px) {
+  .courseGrid:not(.courseList) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -11,14 +11,27 @@ import plan from "./ielts-plan-cards.module.css";
 
 type Exam = "ielts" | "pte";
 const exams = {
-  ielts: { label: "IELTS", Unit: "Band", packages: ieltsPackages, href: "/subjects/ielts" },
-  pte: { label: "PTE", Unit: "Score", packages: ptePackages, href: "/subjects/pte" },
+  ielts: { label: "IELTS", tag: "4IELTS", Unit: "Band", packages: ieltsPackages, href: "/subjects/ielts" },
+  pte: { label: "PTE", tag: "PTE", Unit: "Score", packages: ptePackages, href: "/subjects/pte" },
 } as const;
+
+function PackageFocus({ focus, className }: { focus: string; className: string }) {
+  const skills = focus.split(" • ");
+  if (skills.length === 1) return <p className={`${className} ${styles.focus}`}>{focus}</p>;
+
+  return (
+    <p className={`${className} ${styles.focus} ${styles.skillsDescription}`}>
+      <span className={styles.skills}>
+        {skills.map((skill) => <span key={skill}>{skill}</span>)}
+      </span>
+    </p>
+  );
+}
 
 /** The four packages for an exam. They use the course card styles, so both kinds of card stay the same. */
 export function IeltsPackages({ variant = "cards", exam = "ielts" }: { variant?: "cards" | "plans"; exam?: Exam }) {
   if (variant === "plans") return <PlanCards exam={exam} />;
-  const { label, Unit, packages } = exams[exam];
+  const { label, tag, Unit, packages } = exams[exam];
   return (
     <section id={`${exam}-packages`} className={styles.packages} aria-label={`${label} packages`}>
       <ul className={styles.grid}>
@@ -26,13 +39,13 @@ export function IeltsPackages({ variant = "cards", exam = "ielts" }: { variant?:
           <li key={item.name} className={`${card.courseCard} ${styles.package}`}>
             <div className={card.courseMedia}>
               <Image src={item.cover} alt="" fill sizes="(max-width: 580px) 100vw, (max-width: 1080px) 48vw, 28vw" />
-              <span className={card.courseCategory}>{label}</span>
+              <span className={card.courseCategory}>{tag}</span>
               <Image className={styles.badge} src="/home/ielts-tiles/best-value.webp" alt="Best value" width={520} height={146} sizes="120px" />
             </div>
             <div className={card.courseBody}>
               <p className={card.pace}><span className={card.paceIcon}><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2" /></svg></span>All 4 Skills in One Package</p>
               <h2>{item.name}</h2>
-              <p className={card.courseDescription}>{item.focus}</p>
+              <PackageFocus className={card.courseDescription} focus={item.focus} />
               <p className={styles.band}>Target {Unit.toLowerCase()} <strong>{item.band}</strong></p>
               <ul className={card.courseMeta} aria-label="Package information">
                 <li><CatalogIcon name="check" size={14} />90 days access</li>
@@ -52,19 +65,19 @@ export function IeltsPackages({ variant = "cards", exam = "ielts" }: { variant?:
 
 /** Pricing page version: the same look as the plan cards above it, with the band as the headline instead of a cover image. */
 function PlanCards({ exam }: { exam: Exam }) {
-  const { label, Unit, packages, href } = exams[exam];
+  const { label, tag, Unit, packages, href } = exams[exam];
   return (
     <section id={`${exam}-packages`} className={plan.packages} aria-label={`${label} packages`}>
       <ul className={plan.grid}>
         {packages.map((item) => (
           <li key={item.name} className={plan.card}>
-            <span className={plan.tag}>{label}</span>
+            <span className={plan.tag}>{tag}</span>
             <h3 className={plan.name}>{item.name}</h3>
             <p className={plan.priceRow}>
               <span className={plan.price}>${item.price}</span>
               <span className={plan.unit}>AUD<small>/ package · 90 days</small></span>
             </p>
-            <p className={plan.description}>{item.focus}</p>
+            <PackageFocus className={plan.description} focus={item.focus} />
             <hr className={plan.divider} />
             <ul className={plan.features}>
               {item.perks.map((perk) => (
