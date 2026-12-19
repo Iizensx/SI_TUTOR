@@ -73,3 +73,36 @@
 @media(max-width:700px){.page{width:calc(100% - 28px);padding-top:30px}.intro{align-items:start;flex-direction:column;margin-bottom:23px}.summary{margin-top:0}.courseCard.featuredCard{grid-template-columns:1fr}.featuredCard .coverLink{height:clamp(175px,48vw,270px);min-height:0}.featuredCard .cardBody{min-height:0;padding:22px}.courseGrid{grid-template-columns:1fr}.coverLink{height:clamp(175px,48vw,270px)}.cardBody h2{min-height:0}.cardDescription{min-height:0}}
 @media(max-width:430px){.cardFooter{align-items:stretch;flex-direction:column}.courseAction{width:100%}}
 @media(prefers-reduced-motion:reduce){.browseLink,.primaryLink,.courseAction,.courseCard,.cover{transition:none}}
+
+/* ===== Site theme: navy background, glass cards, teal accent, Poppins (matches Home / Courses / My Account) ===== */
+:global(body):has(main.page){background:radial-gradient(ellipse 60% 40% at 50% 0%,#1d4ed82e 0%,transparent 70%),radial-gradient(ellipse 45% 40% at 0% 60%,#0ea5e914 0%,transparent 70%),linear-gradient(180deg in oklab,#060c1f 0%,#0a1531 55%,#081229 100%)}
+.page{color:#e2e8f0;font-family:"Poppins",system-ui,sans-serif}
+.page .eyebrow,.page .featuredEyebrow{color:#2dd4bf}
+.page .intro h1,.page .emptyState h1{color:#fff}
+.page .intro h1 span{background:linear-gradient(90deg,#2dd4bf,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page .greeting,.page .summary,.page .allCaughtUp,.page .sectionHeading>span,.page .loading{color:#94a3b8}
+.page .greeting strong,.page .sectionHeading h2{color:#fff}
+.page .summary strong,.page .progressHeading strong{color:#5eead4}
+.page .greeting span,.page .summary span{color:#475569}
+.page .browseLink,.page .primaryLink,.page .courseAction{background:linear-gradient(100deg,#1d4ed8,#0ea5e9);box-shadow:0 8px 22px -10px #0ea5e9aa}
+.page .browseLink:hover,.page .primaryLink:hover,.page .courseAction:hover{background:linear-gradient(100deg,#2563eb,#14b8a6);box-shadow:0 12px 26px -10px #2dd4bfaa}
+.page .courseCard,.page .courseCard.featuredCard,.page .emptyState,.page .emptyLibrary{border:1px solid #9bcaff24;background:linear-gradient(180deg,#ffffff0f,#ffffff06);box-shadow:0 18px 40px #02061766,inset 0 1px 0 #ffffff14;backdrop-filter:blur(14px)}
+.page .courseCard:hover{box-shadow:0 24px 46px #020617aa,inset 0 1px 0 #ffffff1f;border-color:#7dd3fc44}
+.page .coverLink{background:#0b1530}
+.page .subject{color:#7dd3fc}
+.page .activeBadge{background:#22c55e1f;color:#4ade80}
+.page .expiredBadge{background:#ffffff10;color:#94a3b8}
+.page .cardBody h2{color:#fff}
+.page .cardBody h2 a:hover{color:#7dd3fc}
+.page .cardDescription,.page .progressHeading,.page .lessonCount,.page .accessDate,.page .pageFooter,.page .emptyState>p:not(.eyebrow),.page .emptyLibrary p{color:#94a3b8}
+.page .accessDate strong,.page .emptyLibrary h3{color:#f1f5f9}
+.page .progress{background:#ffffff14}
+.page .progress::-webkit-progress-bar{background:#ffffff14}
+.page .progress::-webkit-progress-value{background:linear-gradient(90deg,#0ea5e9,#2dd4bf)}
+.page .progress::-moz-progress-bar{background:#2dd4bf}
+.page .cardFooter,.page .pageFooter{border-top-color:#9bcaff1f}
+.page .pageFooter button{color:#cbd5e1}
+.page .pageFooter button:hover{color:#5eead4}
+.page .emptyIcon{background:#2dd4bf1f;color:#5eead4}
+.page .secondaryTextLink{color:#5eead4}
+.page .error{color:#fb7185}

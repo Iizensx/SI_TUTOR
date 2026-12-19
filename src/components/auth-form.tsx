@@ -105,7 +105,7 @@ export function AuthForm({ mode, next, oauthError }: { mode: "login" | "signup";
   const [pending, setPending] = useState(false);
   const [showLoginLoading, setShowLoginLoading] = useState(false);
   const [error, setError] = useState(oauthError ? oauthMessages[oauthError] ?? oauthMessages.google_failed : "");
-  const [values, setValues] = useState({ firstName: "", lastName: "", email: "", password: "", confirmPassword: "", level: "" });
+  const [values, setValues] = useState({ firstName: "", lastName: "", email: signup ? "" : "student@si-tutor.example", password: signup ? "" : "LearnSI2026!", confirmPassword: "", level: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [mismatch, setMismatch] = useState(false);

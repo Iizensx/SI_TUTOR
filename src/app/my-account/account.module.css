@@ -735,3 +735,55 @@ main.page {
     animation: none;
   }
 }
+
+/* ===== Site theme: navy background, glass panels, Poppins (matches Home / Courses) ===== */
+:global(body):has(main.page) {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, #1d4ed82e 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 60%, #0ea5e914 0%, transparent 70%),
+    linear-gradient(180deg in oklab, #060c1f 0%, #0a1531 55%, #081229 100%);
+}
+.page { color: #e2e8f0; font-family: var(--font-poppins, "Poppins"), system-ui, sans-serif; }
+.page .eyebrow { color: #2dd4bf; }
+.page .intro h1 { color: #fff; font-weight: 700; }
+.page .intro > p:last-child { color: #94a3b8; }
+
+.page .sideNav,
+.page .card {
+  background: linear-gradient(180deg, #ffffff0f, #ffffff06);
+  border: 1px solid #9bcaff24;
+  box-shadow: 0 18px 40px #02061766, inset 0 1px 0 #ffffff14;
+  backdrop-filter: blur(14px);
+}
+.page .sideTitle { color: #64748b; }
+.page .sideNav a { color: #cbd5e1; }
+.page .sideNav a > span[aria-hidden] { color: #64748b; }
+.page .sideNav a:hover,
+.page .sideNav a[aria-current] { background: #ffffff10; color: #fff; }
+
+.page .card h2 { color: #fff; font-weight: 700; }
+.page .description { color: #94a3b8; }
+.page .cardIcon { background: #2dd4bf1f; color: #5eead4; }
+.page .label { color: #cbd5e1; }
+.page .label em { background: #ffffff10; color: #94a3b8; }
+
+.page .choice { background: #ffffff08; border-color: #9bcaff1f; }
+.page .choice:hover { background: #ffffff10; border-color: #7dd3fc55; }
+.page .choiceName { color: #e2e8f0; }
+.page .avatarOption input:checked + .choice,
+.page .choice[aria-checked="true"],
+.page .choice[data-active="true"] { background: #0ea5e91f; border-color: #38bdf8; }
+
+.page .inputWrap input { background: #0b1530; border-color: #9bcaff2e; color: #f1f5f9; }
+.page .inputWrap input:focus { background: #0d1a3a; border-color: #38bdf8; }
+.page .inputWrap input[readonly] { background: #ffffff08; color: #94a3b8; }
+.page .fieldIcon { stroke: #64748b; }
+.page .reveal { color: #94a3b8; }
+.page .reveal:hover { background: #ffffff10; color: #7dd3fc; }
+.page .strength i { background: #ffffff1a; }
+.page .rules li { background: #ffffff0d; color: #94a3b8; }
+
+.page .ghost { color: #94a3b8; }
+.page .ghost:hover { background: #ffffff10; color: #fff; }
+.page .skeleton { background: linear-gradient(90deg, #ffffff0a 0%, #ffffff14 50%, #ffffff0a 100%) 0 0 / 200% 100%; }
+.page .rules li[data-met] { background: #22c55e1f; color: #4ade80; }
